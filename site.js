@@ -89,18 +89,17 @@
   });
 
   // ---------- small toys: logo shuffle, the hub, the queue joke ----------
-  var palettes = [['rw', 'sp', 'pl', 'hf'], ['sp', 'pl', 'hf', 'rw'], ['pl', 'hf', 'rw', 'sp'], ['hf', 'rw', 'sp', 'pl']];
-  var pi = 0;
-  function shuffleDots(scope) {
-    pi = (pi + 1) % palettes.length;
-    $$('.dots', scope).forEach(function (d) { $$('i', d).forEach(function (i, k) { i.className = 'c-' + palettes[pi][k]; }); });
+  var COLS = ['#f08a4b', '#1f9e89', '#3a6fe0'], pi = 0;
+  function shuffleDots() {
+    pi = (pi + 1) % 3;
+    for (var k = 0; k < 3; k++) root.style.setProperty('--m' + (k + 1), COLS[(k + pi) % 3]);
   }
-  $('[data-shuffle]').addEventListener('click', function () { shuffleDots(document); window.scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }); });
-  var HUB = ['Everything orbits the same question.', 'The lab. Small, but it spins.', 'Four dots, five planets. Do not ask.', 'Still here. Try a planet.'];
+  $('[data-shuffle]').addEventListener('click', function () { shuffleDots(); window.scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }); });
+  var HUB = ['Everything orbits the same question.', 'The lab. Small, but it spins.', 'Three dots, and one still to come.', 'Still here. Try a planet.'];
   var hi = 0, hub = $('[data-hub]'), hubCap = $('[data-hub-cap]');
   hub.addEventListener('click', function () {
     hub.classList.remove('pop'); void hub.offsetWidth; hub.classList.add('pop');
-    shuffleDots(hub); hubCap.textContent = HUB[hi++ % HUB.length];
+    shuffleDots(); hubCap.textContent = HUB[hi++ % HUB.length];
   });
   var JOKES = [
     'Queue length: classified.',
@@ -165,7 +164,7 @@
     return '<div class="s-related"><h3>From the log</h3>' + r.map(function (e) { return '<a href="#/log/' + e.id + '">' + esc(e.title) + ' <span class="date">· ' + esc(e.long) + '</span></a>'; }).join('') + '</div>';
   }
   function renderEntry(e) {
-    var img = e.image ? '<img class="s-img' + (/rw-(alarms|pushups|sleeplab|challenges|barcode)/.test(e.image) ? ' tall' : '') + '" src="' + esc(e.image) + '" alt="' + esc(e.imageAlt || '') + '">' : '';
+    var img = e.image ? '<img class="s-img' + (/rw-(alarms|pushups|sleeplab|challenges|barcode)/.test(e.image) ? ' tall' : e.contain ? ' contain' : '') + '" src="' + esc(e.image) + '" alt="' + esc(e.imageAlt || '') + '">' : '';
     return '<div class="c-' + e.c + '"><p class="meta">' + esc(e.pname) + ' · ' + esc(e.kindLabel) + '</p>' +
       '<h2 id="sheet-title">' + esc(e.title) + '</h2><p class="date">' + esc(e.long) + '</p>' +
       '<p class="lead">' + esc(e.summary) + '</p>' + img +

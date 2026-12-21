@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New logo: three dots and a fine dashed ring. Light and dark files in `brand/`, new favicon, share image, and a log entry about the launch.
 - Contact address is now hello@kindlab.app.
 - Deeper second version: new copy, a rotating "currently wondering" question, stats, the rules of the lab
   (with a hidden fourth), a bench of smaller experiments, and 40 log entries from September to today.

@@ -4,6 +4,14 @@
 // Only real facts. Lists (ideas / broke / decided) are optional.
 export const entries = [
   // ---------- KindLab ----------
+  { id: 'kindlab-live', date: '2026-12-21', project: 'kindlab', kind: 'release',
+    title: 'kindlab.app is live, with one dot left open',
+    summary: 'Three dots for what exists. A fine dashed ring for whatever comes next.',
+    image: 'brand/kindlab-mark-light.png', imageAlt: 'The KindLab logo: three coloured dots and a dashed grey ring', contain: true,
+    body: [
+      'The logo took longer than the website. Four directions first: the plain four dots, a flask with a heart, an orbit, and "next dot". Then six versions of the open slot, then six finer ones. The four dots were friendly but too generic; leaving one open made them mine.',
+      'The website went from three phone sketches to this page in one afternoon, and it now lives at kindlab.app. Mail to hello@kindlab.app reaches me too.',
+    ] },
   { id: 'kindlab-begins', date: '2026-12-21', project: 'kindlab', kind: 'milestone',
     title: 'KindLab gets a home',
     summary: 'One place for every project, and a log so the lessons stop getting lost.',
