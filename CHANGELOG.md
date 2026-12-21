@@ -4,6 +4,7 @@
 - Fudge Labs is a project again (off the bench): own colour, icon, scene (a slab sliced as you scroll), filter chip, picture gallery from Jonas, the tester flyer on its survey entry (QR code blurred) and a log entry about the comeback.
 - Project sheets can show a `gallery` of whole pictures.
 - Pictures are never cropped in detail pages any more: portrait screenshots show whole (so the RealWake pose tracking is visible), landscape photos keep their full height. Log thumbnails focus lower in the picture.
+- `AGENTS.md`: deploy rules, brand rules, the list of every KindLab site with its links, and lessons learned.
 - Cookie-free visit counts with Cloudflare Web Analytics (no cookies, no profiles); footer says so.
 - SpinePulse logo file renamed so phones that cached the old picture show the new logo.
 - Sitemap index also lists RealWake's sitemap (realwake.kindlab.app).
