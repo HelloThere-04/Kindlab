@@ -29,7 +29,10 @@
   S.spinepulse = function () {
     var v = '', close = '';
     for (var i = 0; i < 7; i++) { v += '<g class="v v' + i + '"><rect x="186" y="' + (170 - i * 22) + '" width="28" height="17" rx="7"/>'; close += '</g>'; }
-    return svg('sc-sp', '<rect width="400" height="220" fill="#0c2622"/><rect class="sp-glow" x="3" y="3" width="394" height="214" rx="14" fill="none" stroke="#4cc7b0" stroke-width="6"/>' + v + close,
+    // Colours from the SpinePulse logo (twisted teal ribbons).
+    return svg('sc-sp', '<defs><linearGradient id="spRib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1993c2"/><stop offset=".55" stop-color="#1fc2c4"/><stop offset="1" stop-color="#3ff0cf"/></linearGradient>' +
+      '<radialGradient id="spBg" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#123236"/><stop offset=".6" stop-color="#0b1c1f"/><stop offset="1" stop-color="#060e10"/></radialGradient></defs>' +
+      '<rect width="400" height="220" fill="url(#spBg)"/><rect class="sp-glow" x="3" y="3" width="394" height="214" rx="14" fill="none" stroke="#1fc2c4" stroke-width="6"/>' + v + close,
       '<p class="sc-cap"><span class="cap-a">Slouch detected.</span><span class="cap-b">Better. Keep going.</span></p>');
   };
   // Heartfelt: a heart beating in slow lava light, slowing down as you scroll.

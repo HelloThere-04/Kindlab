@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- SpinePulse: new twisted-ribbon logo (card icon, orbit, picture, scene colours), link now points to its new website kindlab.app/spinepulse/, and a log entry about both.
 - CSS and JS links carry a content hash (`?v=`), so returning visitors always get the newest version.
 - The page changes with you: every project sheet opens with its own animated scene (RealWake: stars, then the sun
   rises over the hills as you scroll; SpinePulse: a spine that straightens; Heartfelt, PulseLab, family, bench,
