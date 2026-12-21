@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- CSS and JS links carry a content hash (`?v=`), so returning visitors always get the newest version.
 - The page changes with you: every project sheet opens with its own animated scene (RealWake: stars, then the sun
   rises over the hills as you scroll; SpinePulse: a spine that straightens; Heartfelt, PulseLab, family, bench,
   back door). Scenes play on their own when a sheet is too short to scroll.

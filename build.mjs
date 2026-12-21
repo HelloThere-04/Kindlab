@@ -1,5 +1,8 @@
 // Builds index.html from template.html + content/*.mjs. Run: node build.mjs  (node build.mjs --check fails if index.html is stale)
 import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+// Cache-busting: each CSS/JS link gets ?v=<content hash>, so a returning visitor never keeps an old copy.
+const ver = (f) => createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 8);
 import { projects, bench } from './content/projects.mjs';
 import { entries } from './content/entries.mjs';
 
@@ -73,6 +76,7 @@ const data = {
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 
 const out = readFileSync('template.html', 'utf8')
+  .replace(/(href|src)="(style\.css|theme\.js|scenes\.js|site\.js)"/g, (m, a, f) => `${a}="${f}?v=${ver(f)}"`)
   .replace('<!--CARDS-->', cards)
   .replace('<!--BENCH-->', benchHtml)
   .replace('<!--CHIPS-->', chips)
