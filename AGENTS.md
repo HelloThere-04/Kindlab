@@ -1,22 +1,31 @@
 # KindLab site: guide for AI agents
 
-Static site for kindlab.app (Cloudflare Pages, output folder = repo root, no build command).
+Static site for kindlab.app (Cloudflare Pages, output folder = repo root, no build command needed:
+the built `index.html` is committed).
+
+## Workflow
+- Edit `template.html`, `content/*.mjs`, `style.css` or `site.js`. Never edit `index.html` by hand.
+- Run `node build.mjs` (no dependencies), then commit `index.html` with your change.
+  `node build.mjs --check` fails if `index.html` is stale. The build also rejects unknown projects/kinds and duplicate ids.
+- Check at 390 px and 1280 px, light and dark, with Playwright: no sideways scrolling, no console errors.
+- Add a line to `CHANGELOG.md` for every visible change.
 
 ## Files
-- `index.html`: the whole page. Projects are `.card`s; timeline entries are `<li class="entry">` in `[data-entries]`.
-- `style.css`: design "Daylight grid": white / near-black, Space Grotesk headings, Inter body, one colour per project
-  (`.c-rw` RealWake, `.c-sp` SpinePulse, `.c-hf` Heartfelt, `.c-pl` PulseLab, `.c-fam` family websites, `.c-kl` KindLab).
-  Light and dark: system setting by default, the header button saves a choice (`theme.js` applies it before paint).
-- `site.js`: theme button, scroll reveals, timeline rail and filter, contact form (opens a prefilled email; no backend).
-- `fonts/`: self-hosted Space Grotesk and Inter (SIL Open Font License). Nothing loads from other sites; `_headers` CSP enforces it.
-
-## Adding a timeline entry
-Copy an `<li class="entry">` to the TOP of the list. Set `class="entry c-<project> reveal"`, `data-project`
-(kindlab | realwake | spinepulse | heartfelt | pulselab | family) and `data-kind` (milestone | release | learning).
-Only real facts: never invent dates, numbers or events.
+- `content/entries.mjs`: the log. One object per entry: `id`, `date` (YYYY-MM-DD), `project`
+  (kindlab | realwake | spinepulse | heartfelt | pulselab | family | bench), `kind` (milestone | release | learning),
+  `title`, `summary`, `body` (paragraphs), optional `lists` ({heading: [items]}), `image`, `link` ([url, label]),
+  `approx` ([short, long] date labels for entries whose exact date is unknown). Sorted by date at build time.
+- `content/projects.mjs`: project cards / detail sheets, and the bench (smaller experiments).
+- `template.html`: page skeleton; the build fills `<!--CARDS-->`, `<!--BENCH-->`, `<!--CHIPS-->`, `<!--TIMELINE-->`,
+  `<!--COUNT-->` and `<!--DATA-->` (JSON read by `site.js` for the detail sheets).
+- `site.js`: theme, scroll reveals, progress bar, timeline rail and filter, detail sheet with `#/log/<id>`,
+  `#/project/<id>`, `#/bench/<id>`, `#/backdoor` links, and the small toys (question, hub, queue joke, fourth rule).
+- `img/`: WebP, max 1000 px. Sources: other repos (RealWake `docs/shots`, family-websites). No faces without a reason.
+- `fonts/`: self-hosted Space Grotesk and Inter (SIL Open Font License).
 
 ## Rules
-- English, plain and honest. No ads, trackers, cookies or third-party requests.
-- Mobile first: check 390 px width (no sideways scrolling) and 1280 px, light and dark.
-- Animations move only `opacity` and `transform` and stop under Reduce Motion. Content must be visible without JS.
-- Add a line to `CHANGELOG.md` for every visible change.
+- English, honest, a little curious. Only real facts: never invent dates, numbers or events. Approximate dates say so.
+- Nothing private: no health numbers, exact recipes, school names or addresses.
+- No ads, trackers, cookies or third-party requests (`_headers` CSP: everything from 'self', no inline styles or scripts).
+- Animations: opacity and transform, plus a one-time blur on reveal. All of it stops under Reduce Motion.
+  Content must be readable without JS.

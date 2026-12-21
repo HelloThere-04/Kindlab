@@ -1,0 +1,88 @@
+// Builds index.html from template.html + content/*.mjs. Run: node build.mjs  (node build.mjs --check fails if index.html is stale)
+import { readFileSync, writeFileSync } from 'node:fs';
+import { projects, bench } from './content/projects.mjs';
+import { entries } from './content/entries.mjs';
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PROJ = { kindlab: ['kl', 'KindLab'], realwake: ['rw', 'RealWake'], spinepulse: ['sp', 'SpinePulse'], heartfelt: ['hf', 'Heartfelt'], pulselab: ['pl', 'PulseLab'], family: ['fam', 'Family'], bench: ['bn', 'The bench'] };
+const KIND = { milestone: 'Milestone', release: 'Release', learning: 'Learning' };
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const dayOf = (e) => { const x = day(e.date); return e.approx ? { ...x, short: e.approx[0], long: e.approx[1] } : x; };
+const day = (d) => { const [y, m, dd] = d.split('-').map(Number); return { y, m, d: dd, short: `${dd} ${MONTHS[m - 1].slice(0, 3)}`, long: `${dd} ${MONTHS[m - 1]} ${y}` }; };
+const icon = (id, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+for (const e of entries) {
+  if (!PROJ[e.project]) throw new Error(`Unknown project "${e.project}" in ${e.id}`);
+  if (!KIND[e.kind]) throw new Error(`Unknown kind "${e.kind}" in ${e.id}`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date)) throw new Error(`Bad date in ${e.id}`);
+}
+const ids = new Set();
+for (const e of entries) { if (ids.has(e.id)) throw new Error(`Duplicate id ${e.id}`); ids.add(e.id); }
+const sorted = [...entries].sort((a, b) => b.date.localeCompare(a.date));
+
+// Project cards
+const cards = projects.map((p) => `
+      <button class="card c-${p.c} reveal" type="button" data-open="project:${p.id}">
+        <span class="icon">${icon(p.icon)}</span>
+        <span class="name">${esc(p.name)}</span>
+        <span class="line">${esc(p.line)}</span>
+        <span class="state">${esc(p.status)}</span>
+        <span class="more" aria-hidden="true">${icon('arrow')}</span>
+      </button>`).join('');
+
+// Bench
+const benchHtml = bench.map((b) => `
+      <button class="bench-item reveal" type="button" data-open="bench:${b.id}">
+        <span class="bench-state" data-state="${esc(b.state.toLowerCase())}">${esc(b.state)}</span>
+        <span class="bench-name">${esc(b.name)}</span>
+        <span class="bench-note">${esc(b.note)}</span>
+      </button>`).join('');
+
+// Timeline grouped by month
+let tl = ''; let month = '';
+for (const e of sorted) {
+  const d = dayOf(e); const key = `${d.y}-${d.m}`;
+  if (key !== month) { if (month) tl += '\n        </ol>\n      </div>'; month = key; tl += `\n      <div class="month" data-month><h3 class="month-h">${MONTHS[d.m - 1]} ${d.y}</h3>\n        <ol class="entries">`; }
+  const [c, pname] = PROJ[e.project];
+  tl += `
+          <li class="entry c-${c} reveal" data-project="${e.project}" data-kind="${e.kind}">
+            <a class="box" href="#/log/${e.id}" data-open="entry:${e.id}">
+              <span class="when"><time datetime="${e.date}">${d.short}</time></span>
+              <span class="txt">
+                <span class="meta">${esc(pname)} · ${KIND[e.kind]}</span>
+                <span class="title">${esc(e.title)}</span>
+                <span class="sum">${esc(e.summary)}</span>
+              </span>
+              ${e.image ? `<img class="thumb" src="${e.image}" alt="" loading="lazy" decoding="async" width="72" height="72">` : `<span class="go" aria-hidden="true">${icon('arrow')}</span>`}
+            </a>
+          </li>`;
+}
+tl += '\n        </ol>\n      </div>';
+
+// Chip counts
+const count = (f) => entries.filter((e) => f === 'all' || e.project === f || e.kind === f || (f === 'pulse' && (e.project === 'heartfelt' || e.project === 'pulselab'))).length;
+const chip = (f, label, c = '') => `<button type="button" class="chip${c ? ' c-' + c : ''}" aria-pressed="${f === 'all'}" data-filter="${f}">${c ? '<i></i>' : ''}${label}<span class="n">${count(f)}</span></button>`;
+const chips = [chip('all', 'All'), chip('realwake', 'RealWake', 'rw'), chip('spinepulse', 'SpinePulse', 'sp'), chip('pulse', 'Heartfelt &amp; PulseLab', 'hf'), chip('family', 'Family', 'fam'), chip('bench', 'The bench', 'bn'), chip('learning', 'Learnings only')].join('\n        ');
+
+// Data for the detail sheets (read by site.js; not executed)
+const data = {
+  entries: sorted.map((e) => ({ ...e, c: PROJ[e.project][0], pname: PROJ[e.project][1], kindLabel: KIND[e.kind], long: dayOf(e).long })),
+  projects, bench,
+};
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+
+const out = readFileSync('template.html', 'utf8')
+  .replace('<!--CARDS-->', cards)
+  .replace('<!--BENCH-->', benchHtml)
+  .replace('<!--CHIPS-->', chips)
+  .replace('<!--TIMELINE-->', tl)
+  .replace('<!--COUNT-->', String(entries.length))
+  .replace('<!--DATA-->', json);
+
+if (process.argv.includes('--check')) {
+  if (readFileSync('index.html', 'utf8') !== out) { console.error('index.html is out of date: run node build.mjs'); process.exit(1); }
+  console.log('index.html is up to date');
+} else {
+  writeFileSync('index.html', out);
+  console.log(`index.html: ${entries.length} entries, ${projects.length} projects, ${bench.length} bench items`);
+}
