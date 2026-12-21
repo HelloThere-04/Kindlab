@@ -15,7 +15,7 @@ export const projects = [
     id: 'spinepulse', c: 'sp', name: 'SpinePulse', icon: 'sp', status: 'Windows pilot',
     line: 'A posture coach that runs on your own computer.',
     url: 'https://kindlab.app/spinepulse/', urlLabel: 'kindlab.app/spinepulse',
-    image: 'img/sp-icon.webp', imageAlt: 'The SpinePulse icon: two twisted teal ribbons, like a spine', contain: true,
+    image: 'img/sp-logo-2026-12.webp', imageAlt: 'The SpinePulse icon: two twisted teal ribbons, like a spine', contain: true,
     about: [
       'SpinePulse watches your posture through the webcam and gives a soft glow at the screen edge when you slump. Every camera frame stays on the device; only durations and counts ever leave it, and only in an opt-in pilot.',
       'It pauses itself during calls, offers guided desk breaks and a 20-20-20 eye reset, and is being tested with friends before a company pilot. Free during early access, with no ads and no account.',
