@@ -25,7 +25,7 @@ the built `index.html` is committed).
   Scroll-linked parts read `--s` (0 to 1) set on the sheet body; `data-late` flips the caption. SVG attributes and
   CSS only (the CSP forbids inline styles). The ambient background (`.ambient`, `data-amb` on `<html>`) is in `style.css`.
 - Links: keep every project URL in `content/projects.mjs` current with where the project really lives (check before each change).
-- `img/`: WebP, max 1000 px. Sources: other repos (RealWake `docs/shots`, family-websites). No faces without a reason.
+- `img/`: WebP, max 1000 px. When a picture changes, give it a new file name (browsers keep old images cached). Sources: other repos (RealWake `docs/shots`, family-websites). No faces without a reason.
 - `robots.txt`, `sitemap.xml` (KindLab's own page), `sitemap-index.xml` (lists every sitemap served under
   kindlab.app and its subdomains, e.g. `/spinepulse/sitemap.xml`, `realwake.kindlab.app/sitemap.xml`; submitted once in
   the Search Console Domain property). A new project adds its sitemap there. Only list sitemaps whose URLs are on
