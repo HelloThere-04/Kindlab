@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- The page changes with you: every project sheet opens with its own animated scene (RealWake: stars, then the sun
+  rises over the hills as you scroll; SpinePulse: a spine that straightens; Heartfelt, PulseLab, family, bench,
+  back door). Scenes play on their own when a sheet is too short to scroll.
+- The background follows what is in the middle of the screen (project colour), darkens slowly toward older log
+  entries, and turns to night for stalling chapters (`mood: 'dark'`, marked with a moon). Soft cursor light in the
+  intro on laptops. All still under Reduce Motion.
 - New logo: three dots and a fine dashed ring. Light and dark files in `brand/`, new favicon, share image, and a log entry about the launch.
 - Contact address is now hello@kindlab.app.
 - Deeper second version: new copy, a rotating "currently wondering" question, stats, the rules of the lab

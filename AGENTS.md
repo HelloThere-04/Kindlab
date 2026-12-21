@@ -14,12 +14,17 @@ the built `index.html` is committed).
 - `content/entries.mjs`: the log. One object per entry: `id`, `date` (YYYY-MM-DD), `project`
   (kindlab | realwake | spinepulse | heartfelt | pulselab | family | bench), `kind` (milestone | release | learning),
   `title`, `summary`, `body` (paragraphs), optional `lists` ({heading: [items]}), `image`, `link` ([url, label]),
-  `approx` ([short, long] date labels for entries whose exact date is unknown). Sorted by date at build time.
+  `approx` ([short, long] date labels for entries whose exact date is unknown), `mood: 'dark'` for a stalling or
+  doubting chapter (page turns to night while it is in view; ask Jonas before marking more). Sorted by date at build time.
 - `content/projects.mjs`: project cards / detail sheets, and the bench (smaller experiments).
 - `template.html`: page skeleton; the build fills `<!--CARDS-->`, `<!--BENCH-->`, `<!--CHIPS-->`, `<!--TIMELINE-->`,
   `<!--COUNT-->` and `<!--DATA-->` (JSON read by `site.js` for the detail sheets).
 - `site.js`: theme, scroll reveals, progress bar, timeline rail and filter, detail sheet with `#/log/<id>`,
   `#/project/<id>`, `#/bench/<id>`, `#/backdoor` links, and the small toys (question, hub, queue joke, fourth rule).
+- `scenes.js`: the animated SVG scene at the top of each sheet (`KLScenes[project | 'bench' | 'kindlab' | 'night']`).
+  Scroll-linked parts read `--s` (0 to 1) set on the sheet body; `data-late` flips the caption. SVG attributes and
+  CSS only (the CSP forbids inline styles). The ambient background (`.ambient`, `data-amb` on `<html>`) is in `style.css`.
+- Links: keep every project URL in `content/projects.mjs` current with where the project really lives (check before each change).
 - `img/`: WebP, max 1000 px. Sources: other repos (RealWake `docs/shots`, family-websites). No faces without a reason.
 - `fonts/`: self-hosted Space Grotesk and Inter (SIL Open Font License).
 
