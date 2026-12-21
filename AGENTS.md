@@ -1,7 +1,21 @@
 # KindLab site: guide for AI agents
 
+One guide for every coding agent (Claude Code, Codex, Gemini, Cursor...). `CLAUDE.md` only points here.
+Keep it short and true; fix it in the same change when you change something it describes.
+
 Static site for kindlab.app (Cloudflare Pages, output folder = repo root, no build command needed:
-the built `index.html` is committed).
+the built `index.html` is committed). KindLab is the hub for all of Jonas's projects, so this repo also keeps
+the list of every site below: when one of them moves, both sides change.
+
+## Deploy and collaboration
+- Cloudflare Pages project `kindlab`, git-connected, production branch `main`: **merging to `main` = live** at
+  kindlab.app and www.kindlab.app within a minute or two. Other branches get `*.kindlab.pages.dev` previews.
+- Work on a branch and open a pull request into `main`; whether and when it merges is Jonas's call.
+  Several agents work here in parallel: `git fetch` and rebase on `origin/main` right before pushing, rebuild
+  `index.html` after a rebase (never hand-merge it), keep both lines when `CHANGELOG.md` conflicts, and keep each PR to one topic.
+- The zone `kindlab.app` also carries Email Routing (hello@ and a catch-all to kindlab.apps@gmail.com), the
+  `kindlab.app/realwake` short-link redirect and the Worker route `kindlab.app/spinepulse*` (SpinePulse's site,
+  lives in the spinepulse repo). Don't remove any of them from here.
 
 ## Workflow
 - Edit `template.html`, `content/*.mjs`, `style.css` or `site.js`. Never edit `index.html` by hand.
@@ -40,3 +54,39 @@ the built `index.html` is committed).
   allowed in the CSP). Nothing else.
 - Animations: opacity and transform, plus a one-time blur on reveal. All of it stops under Reduce Motion.
   Content must be readable without JS.
+
+## Brand
+- Logo, colours and type: `brand/` (README there). Mark = orange, teal and blue dots plus a fine grey ring of
+  12 symmetric arc dashes. Draw the dashes as arc segments, never `stroke-dasharray`; below 24 px (favicon) use the
+  solid thin ring. No red or pink in the mark.
+- Other sites reuse these files from `brand/`; copy them, don't redraw them.
+
+## Every KindLab site (keep these links current)
+
+| Site | Address | Repo / branch | Hosting | KindLab mention |
+|---|---|---|---|---|
+| KindLab | kindlab.app | Kindlab / `main` | Pages `kindlab` | - |
+| RealWake | realwake.kindlab.app | Wakelock / `docs/` on `dev` | Pages `realwake` | footer "© 2026 KindLab" |
+| SpinePulse site | kindlab.app/spinepulse/ (app: spinepulse.pages.dev/app) | spinepulse / `main` | Pages `spinepulse` + Worker `spinepulse-site` | contact hello@kindlab.app |
+| PulseLab | pulselab.kindlab.app | PulseLab / `main` | Worker `pulselab` | - |
+| Centre Ambande | centre-ambande.ch | family-websites / `sites/centre-ambande` | Worker `centre-ambande` | "Designed by KindLab" credit |
+| EasyTag | easytag.ch (preview on workers.dev until the Jimdo move) | family-websites / `sites/easytag` | Worker `easytag` | "Designed by KindLab" credit |
+
+- Each of those repos has its own `AGENTS.md` (RealWake: `docs/AGENTS.md`) and `CHANGELOG.md`.
+- When a project moves, renames or gets a new logo: update `content/projects.mjs`, `img/` (new file name),
+  `sitemap-index.xml`, and a log entry; and update the other repo's link to kindlab.app if it has one.
+- Sites made for others (family) carry the discreet credit `Designed by&nbsp;<a href="https://kindlab.app">KindLab</a>`.
+- Visitor counts everywhere: Cloudflare Web Analytics only (cookie-free beacon, one token per site, allowed in each
+  site's CSP, mentioned in its privacy text). Never inside an app, an editor preview or the Windows/iOS app webviews.
+
+## Lessons learned (each one happened once)
+- **Browsers keep old files.** A returning visitor kept the old `site.js`; now the build adds `?v=<hash>` to CSS/JS.
+  Jonas's phone kept the old SpinePulse logo because the picture kept its file name: changed pictures get a new name.
+- **Dashed rings drawn with `stroke-dasharray` came out lopsided** (Jonas noticed): the ring is 12 arc segments.
+  At 16 px the dashes blur, so the favicon uses a solid ring.
+- **Absolute paths break sites served under a folder.** SpinePulse's site was blank at kindlab.app/spinepulse/
+  until its build used relative paths (`base: './'`). Never write root paths like `/img/x.png` in a site that can
+  live under a prefix.
+- **Only link a page once it renders.** The SpinePulse link was switched only after its new address really showed
+  the site; check the live URL before changing a link.
+- The live check after a deploy matters more than the local one: open the real address (and a phone) before saying it is done.
