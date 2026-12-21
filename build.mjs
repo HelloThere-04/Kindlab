@@ -15,6 +15,7 @@ for (const e of entries) {
   if (!PROJ[e.project]) throw new Error(`Unknown project "${e.project}" in ${e.id}`);
   if (!KIND[e.kind]) throw new Error(`Unknown kind "${e.kind}" in ${e.id}`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date)) throw new Error(`Bad date in ${e.id}`);
+  if (e.mood && e.mood !== 'dark') throw new Error(`Unknown mood "${e.mood}" in ${e.id} (only 'dark')`);
 }
 const ids = new Set();
 for (const e of entries) { if (ids.has(e.id)) throw new Error(`Duplicate id ${e.id}`); ids.add(e.id); }
@@ -45,7 +46,7 @@ for (const e of sorted) {
   if (key !== month) { if (month) tl += '\n        </ol>\n      </div>'; month = key; tl += `\n      <div class="month" data-month><h3 class="month-h">${MONTHS[d.m - 1]} ${d.y}</h3>\n        <ol class="entries">`; }
   const [c, pname] = PROJ[e.project];
   tl += `
-          <li class="entry c-${c} reveal" data-project="${e.project}" data-kind="${e.kind}">
+          <li class="entry c-${c} reveal${e.mood ? ' mood-' + e.mood : ''}" data-project="${e.project}" data-kind="${e.kind}" data-amb="${e.mood === 'dark' ? 'night' : c}">
             <a class="box" href="#/log/${e.id}" data-open="entry:${e.id}">
               <span class="when"><time datetime="${e.date}">${d.short}</time></span>
               <span class="txt">

@@ -17,9 +17,11 @@
 <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
+<script src="scenes.js" defer></script>
 <script src="site.js" defer></script>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"><i class="a-rw"></i><i class="a-sp"></i><i class="a-hf"></i><i class="a-pl"></i><i class="a-fam"></i><i class="a-bn"></i><i class="a-kl"></i><div class="a-depth"></div><div class="a-night"></div><div class="a-stars"></div></div>
 <!-- Built by build.mjs from template.html and content/. Edit those, not index.html. -->
 <a class="skip" href="#main">Skip to content</a>
 
@@ -45,6 +47,7 @@
 
 <main id="main">
   <section class="hero wrap">
+    <div class="hero-glow" aria-hidden="true" data-glow></div>
     <div class="hero-text">
       <p class="kicker reveal">An independent lab · Switzerland</p>
       <h1 class="reveal">Small experiments in kind&nbsp;technology.</h1>
@@ -82,7 +85,7 @@
     <p class="stats-note">Counted from GitHub on 21 December 2026.</p>
   </section>
 
-  <section class="wrap block" id="projects" aria-labelledby="projects-h">
+  <section class="wrap block" id="projects" data-amb="kl" aria-labelledby="projects-h">
     <div class="sec-head reveal">
       <h2 id="projects-h">Projects</h2>
       <p>Things that left the bench and met real people. Tap one.</p>
@@ -126,7 +129,7 @@
     </div>
   </section>
 
-  <section class="wrap block" id="bench" aria-labelledby="bench-h">
+  <section class="wrap block" id="bench" data-amb="bn" aria-labelledby="bench-h">
     <div class="sec-head reveal">
       <h2 id="bench-h">On the bench</h2>
       <p>Smaller experiments. Some running, some sleeping, one tastes like chocolate.</p>

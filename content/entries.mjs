@@ -2,8 +2,17 @@
 // project: kindlab | realwake | spinepulse | heartfelt | pulselab | family | bench
 // kind: milestone | release | learning
 // Only real facts. Lists (ideas / broke / decided) are optional.
+// mood: 'dark' (optional) marks a stalling / doubting chapter: the page goes to night while it is in view.
 export const entries = [
   // ---------- KindLab ----------
+  { id: 'kindlab-alive', date: '2026-12-21', project: 'kindlab', kind: 'release',
+    title: 'The page learned to change with you',
+    summary: 'Open RealWake and the sun comes up over the hills. Scroll into a slow week and the page turns to night.',
+    body: [
+      'Every project now opens with its own small moving picture: a sunrise for RealWake, a spine that straightens for SpinePulse, a heartbeat that slows down for Heartfelt, a pulse line for PulseLab, a turning wheel for the family sites and a bubbling flask for the bench. Most of them follow your scrolling.',
+      'The page background takes the colour of whatever you are reading. The further back in the log you go, the darker it gets, and the chapters where I stalled or doubted turn it to night, with a moon next to their titles.',
+      'It is all made from shapes and a little code, nothing loaded from elsewhere, and it all holds still if your device asks for less motion.',
+    ] },
   { id: 'kindlab-live', date: '2026-12-21', project: 'kindlab', kind: 'release',
     title: 'kindlab.app is live, with one dot left open',
     summary: 'Three dots for what exists. A fine dashed ring for whatever comes next.',
@@ -19,7 +28,7 @@ export const entries = [
       'Eight repositories, over a thousand commits and about 260 merged pull requests in four weeks. It was getting hard to see the whole thing, so this page exists to hold it together.',
       'The name: "Lab" because most of this is experiments, some of which fail. "Kind" because the rule is to build things that help people, without fear-based marketing, paywall traps or anything you would not want done to you.',
     ] },
-  { id: 'too-many-ideas', date: '2026-12-21', project: 'kindlab', kind: 'learning',
+  { id: 'too-many-ideas', date: '2026-12-21', project: 'kindlab', kind: 'learning', mood: 'dark',
     title: 'Too many ideas, one attention span',
     summary: 'The bottleneck is not ideas. It is choosing.',
     body: [
@@ -101,7 +110,7 @@ export const entries = [
     title: 'Three guided desk breaks',
     summary: 'And an optional 20-20-20 eye reset: every 20 minutes, look 20 feet away for 20 seconds.',
     body: ['Desktop auto-calibration, counter and fatigue resets, and a 1 frame-per-second mode for old laptops.'] },
-  { id: 'sp-freeze', date: '2026-12-04', project: 'spinepulse', kind: 'learning',
+  { id: 'sp-freeze', date: '2026-12-04', project: 'spinepulse', kind: 'learning', mood: 'dark',
     title: 'One wrong command froze everything',
     summary: 'For six versions the app looked alive and did nothing.',
     body: ['From v0.1.25 to v0.1.31 one command that created a window ran on the main thread. On Windows that deadlocks the event loop: no glow, no call pause, Quit stuck, while the window still looked fine.', 'The fix took one line. The lesson took longer: now a test reads every command before a release and fails if one could block.'] },
@@ -163,7 +172,7 @@ export const entries = [
     title: 'Skinclue: a skin journal that stays on your phone',
     summary: 'Five face zones, measured the same way every day, to find your own triggers.',
     body: ['A three-second daily check-in and 14-day experiments to test one trigger at a time. Camera frames never leave the device. Dormant for now.'] },
-  { id: 'glasswater-pause', date: '2026-12-04', project: 'bench', kind: 'learning',
+  { id: 'glasswater-pause', date: '2026-12-04', project: 'bench', kind: 'learning', mood: 'dark',
     title: 'Glasswater, paused on purpose',
     summary: 'The game that taught me to code. Fun is not the same as a priority.',
     body: ['Version 4.1.25 brought a hand-launched drone, a culvert ramp in the Ossa gorge and a round of audit fixes. Then I stopped. Not because it broke, but because RealWake and SpinePulse matter more right now.', 'Stopping something you enjoy is a skill too. The code is all still there.'] },
@@ -194,7 +203,7 @@ export const entries = [
     title: 'Fudge Labs, batch #1',
     summary: 'A high-protein, lower-sugar brownie. The first batch had kidney beans in it. Yes, really.',
     body: ['Food chemistry turned out to be engineering with a better smell: how beans, proteins, fibres and nut butters change moisture, texture and shelf life, plus the maths behind a Swiss nutrition label.', 'This is where the "Lab" in KindLab comes from.'] },
-  { id: 'fudge-validate', date: '2026-11-10', approx: ['~Nov', 'November 2026, roughly'], project: 'bench', kind: 'learning',
+  { id: 'fudge-validate', date: '2026-11-10', approx: ['~Nov', 'November 2026, roughly'], project: 'bench', kind: 'learning', mood: 'dark',
     title: 'Ask before you bake a company',
     summary: 'Over 130 people scanned a QR code and answered a short survey before anything was registered.',
     body: ['The recipe kept changing (and so did the label: "low sugar" became "-70% sugar" once the numbers backed it), so demand was checked first, with a survey and pitches for local gyms and farm shops.', 'Then the apps took over my evenings, and Fudge Labs went on the shelf. Paused, not forgotten.'] },

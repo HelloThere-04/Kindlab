@@ -53,6 +53,7 @@
   // ---------- scroll: progress bar, timeline rail, orbit drift, nav ----------
   var bar = $('[data-progress]'), rail = $('[data-rail]'), tlMain = $('[data-entries]'), orbit = $('[data-parallax]');
   var navLinks = $$('.nav a'), navSecs = navLinks.map(function (a) { return $(a.getAttribute('href')); });
+  var ambEls = $$('[data-amb]'), ambient = $('.ambient');
   var ticking = false;
   function onScroll() {
     ticking = false;
@@ -65,10 +66,30 @@
     var r = tlMain.getBoundingClientRect();
     rail.style.setProperty('--p', Math.max(0, Math.min(1, (innerHeight * 0.6 - r.top) / r.height)).toFixed(3));
     orbit.style.setProperty('--py', (Math.min(scrollY, 600) * -0.06).toFixed(1) + 'px');
+    // The background takes the colour of whatever sits in the middle of the screen; stalling chapters turn it to night.
+    var mid = innerHeight * 0.5, amb = '';
+    for (var i = 0; i < ambEls.length; i++) {
+      var b = ambEls[i].getBoundingClientRect();
+      if (b.height && b.top <= mid && b.bottom >= mid) { amb = ambEls[i].dataset.amb; if (ambEls[i].tagName === 'LI') break; }
+    }
+    if (root.dataset.amb !== amb) root.dataset.amb = amb;
+    var inTl = r.top < innerHeight && r.bottom > 0;
+    ambient.style.setProperty('--depth', inTl ? (+rail.style.getPropertyValue('--p')).toFixed(3) : 0);
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
+
+  // ---------- a soft light follows the cursor in the intro (mouse and trackpad only) ----------
+  var glow = $('[data-glow]'), hero = $('.hero');
+  if (glow && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    hero.addEventListener('pointermove', function (ev) {
+      if (still.matches) return;
+      var b = hero.getBoundingClientRect();
+      glow.style.setProperty('--gx', (ev.clientX - b.left) + 'px');
+      glow.style.setProperty('--gy', (ev.clientY - b.top) + 'px');
+    });
+  }
 
   // ---------- the rotating question ----------
   var QUESTIONS = [
@@ -144,6 +165,26 @@
 
   // ---------- detail sheet ----------
   var sheet = $('[data-sheet]'), body = $('[data-sheet-body]');
+  var RING = ($('#kl-mark .mr') || { getAttribute: function () { return ''; } }).getAttribute('d');
+  // Scenes are scroll-linked: --s goes 0 to 1 over the first part of the sheet (stars to sunrise, slouch to upright...).
+  // A sheet too short to scroll plays its scene on its own (the sun still rises).
+  var playId = 0;
+  function playScene() {
+    var my = ++playId, t0 = performance.now() + 700;
+    (function step(t) {
+      if (my !== playId || !sheet.open) return;
+      var k = Math.max(0, Math.min(1, (t - t0) / 2600)); k = k * k * (3 - 2 * k);
+      body.style.setProperty('--s', k.toFixed(3)); body.toggleAttribute('data-late', k > 0.55);
+      if (k < 1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+  body.addEventListener('scroll', function () {
+    playId++;
+    if (still.matches || !body.classList.contains('has-scene')) return;
+    var k = Math.min(1, body.scrollTop / (body.classList.contains('short') ? 60 : 75));
+    body.style.setProperty('--s', k.toFixed(3));
+    body.toggleAttribute('data-late', k > 0.55);
+  }, { passive: true });
   var prevBtn = $('[data-sheet-prev]'), nextBtn = $('[data-sheet-next]');
   var current = null, opener = null;
   var byId = {}; DATA.entries.forEach(function (e, i) { e.i = i; byId[e.id] = e; });
@@ -202,7 +243,13 @@
     else if (type === 'bench' && bench[id]) { current = null; html = renderBench(bench[id]); }
     else if (type === 'backdoor') { current = null; html = renderBackdoor(); }
     else return;
-    body.innerHTML = html;
+    var sk = type === 'entry' ? (current.mood === 'dark' ? 'night' : current.project) : type === 'project' ? id : type === 'bench' ? 'bench' : 'kindlab';
+    var scene = window.KLScenes && KLScenes[sk] ? KLScenes[sk](RING) : '';
+    body.classList.toggle('has-scene', !!scene);
+    body.classList.toggle('short', type === 'entry');
+    body.innerHTML = scene ? scene + '<div class="sheet-panel">' + html + '</div>' : html;
+    body.style.setProperty('--s', 0); body.removeAttribute('data-late');
+    if (scene && !still.matches) requestAnimationFrame(function () { if (body.scrollHeight - body.clientHeight < 180) playScene(); });
     body.classList.remove('swap'); void body.offsetWidth; body.classList.add('swap');
     body.scrollTop = 0;
     prevBtn.hidden = nextBtn.hidden = !current;

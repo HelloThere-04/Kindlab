@@ -302,3 +302,121 @@ html.locked { overflow: hidden; }
 }
 .when time { position: relative; z-index: 1; padding: 2px 0; background: var(--bg); border-radius: 6px; }
 .box:hover .when time { background: var(--surface); }
+
+/* ---------- scenes: one moving picture per project at the top of its sheet ---------- */
+.sheet-body.has-scene { padding-top: 0; --s: 0; }
+.scene { position: sticky; top: 0; z-index: 0; height: 230px; margin: 0 -20px; overflow: hidden; border-radius: 0; }
+.short .scene { height: 160px; }
+.scene svg { display: block; width: 100%; height: 100%; }
+.sheet-panel { position: relative; z-index: 1; margin: -26px -20px 0; padding: 24px 20px 0; background: var(--bg); border-radius: 22px 22px 0 0; }
+.sc-cap { position: absolute; left: 20px; bottom: 36px; font: 500 13px/1.3 var(--display); color: rgba(255,255,255,.86); letter-spacing: .01em; }
+.sc-cap span { display: block; transition: opacity .4s, transform .4s var(--ease); }
+.sc-cap .cap-b { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; transform: translateY(6px); }
+.sheet-body[data-late] .sc-cap .cap-a { opacity: 0; transform: translateY(-6px); }
+.sheet-body[data-late] .sc-cap .cap-b { opacity: 1; transform: none; }
+.star { fill: #fff; animation: twinkle 3.2s ease-in-out infinite; }
+.star.t1 { animation-delay: -.8s; animation-duration: 4.1s; } .star.t2 { animation-delay: -1.9s; animation-duration: 2.7s; } .star.t3 { animation-delay: -2.6s; animation-duration: 5s; }
+@keyframes twinkle { 50% { opacity: .25; } }
+/* RealWake: the sun rises over the hills while you scroll */
+.sc-rw .stars { opacity: calc(1 - var(--s) * 1.1); }
+.sc-rw .rw-dawn { opacity: var(--s); }
+.sc-rw .rw-sun { transform: translateY(calc(100px - var(--s) * 195px)); }
+.sc-rw .rw-rays { transform-box: fill-box; transform-origin: center; animation: spin 40s linear infinite; }
+.sc-rw .rw-eye { transform-box: fill-box; transform-origin: center; animation: wink 6s infinite; }
+@keyframes wink { 0%, 92%, 100% { transform: none; } 95% { transform: scaleY(.15); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* SpinePulse: from a C-curve to upright */
+.sc-sp .v { transform: rotate(calc((1 - var(--s)) * 6deg)); }
+.sc-sp .v0 { transform: translateX(calc((1 - var(--s)) * -34px)); }
+.sc-sp .v rect { fill: #4cc7b0; fill-opacity: .85; }
+.sc-sp .v1 { transform-origin: 200px 187px; }
+.sc-sp .v2 { transform-origin: 200px 165px; }
+.sc-sp .v3 { transform-origin: 200px 143px; }
+.sc-sp .v4 { transform-origin: 200px 121px; }
+.sc-sp .v5 { transform-origin: 200px 99px; }
+.sc-sp .v6 { transform-origin: 200px 77px; }
+.sc-sp .sp-glow { opacity: calc((1 - var(--s)) * .9); animation: glowpulse 2.4s ease-in-out infinite; }
+@keyframes glowpulse { 50% { opacity: calc((1 - var(--s)) * .35); } }
+/* Heartfelt */
+.sc-hf .hf-heart { transform-box: fill-box; transform-origin: center; animation: beat 1s ease-in-out infinite; }
+.sheet-body[data-late] .sc-hf .hf-heart { animation-duration: 1.6s; }
+@keyframes beat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(.98); } }
+.sc-hf .ring { transform-box: fill-box; transform-origin: center; animation: ring 2s ease-out infinite; opacity: 0; }
+.sc-hf .r2 { animation-delay: 1s; }
+@keyframes ring { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(3.2); opacity: 0; } }
+.sc-hf .lava { animation: drift 14s ease-in-out infinite alternate; }
+.sc-hf .lb { animation-duration: 18s; animation-direction: alternate-reverse; }
+@keyframes drift { to { transform: translate(40px, -20px) scale(1.15); } }
+/* PulseLab */
+.sc-pl .pl-wave { animation: wave 3s linear infinite; }
+@keyframes wave { to { transform: translateX(-200px); } }
+.sc-pl .pl-scan { animation: scan 4s linear infinite; }
+@keyframes scan { from { transform: translateX(-10px); } to { transform: translateX(410px); } }
+/* Family: the wheel turns with the scroll and on its own */
+.sc-fam .fam-wheel { transform-origin: 200px 110px; transform: rotate(calc(var(--s) * 240deg)); }
+.sc-fam .fam-spin { transform-origin: 200px 110px; animation: spin 24s linear infinite; }
+.sc-fam .fam-stitch { animation: stitch 6s linear infinite; }
+@keyframes stitch { to { transform: translateX(-16px); } }
+/* Bench */
+.sc-bn .b { animation: bubble 3s ease-in infinite; opacity: 0; }
+.sc-bn .b1 { animation-delay: .7s; } .sc-bn .b2 { animation-delay: 1.4s; } .sc-bn .b3 { animation-delay: 2.1s; }
+@keyframes bubble { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-110px); opacity: 0; } }
+/* KindLab: the open slot turns, slowly */
+.sc-kl .kl-ring { transform-origin: 34px 34px; animation: spin 30s linear infinite; }
+/* Night: a stalling chapter */
+.sc-night .nt-moon { transform: translateY(calc(var(--s) * -14px)); }
+.sc-night .nt-q text { animation: floatq 7s ease-in-out infinite; opacity: .5; }
+.sc-night .nt-q .q2 { animation-delay: -2.3s; } .sc-night .nt-q .q3 { animation-delay: -4.6s; }
+@keyframes floatq { 50% { transform: translateY(-10px); opacity: .15; } }
+@media (min-width: 880px) {
+  .scene { height: 270px; margin: 0 -40px; } .short .scene { height: 190px; }
+  .sheet-panel { margin: -26px -40px 0; padding: 30px 40px 0; }
+  .sc-cap { left: 40px; font-size: 14px; }
+}
+
+/* ---------- ambient: the page's light follows what you are looking at ---------- */
+.ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.ambient i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; opacity: 0; transition: opacity 1.2s ease; animation: amb 22s ease-in-out infinite alternate; }
+.ambient .a-rw { left: -25vmax; top: -10vmax; background: radial-gradient(closest-side, rgba(240,138,75,.16), transparent); }
+.ambient .a-sp { right: -25vmax; top: 10vmax; background: radial-gradient(closest-side, rgba(31,158,137,.15), transparent); animation-direction: alternate-reverse; }
+.ambient .a-hf { left: -20vmax; bottom: -25vmax; background: radial-gradient(closest-side, rgba(217,70,111,.13), transparent); }
+.ambient .a-pl { right: -20vmax; bottom: -20vmax; background: radial-gradient(closest-side, rgba(58,111,224,.14), transparent); animation-direction: alternate-reverse; }
+.ambient .a-fam { left: 10vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(122,90,200,.14), transparent); }
+.ambient .a-bn { right: -25vmax; top: -15vmax; background: radial-gradient(closest-side, rgba(192,137,46,.15), transparent); }
+.ambient .a-kl { left: 15vmax; top: 15vmax; background: radial-gradient(closest-side, rgba(154,163,178,.14), transparent); }
+@keyframes amb { to { transform: translate(6vmax, 4vmax) scale(1.1); } }
+:root[data-amb="rw"] .a-rw, :root[data-amb="sp"] .a-sp, :root[data-amb="hf"] .a-hf, :root[data-amb="pl"] .a-pl,
+:root[data-amb="fam"] .a-fam, :root[data-amb="bn"] .a-bn, :root[data-amb="kl"] .a-kl { opacity: 1; }
+/* Deeper into the past, the page dims a little. Stalling chapters turn it to night. */
+.ambient .a-depth, .ambient .a-night { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+.ambient .a-depth { background: linear-gradient(180deg, transparent, rgba(30,36,52,.07)); opacity: var(--depth, 0); }
+.ambient .a-night { background: linear-gradient(180deg, #e4e7f1, #eef0f6); }
+.ambient .a-stars { position: absolute; inset: -50px 0 0; opacity: 0; transition: opacity 1.6s ease; background-image: radial-gradient(1.4px 1.4px at 12% 18%, var(--star) 50%, transparent), radial-gradient(1px 1px at 33% 72%, var(--star) 50%, transparent), radial-gradient(1.6px 1.6px at 58% 30%, var(--star) 50%, transparent), radial-gradient(1px 1px at 76% 64%, var(--star) 50%, transparent), radial-gradient(1.3px 1.3px at 88% 12%, var(--star) 50%, transparent), radial-gradient(1px 1px at 22% 46%, var(--star) 50%, transparent), radial-gradient(1.2px 1.2px at 47% 88%, var(--star) 50%, transparent), radial-gradient(1px 1px at 68% 8%, var(--star) 50%, transparent), radial-gradient(1.5px 1.5px at 92% 84%, var(--star) 50%, transparent), radial-gradient(1px 1px at 5% 90%, var(--star) 50%, transparent); background-size: 520px 520px; --star: rgba(70,80,110,.5); }
+:root[data-amb="night"] .a-night { opacity: 1; }
+:root[data-amb="night"] .a-stars { opacity: 1; animation: starsdrift 60s linear infinite; }
+@keyframes starsdrift { to { transform: translateY(50px); } }
+:root[data-theme="dark"] .ambient .a-night { background: linear-gradient(180deg, #03050b, #080b14); }
+:root[data-theme="dark"] .ambient .a-stars { --star: rgba(255,255,255,.75); }
+:root[data-theme="dark"] .ambient .a-depth { background: linear-gradient(180deg, transparent, rgba(0,0,0,.35)); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ambient .a-night { background: linear-gradient(180deg, #03050b, #080b14); }
+  :root:not([data-theme="light"]) .ambient .a-stars { --star: rgba(255,255,255,.75); }
+  :root:not([data-theme="light"]) .ambient .a-depth { background: linear-gradient(180deg, transparent, rgba(0,0,0,.35)); }
+}
+/* stalling entries in the log: a little dimmer, a moon instead of an arrow */
+.entry.mood-dark .box { background: linear-gradient(120deg, rgba(20,26,44,.06), transparent 70%); }
+.entry.mood-dark .title::after { content: " ☾"; color: var(--text3); font-weight: 400; }
+
+/* the hero follows your cursor with a soft light (laptops only) */
+.hero { position: relative; }
+.hero-glow { position: absolute; left: 0; top: 0; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; pointer-events: none; z-index: -1; opacity: 0; transition: opacity .6s; background: radial-gradient(closest-side, rgba(58,111,224,.10), rgba(31,158,137,.06) 45%, transparent); transform: translate(var(--gx, 50vw), var(--gy, 200px)); }
+.hero:hover .hero-glow { opacity: 1; }
+@media (hover: none), (pointer: coarse) { .hero-glow { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .star, .rw-rays, .rw-eye, .sp-glow, .hf-heart, .ring, .lava, .pl-wave, .pl-scan, .fam-spin, .fam-stitch, .b, .kl-ring, .nt-q text, .ambient i, .ambient .a-stars { animation: none !important; }
+  .sc-rw .rw-sun { transform: translateY(-40px); } .sc-rw .rw-dawn { opacity: .7; } .sc-rw .stars { opacity: .3; }
+  .sc-bn .b { opacity: .7; }
+  .ambient i, .ambient .a-night, .ambient .a-stars, .sc-cap span { transition: none; }
+  .hero-glow { display: none; }
+}
