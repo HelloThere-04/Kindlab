@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New log entry: the great usage-limit heist (a learning about priorities).
 - Log dates checked against the repos: the three KindLab launch entries are one now, Fudge Labs batch #1 has its real date (28 Oct). Everything still on 21 Dec really happened that day.
 - Fudge Labs survey entry now uses the real Tally numbers (253 views, 49 answers) instead of "over 130 scans".
 - Fudge Labs is a project again (off the bench): own colour, icon, scene (a slab sliced as you scroll), filter chip, picture gallery from Jonas, the tester flyer on its survey entry (QR code blurred) and a log entry about the comeback.
