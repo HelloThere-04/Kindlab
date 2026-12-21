@@ -94,6 +94,16 @@ export const entries = [
     body: ['The first idea was simple and strict: lean on AlarmKit so the alarm rings through Silent mode, hold the volume up, and make you solve math or move before it stops. Math, photo match and camera exercises came first, plus a follow-the-dot emergency override.'] },
 
   // ---------- SpinePulse ----------
+  { id: 'sp-website', date: '2026-12-21', project: 'spinepulse', kind: 'release',
+    title: 'SpinePulse gets a new face and its own website',
+    summary: 'A new logo of twisted teal ribbons, and a website at kindlab.app/spinepulse where you can try it live.',
+    image: 'img/sp-icon.webp', imageAlt: 'The new SpinePulse icon: two twisted teal ribbons', contain: true,
+    body: [
+      'The new logo is two ribbons twisting around each other, like a spine that keeps moving. It is now on the app, the tray, the installer and the website, with a new launch animation to match.',
+      'The website tells the story as you scroll and lets you try the real calibration and a live check in your browser. The camera picture stays on your device there too. It lives under the KindLab address now, next to this page.',
+      'The app also asks for feedback and a rating now, checks in every few days, and says plainly that it is free during early access.',
+    ],
+    link: ['https://kindlab.app/spinepulse/', 'Visit the SpinePulse website'] },
   { id: 'sp-fewer-alerts', date: '2026-12-20', project: 'spinepulse', kind: 'release',
     title: 'Fewer wrong "upper back" alerts',
     summary: 'Leaning in looked like slouching. Now it is subtracted properly.',
