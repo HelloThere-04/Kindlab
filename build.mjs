@@ -7,7 +7,7 @@ import { projects, bench } from './content/projects.mjs';
 import { entries } from './content/entries.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const PROJ = { kindlab: ['kl', 'KindLab'], realwake: ['rw', 'RealWake'], spinepulse: ['sp', 'SpinePulse'], heartfelt: ['hf', 'Heartfelt'], pulselab: ['pl', 'PulseLab'], family: ['fam', 'Family'], bench: ['bn', 'The bench'] };
+const PROJ = { kindlab: ['kl', 'KindLab'], realwake: ['rw', 'RealWake'], spinepulse: ['sp', 'SpinePulse'], heartfelt: ['hf', 'Heartfelt'], pulselab: ['pl', 'PulseLab'], family: ['fam', 'Family'], fudge: ['fl', 'Fudge Labs'], bench: ['bn', 'The bench'] };
 const KIND = { milestone: 'Milestone', release: 'Release', learning: 'Learning' };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const dayOf = (e) => { const x = day(e.date); return e.approx ? { ...x, short: e.approx[0], long: e.approx[1] } : x; };
@@ -66,7 +66,7 @@ tl += '\n        </ol>\n      </div>';
 // Chip counts
 const count = (f) => entries.filter((e) => f === 'all' || e.project === f || e.kind === f || (f === 'pulse' && (e.project === 'heartfelt' || e.project === 'pulselab'))).length;
 const chip = (f, label, c = '') => `<button type="button" class="chip${c ? ' c-' + c : ''}" aria-pressed="${f === 'all'}" data-filter="${f}">${c ? '<i></i>' : ''}${label}<span class="n">${count(f)}</span></button>`;
-const chips = [chip('all', 'All'), chip('realwake', 'RealWake', 'rw'), chip('spinepulse', 'SpinePulse', 'sp'), chip('pulse', 'Heartfelt &amp; PulseLab', 'hf'), chip('family', 'Family', 'fam'), chip('bench', 'The bench', 'bn'), chip('learning', 'Learnings only')].join('\n        ');
+const chips = [chip('all', 'All'), chip('realwake', 'RealWake', 'rw'), chip('spinepulse', 'SpinePulse', 'sp'), chip('pulse', 'Heartfelt &amp; PulseLab', 'hf'), chip('family', 'Family', 'fam'), chip('fudge', 'Fudge Labs', 'fl'), chip('bench', 'The bench', 'bn'), chip('learning', 'Learnings only')].join('\n        ');
 
 // Data for the detail sheets (read by site.js; not executed)
 const data = {

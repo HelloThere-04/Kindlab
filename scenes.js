@@ -89,6 +89,16 @@
       '<path d="M-10 196C80 186 160 200 240 192S350 186 410 194V230H-10Z" fill="#0b0f1c"/>',
       '<p class="sc-cap"><span class="cap-a">Not every week moves forward…</span><span class="cap-b">…some just ask better questions.</span></p>');
   };
+  // Fudge Labs: a slab on parchment that gets sliced as you scroll.
+  S.fudge = function () {
+    var slab = function (x, cls) { return '<g class="' + cls + '"><rect x="' + x + '" y="112" width="70" height="46" rx="6" fill="#3a2216"/><rect x="' + x + '" y="112" width="70" height="10" rx="5" fill="#4d2e1e"/>' +
+      '<path d="M' + (x + 10) + ' 118q10-5 20 0t20 0" stroke="#6b4430" stroke-width="2" fill="none" opacity=".6"/></g>'; };
+    return svg('sc-fl', '<rect width="400" height="220" fill="#1d130e"/><path d="M60 150h280l-14 30H74Z" fill="#e8dcc6" opacity=".9"/>' +
+      slab(95, 'fl-s1') + slab(165, 'fl-s2') + slab(235, 'fl-s3') +
+      '<g class="steam" fill="none" stroke="#e8dcc6" stroke-width="2" stroke-linecap="round"><path class="w1" d="M150 100q-6-10 0-20t0-20"/><path class="w2" d="M200 98q-6-10 0-20t0-20"/><path class="w3" d="M250 100q-6-10 0-20t0-20"/></g>' +
+      '<g fill="#2a170e"><rect class="chunk" x="72" y="62" width="14" height="10" rx="2"/><rect class="chunk" x="318" y="48" width="12" height="9" rx="2"/></g>',
+      '<p class="sc-cap"><span class="cap-a">One recipe at a time…</span><span class="cap-b">…then ask who wants a bite.</span></p>');
+  };
   S.pulse = S.pulselab;
   window.KLScenes = S;
 })();
