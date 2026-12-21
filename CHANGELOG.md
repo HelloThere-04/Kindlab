@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Contact address is now hello@kindlab.app.
 - Deeper second version: new copy, a rotating "currently wondering" question, stats, the rules of the lab
   (with a hidden fourth), a bench of smaller experiments, and 40 log entries from September to today.
 - Everything reacts: project cards, orbit planets and bench items open detail sheets; every log entry opens its own
