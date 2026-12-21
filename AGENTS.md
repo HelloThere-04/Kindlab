@@ -36,5 +36,7 @@ the built `index.html` is committed).
 - English, honest, a little curious. Only real facts: never invent dates, numbers or events. Approximate dates say so.
 - Nothing private: no health numbers, exact recipes, school names or addresses.
 - No ads, trackers, cookies or third-party requests (`_headers` CSP: everything from 'self', no inline styles or scripts).
+  One exception: the Cloudflare Web Analytics beacon (cookie-free visit counts, `static.cloudflareinsights.com`,
+  allowed in the CSP). Nothing else.
 - Animations: opacity and transform, plus a one-time blur on reveal. All of it stops under Reduce Motion.
   Content must be readable without JS.
