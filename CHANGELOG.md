@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Cookie-free visit counts with Cloudflare Web Analytics (no cookies, no profiles); footer says so.
 - SpinePulse logo file renamed so phones that cached the old picture show the new logo.
 - Sitemap index also lists RealWake's sitemap (realwake.kindlab.app).
 - Search engines: `robots.txt`, a sitemap for KindLab's page, a sitemap index that also lists SpinePulse's sitemap, and a canonical link.
