@@ -55,6 +55,23 @@ export const projects = [
     facts: [['Centre Ambande', 'Live since 21 Dec 2026'], ['EasyTag', 'Moving from Jimdo']],
     links: [['https://centre-ambande.ch', 'centre-ambande.ch'], ['https://easytag.ch', 'easytag.ch']],
   },
+  {
+    id: 'fudge', c: 'fl', name: 'Fudge Labs', icon: 'fl', status: 'Coming back',
+    line: 'Dark chocolate fudge with honest macros, handmade in Oberkirch.',
+    image: 'img/fl-logo.webp', imageAlt: 'The Fudge Labs Oberkirch stamp logo', contain: true,
+    about: [
+      'A handmade dark chocolate fudge brownie with more protein and far less sugar, sold chilled. It is where the "Lab" in KindLab comes from: the first project where I tested, measured and wrote everything down.',
+      'It went on the shelf when the apps took over my evenings. Now it has its own repository with every batch log, what worked and what failed, the labels and the flyers, and it is coming back step by step: one recipe, packaging that lasts in the fridge, then real testers.',
+    ],
+    facts: [['Product', 'Dark chocolate fudge, chilled'], ['Made', 'By hand in Oberkirch (LU)'], ['Slogan', '«Pure Fudgy Heaven. Honest Macros.»'], ['Status', 'Recipe and packaging tests']],
+    gallery: [
+      ['img/fl-tray.webp', 'A pan of fudge brownie, straight out of the oven'],
+      ['img/fl-piece.webp', 'A piece of the fudge brownie, held up to the light'],
+      ['img/fl-wrapped.webp', 'Two wrapped bars with the Dark Chocolate Fudge label'],
+      ['img/fl-label.webp', 'The label design: Dark Chocolate Fudge, 22%+ protein, -70% sugar'],
+      ['img/fl-flyer.webp', 'The "Testesser gesucht!" flyer that asked for testers (QR code blurred)'],
+    ],
+  },
 ];
 
 // Smaller things on the bench. Honest status, no promises.
@@ -62,5 +79,4 @@ export const bench = [
   { id: 'glasswater', name: 'Glasswater', state: 'Paused', note: 'Started as APEX ARENA 3D, a browser shooter. The project that got me into programming. Paused on purpose: fun, not a priority.', url: 'https://apexarena3d.pages.dev' },
   { id: 'skinclue', name: 'Skinclue', state: 'Dormant', note: 'An on-device skin journal that looks for your own triggers with 14-day experiments.' },
   { id: 'sleepab', name: 'Sleep A/B Logger', state: 'In use', note: 'A tiny app for personal sleep experiments, like mouth tape versus none.', url: 'https://sleep-ab.pages.dev' },
-  { id: 'fudge', name: 'Fudge Labs', state: 'Paused', note: 'High-protein, lower-sugar fudge brownies. Where the "Lab" in KindLab comes from.' },
 ];

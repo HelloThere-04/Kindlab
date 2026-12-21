@@ -190,7 +190,7 @@
   var byId = {}; DATA.entries.forEach(function (e, i) { e.i = i; byId[e.id] = e; });
   var proj = {}; DATA.projects.forEach(function (p) { proj[p.id] = p; });
   var bench = {}; DATA.bench.forEach(function (b) { bench[b.id] = b; });
-  var FILTER_FOR = { realwake: 'realwake', spinepulse: 'spinepulse', heartfelt: 'pulse', pulselab: 'pulse', family: 'family' };
+  var FILTER_FOR = { realwake: 'realwake', spinepulse: 'spinepulse', heartfelt: 'pulse', pulselab: 'pulse', family: 'family', fudge: 'fudge' };
 
   function ext(url, label, cls) { return '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + ' ↗</a>'; }
   function lists(l) {
@@ -213,13 +213,18 @@
       '<div class="s-actions">' + (e.link ? ext(e.link[0], e.link[1], 's-primary') : '') +
       (proj[e.project] ? '<button type="button" class="s-secondary" data-goto="project:' + e.project + '">About ' + esc(proj[e.project].name) + '</button>' : '') + '</div></div>';
   }
+  // A gallery shows each picture whole, at its own shape (never cropped).
+  function gallery(g) {
+    if (!g || !g.length) return '';
+    return '<div class="s-gallery">' + g.map(function (x) { return '<img src="' + esc(x[0]) + '" alt="' + esc(x[1]) + '" loading="lazy">'; }).join('') + '</div>';
+  }
   function renderProject(p) {
     var img = p.image ? '<img class="s-img' + (p.contain ? ' contain' : '') + '" src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || '') + '">' : '';
     var links = (p.links || (p.url ? [[p.url, p.urlLabel]] : [])).map(function (l, i) { return ext(l[0], l[1], i ? 's-secondary' : 's-primary'); }).join('');
     var facts = p.facts ? '<dl class="s-facts">' + p.facts.map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>'; }).join('') + '</dl>' : '';
     var f = FILTER_FOR[p.id];
     return '<div class="c-' + p.c + '"><p class="meta">' + esc(p.status) + '</p><h2 id="sheet-title">' + esc(p.name) + '</h2>' +
-      '<p class="lead">' + esc(p.line) + '</p>' + img + p.about.map(function (x) { return '<p class="b">' + esc(x) + '</p>'; }).join('') + facts +
+      '<p class="lead">' + esc(p.line) + '</p>' + img + p.about.map(function (x) { return '<p class="b">' + esc(x) + '</p>'; }).join('') + facts + gallery(p.gallery) +
       '<div class="s-actions">' + links + (f ? '<button type="button" class="s-secondary" data-show-log="' + f + '">Show its log</button>' : '') + '</div>' +
       related(function (e) { return e.project === p.id; }) + '</div>';
   }

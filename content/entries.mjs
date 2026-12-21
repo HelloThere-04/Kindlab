@@ -1,10 +1,19 @@
 // The timeline. Newest first is not required: build.mjs sorts by date.
-// project: kindlab | realwake | spinepulse | heartfelt | pulselab | family | bench
+// project: kindlab | realwake | spinepulse | heartfelt | pulselab | family | fudge | bench
 // kind: milestone | release | learning
 // Only real facts. Lists (ideas / broke / decided) are optional.
 // mood: 'dark' (optional) marks a stalling / doubting chapter: the page goes to night while it is in view.
 export const entries = [
   // ---------- KindLab ----------
+  { id: 'fudge-back', date: '2026-12-21', project: 'fudge', kind: 'milestone',
+    title: 'Fudge Labs comes off the shelf',
+    summary: 'The brownie project that started the "Lab" gets its own repository, and a second chance.',
+    image: 'img/fl-wrapped.webp', imageAlt: 'Two wrapped bars with the Dark Chocolate Fudge label',
+    body: [
+      'Fudge Labs went on the shelf in November, when the apps took over my evenings. The tester survey had gone well, so it was never really over.',
+      'Now everything from those weeks lives in one place: the batch logs, what worked and what failed, the label, the flyers and the open questions. The next steps are clear: lock one recipe, find packaging that survives six days in the fridge, and get the first real testers.',
+      'No date yet. It comes back as the apps allow.',
+    ] },
   { id: 'kindlab-alive', date: '2026-12-21', project: 'kindlab', kind: 'release',
     title: 'The page learned to change with you',
     summary: 'Open RealWake and the sun comes up over the hills. Scroll into a slow week and the page turns to night.',
@@ -209,11 +218,12 @@ export const entries = [
     title: 'Two tiny apps, just for me',
     summary: 'A training log for calisthenics, kickboxing and running, and a zero-spend streak for school days.',
     body: ['Turning a fuzzy goal into a one-tap daily habit. Nobody else needed to use them, which made them perfect practice.'] },
-  { id: 'fudge-batch-1', date: '2026-10-20', approx: ['~Oct', 'October 2026, roughly'], project: 'bench', kind: 'milestone',
+  { id: 'fudge-batch-1', date: '2026-10-20', approx: ['~Oct', 'October 2026, roughly'], project: 'fudge', kind: 'milestone',
     title: 'Fudge Labs, batch #1',
     summary: 'A high-protein, lower-sugar brownie. The first batch had kidney beans in it. Yes, really.',
     body: ['Food chemistry turned out to be engineering with a better smell: how beans, proteins, fibres and nut butters change moisture, texture and shelf life, plus the maths behind a Swiss nutrition label.', 'This is where the "Lab" in KindLab comes from.'] },
-  { id: 'fudge-validate', date: '2026-11-10', approx: ['~Nov', 'November 2026, roughly'], project: 'bench', kind: 'learning', mood: 'dark',
+  { id: 'fudge-validate', date: '2026-11-10', approx: ['~Nov', 'November 2026, roughly'], project: 'fudge', kind: 'milestone',
+    image: 'img/fl-flyer.webp', imageAlt: 'The "Testesser gesucht!" flyer that asked for testers (QR code blurred)',
     title: 'Ask before you bake a company',
     summary: 'Over 130 people scanned a QR code and answered a short survey before anything was registered.',
     body: ['The recipe kept changing (and so did the label: "low sugar" became "-70% sugar" once the numbers backed it), so demand was checked first, with a survey and pitches for local gyms and farm shops.', 'Then the apps took over my evenings, and Fudge Labs went on the shelf. Paused, not forgotten.'] },

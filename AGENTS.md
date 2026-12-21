@@ -12,7 +12,7 @@ the built `index.html` is committed).
 
 ## Files
 - `content/entries.mjs`: the log. One object per entry: `id`, `date` (YYYY-MM-DD), `project`
-  (kindlab | realwake | spinepulse | heartfelt | pulselab | family | bench), `kind` (milestone | release | learning),
+  (kindlab | realwake | spinepulse | heartfelt | pulselab | family | fudge | bench), `kind` (milestone | release | learning),
   `title`, `summary`, `body` (paragraphs), optional `lists` ({heading: [items]}), `image`, `link` ([url, label]),
   `approx` ([short, long] date labels for entries whose exact date is unknown), `mood: 'dark'` for a stalling or
   doubting chapter (page turns to night while it is in view; ask Jonas before marking more). Sorted by date at build time.

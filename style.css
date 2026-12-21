@@ -11,6 +11,7 @@
   --pl: #3a6fe0; --pl-ink: #2453c4; --pl-tint: #ebf0fc;
   --fam: #7a5ac8; --fam-ink: #5d3fae; --fam-tint: #f1edfa;
   --bn: #c0892e; --bn-ink: #8a5f14; --bn-tint: #faf3e6;
+  --fl: #8b5a3c; --fl-ink: #6e4128; --fl-tint: #f6eee9;
   --kl: #0e1116; --kl-ink: #0e1116; --kl-tint: #f2f3f5;
   --display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --mring: #9aa3b2; --pad: 20px; --ease: cubic-bezier(.2,.7,.2,1);
@@ -21,7 +22,7 @@
   --invert: #eceff4; --invert-text: #0d1015; --scrim: rgba(0,0,0,.6);
   --rw-ink: #f6a676; --rw-tint: rgba(240,138,75,.13); --sp-ink: #4cc7b0; --sp-tint: rgba(31,158,137,.15);
   --hf-ink: #f07a9a; --hf-tint: rgba(217,70,111,.15); --pl-ink: #85a6f2; --pl-tint: rgba(58,111,224,.17);
-  --fam-ink: #b39cf0; --fam-tint: rgba(122,90,200,.18); --bn-ink: #e3b25f; --bn-tint: rgba(192,137,46,.15);
+  --fam-ink: #b39cf0; --fam-tint: rgba(122,90,200,.18); --bn-ink: #e3b25f; --bn-tint: rgba(192,137,46,.15); --fl-ink: #d9a27f; --fl-tint: rgba(139,90,60,.2);
   --kl: #eceff4; --kl-ink: #eceff4; --kl-tint: #171b22; --mring: #8a93a1;
   color-scheme: dark;
 }
@@ -31,7 +32,7 @@
     --invert: #eceff4; --invert-text: #0d1015; --scrim: rgba(0,0,0,.6);
     --rw-ink: #f6a676; --rw-tint: rgba(240,138,75,.13); --sp-ink: #4cc7b0; --sp-tint: rgba(31,158,137,.15);
     --hf-ink: #f07a9a; --hf-tint: rgba(217,70,111,.15); --pl-ink: #85a6f2; --pl-tint: rgba(58,111,224,.17);
-    --fam-ink: #b39cf0; --fam-tint: rgba(122,90,200,.18); --bn-ink: #e3b25f; --bn-tint: rgba(192,137,46,.15);
+    --fam-ink: #b39cf0; --fam-tint: rgba(122,90,200,.18); --bn-ink: #e3b25f; --bn-tint: rgba(192,137,46,.15); --fl-ink: #d9a27f; --fl-tint: rgba(139,90,60,.2);
     --kl: #eceff4; --kl-ink: #eceff4; --kl-tint: #171b22; --mring: #8a93a1;
     color-scheme: dark;
   }
@@ -57,6 +58,7 @@ button { font: inherit; color: inherit; }
 .c-pl { --c: var(--pl); --ink: var(--pl-ink); --tint: var(--pl-tint); }
 .c-fam { --c: var(--fam); --ink: var(--fam-ink); --tint: var(--fam-tint); }
 .c-bn { --c: var(--bn); --ink: var(--bn-ink); --tint: var(--bn-tint); }
+.c-fl { --c: var(--fl); --ink: var(--fl-ink); --tint: var(--fl-tint); }
 .c-kl { --c: var(--kl); --ink: var(--kl-ink); --tint: var(--kl-tint); }
 
 /* header */
@@ -384,10 +386,11 @@ html.locked { overflow: hidden; }
 .ambient .a-pl { right: -20vmax; bottom: -20vmax; background: radial-gradient(closest-side, rgba(58,111,224,.14), transparent); animation-direction: alternate-reverse; }
 .ambient .a-fam { left: 10vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(122,90,200,.14), transparent); }
 .ambient .a-bn { right: -25vmax; top: -15vmax; background: radial-gradient(closest-side, rgba(192,137,46,.15), transparent); }
+.ambient .a-fl { left: -20vmax; top: 20vmax; background: radial-gradient(closest-side, rgba(139,90,60,.16), transparent); animation-direction: alternate-reverse; }
 .ambient .a-kl { left: 15vmax; top: 15vmax; background: radial-gradient(closest-side, rgba(154,163,178,.14), transparent); }
 @keyframes amb { to { transform: translate(6vmax, 4vmax) scale(1.1); } }
 :root[data-amb="rw"] .a-rw, :root[data-amb="sp"] .a-sp, :root[data-amb="hf"] .a-hf, :root[data-amb="pl"] .a-pl,
-:root[data-amb="fam"] .a-fam, :root[data-amb="bn"] .a-bn, :root[data-amb="kl"] .a-kl { opacity: 1; }
+:root[data-amb="fam"] .a-fam, :root[data-amb="bn"] .a-bn, :root[data-amb="fl"] .a-fl, :root[data-amb="kl"] .a-kl { opacity: 1; }
 /* Deeper into the past, the page dims a little. Stalling chapters turn it to night. */
 .ambient .a-depth, .ambient .a-night { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
 .ambient .a-depth { background: linear-gradient(180deg, transparent, rgba(30,36,52,.07)); opacity: var(--depth, 0); }
@@ -421,3 +424,16 @@ html.locked { overflow: hidden; }
   .ambient i, .ambient .a-night, .ambient .a-stars, .sc-cap span { transition: none; }
   .hero-glow { display: none; }
 }
+
+/* gallery in a project sheet: whole pictures, two columns */
+.s-gallery { columns: 2; column-gap: 10px; margin-top: 18px; }
+.s-gallery img { display: block; width: 100%; height: auto; margin-bottom: 10px; border-radius: 14px; break-inside: avoid; background: var(--surface); }
+/* Fudge Labs: a slab that gets sliced as you scroll, steam rising */
+.sc-fl .fl-s1 { transform: translateX(calc(var(--s) * -16px)); }
+.sc-fl .fl-s3 { transform: translateX(calc(var(--s) * 16px)); }
+.sc-fl .steam path { animation: steam 4s ease-in-out infinite; opacity: 0; }
+.sc-fl .steam .w2 { animation-delay: 1.3s; } .sc-fl .steam .w3 { animation-delay: 2.6s; }
+@keyframes steam { 0% { transform: translateY(10px); opacity: 0; } 30% { opacity: .5; } 100% { transform: translateY(-30px); opacity: 0; } }
+.sc-fl .chunk { animation: chunk 6s ease-in-out infinite alternate; }
+@keyframes chunk { to { transform: translateY(-4px) rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .sc-fl .steam path, .sc-fl .chunk { animation: none !important; } .sc-fl .steam path { opacity: .35; } }
