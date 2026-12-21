@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Pictures are never cropped in detail pages any more: portrait screenshots show whole (so the RealWake pose tracking is visible), landscape photos keep their full height. Log thumbnails focus lower in the picture.
 - Cookie-free visit counts with Cloudflare Web Analytics (no cookies, no profiles); footer says so.
 - SpinePulse logo file renamed so phones that cached the old picture show the new logo.
 - Sitemap index also lists RealWake's sitemap (realwake.kindlab.app).

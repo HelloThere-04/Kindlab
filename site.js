@@ -205,7 +205,7 @@
     return '<div class="s-related"><h3>From the log</h3>' + r.map(function (e) { return '<a href="#/log/' + e.id + '">' + esc(e.title) + ' <span class="date">· ' + esc(e.long) + '</span></a>'; }).join('') + '</div>';
   }
   function renderEntry(e) {
-    var img = e.image ? '<img class="s-img' + (/rw-(alarms|pushups|sleeplab|challenges|barcode)/.test(e.image) ? ' tall' : e.contain ? ' contain' : '') + '" src="' + esc(e.image) + '" alt="' + esc(e.imageAlt || '') + '">' : '';
+    var img = e.image ? '<img class="s-img' + (e.contain ? ' contain' : '') + '" src="' + esc(e.image) + '" alt="' + esc(e.imageAlt || '') + '">' : '';
     return '<div class="c-' + e.c + '"><p class="meta">' + esc(e.pname) + ' · ' + esc(e.kindLabel) + '</p>' +
       '<h2 id="sheet-title">' + esc(e.title) + '</h2><p class="date">' + esc(e.long) + '</p>' +
       '<p class="lead">' + esc(e.summary) + '</p>' + img +
@@ -249,6 +249,11 @@
     body.classList.toggle('short', type === 'entry');
     body.innerHTML = scene ? scene + '<div class="sheet-panel">' + html + '</div>' : html;
     body.style.setProperty('--s', 0); body.removeAttribute('data-late');
+    // Portrait pictures are shown whole (see .s-img.tall), whatever page they are on.
+    body.querySelectorAll('.s-img').forEach(function (im) {
+      var fit = function () { if (!im.classList.contains('contain') && im.naturalHeight > im.naturalWidth * 1.15) im.classList.add('tall'); };
+      if (im.complete && im.naturalWidth) fit(); else im.addEventListener('load', fit, { once: true });
+    });
     if (scene && !still.matches) requestAnimationFrame(function () { if (body.scrollHeight - body.clientHeight < 180) playScene(); });
     body.classList.remove('swap'); void body.offsetWidth; body.classList.add('swap');
     body.scrollTop = 0;
