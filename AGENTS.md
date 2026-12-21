@@ -84,9 +84,9 @@ the list of every site below: when one of them moves, both sides change.
   Jonas's phone kept the old SpinePulse logo because the picture kept its file name: changed pictures get a new name.
 - **Dashed rings drawn with `stroke-dasharray` came out lopsided** (Jonas noticed): the ring is 12 arc segments.
   At 16 px the dashes blur, so the favicon uses a solid ring.
-- **Absolute paths break sites served under a folder.** SpinePulse's site was blank at kindlab.app/spinepulse/
-  until its build used relative paths (`base: './'`). Never write root paths like `/img/x.png` in a site that can
-  live under a prefix.
+- **Absolute paths break sites served under a folder.** Under kindlab.app/spinepulse/, a root path like
+  `/assets/x.js` asks kindlab.app's own root and the page comes up blank, so SpinePulse builds with relative paths
+  (`base: './'`). Never write root paths in a site that can live under a prefix.
 - **Only link a page once it renders.** The SpinePulse link was switched only after its new address really showed
   the site; check the live URL before changing a link.
 - The live check after a deploy matters more than the local one: open the real address (and a phone) before saying it is done.
