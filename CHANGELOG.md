@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Sitemap index also lists RealWake's sitemap (realwake.kindlab.app).
 - Search engines: `robots.txt`, a sitemap for KindLab's page, a sitemap index that also lists SpinePulse's sitemap, and a canonical link.
 - SpinePulse: new twisted-ribbon logo (card icon, orbit, picture, scene colours), link now points to its new website kindlab.app/spinepulse/, and a log entry about both.
 - CSS and JS links carry a content hash (`?v=`), so returning visitors always get the newest version.

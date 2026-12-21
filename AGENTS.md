@@ -27,8 +27,9 @@ the built `index.html` is committed).
 - Links: keep every project URL in `content/projects.mjs` current with where the project really lives (check before each change).
 - `img/`: WebP, max 1000 px. Sources: other repos (RealWake `docs/shots`, family-websites). No faces without a reason.
 - `robots.txt`, `sitemap.xml` (KindLab's own page), `sitemap-index.xml` (lists every sitemap served under
-  kindlab.app, e.g. `/spinepulse/sitemap.xml`; submitted once in Search Console). A new project or path on
-  kindlab.app adds its sitemap there. Only list sitemaps whose URLs are on kindlab.app.
+  kindlab.app and its subdomains, e.g. `/spinepulse/sitemap.xml`, `realwake.kindlab.app/sitemap.xml`; submitted once in
+  the Search Console Domain property). A new project adds its sitemap there. Only list sitemaps whose URLs are on
+  kindlab.app or a subdomain (not *.pages.dev).
 - `fonts/`: self-hosted Space Grotesk and Inter (SIL Open Font License).
 
 ## Rules

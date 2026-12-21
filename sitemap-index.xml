@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Every sitemap served under kindlab.app. Submitted once in Google Search Console; Google re-reads
-     this file, so a new project only needs a line here. List only sitemaps whose URLs are on kindlab.app. -->
+<!-- Every sitemap served under kindlab.app and its subdomains. Submitted once in Google Search Console; Google re-reads
+     this file, so a new project only needs a line here. List only sitemaps whose URLs are on kindlab.app or a subdomain;
+     subdomain sitemaps need the Domain property kindlab.app in Search Console. -->
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap><loc>https://kindlab.app/sitemap.xml</loc></sitemap>
   <sitemap><loc>https://kindlab.app/spinepulse/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://realwake.kindlab.app/sitemap.xml</loc></sitemap>
 </sitemapindex>
