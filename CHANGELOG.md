@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Fudge Labs survey entry now uses the real Tally numbers (253 views, 49 answers) instead of "over 130 scans".
 - Fudge Labs is a project again (off the bench): own colour, icon, scene (a slab sliced as you scroll), filter chip, picture gallery from Jonas, the tester flyer on its survey entry (QR code blurred) and a log entry about the comeback.
 - Project sheets can show a `gallery` of whole pictures.
 - Pictures are never cropped in detail pages any more: portrait screenshots show whole (so the RealWake pose tracking is visible), landscape photos keep their full height. Log thumbnails focus lower in the picture.
