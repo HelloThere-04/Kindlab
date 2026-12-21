@@ -1,0 +1,255 @@
+// KindLab: everything that moves or reacts. No libraries, no tracking.
+(function () {
+  var root = document.documentElement;
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var sysDark = window.matchMedia('(prefers-color-scheme: dark)');
+  var DATA = JSON.parse($('#kl-data').textContent);
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+  // ---------- theme ----------
+  var toggle = $('[data-theme-toggle]');
+  function isDark() { return root.dataset.theme ? root.dataset.theme === 'dark' : sysDark.matches; }
+  function label() { toggle.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode'); }
+  toggle.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('kl-theme', next); } catch (e) {}
+    label();
+  });
+  sysDark.addEventListener('change', label);
+  label();
+
+  // ---------- reveal on scroll ----------
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (list) {
+    var n = 0;
+    list.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.setProperty('--d', Math.min(n++ * 0.06, 0.3) + 's');
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+      if (e.target.classList.contains('stats')) countUp();
+    });
+  }, { rootMargin: '0px 0px -6% 0px' }) : null;
+  $$('.reveal').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
+  if (!io) countUp();
+
+  // ---------- stats count up ----------
+  var counted = false;
+  function countUp() {
+    if (counted) return; counted = true;
+    if (still.matches) return;
+    $$('[data-count]').forEach(function (el) {
+      var end = +el.dataset.count, t0 = performance.now(), dur = 1400;
+      (function step(t) {
+        var k = Math.min(1, (t - t0) / dur); k = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(end * k).toLocaleString('en-US');
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    });
+  }
+
+  // ---------- scroll: progress bar, timeline rail, orbit drift, nav ----------
+  var bar = $('[data-progress]'), rail = $('[data-rail]'), tlMain = $('[data-entries]'), orbit = $('[data-parallax]');
+  var navLinks = $$('.nav a'), navSecs = navLinks.map(function (a) { return $(a.getAttribute('href')); });
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+    var cur = -1;
+    navSecs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
+    navLinks.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+    if (still.matches) return;
+    var r = tlMain.getBoundingClientRect();
+    rail.style.setProperty('--p', Math.max(0, Math.min(1, (innerHeight * 0.6 - r.top) / r.height)).toFixed(3));
+    orbit.style.setProperty('--py', (Math.min(scrollY, 600) * -0.06).toFixed(1) + 'px');
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  // ---------- the rotating question ----------
+  var QUESTIONS = [
+    'What would this look like if it were kind?',
+    'Does it still work at 6 a.m., half asleep?',
+    'What is the smallest version worth shipping?',
+    'Would I want this done to me?',
+    'Which idea deserves the next month?',
+    'What does the camera really see?',
+    'Is this a feature, or just a fear?',
+  ];
+  var qBtn = $('[data-question]'), qText = $('[data-q-text]'), qi = 0;
+  qBtn.addEventListener('click', function () {
+    qi = (qi + 1) % QUESTIONS.length;
+    qBtn.classList.remove('spin'); void qBtn.offsetWidth; qBtn.classList.add('spin');
+    qText.classList.add('swap');
+    setTimeout(function () { qText.textContent = QUESTIONS[qi]; qText.classList.remove('swap'); }, still.matches ? 0 : 220);
+  });
+
+  // ---------- small toys: logo shuffle, the hub, the queue joke ----------
+  var palettes = [['rw', 'sp', 'pl', 'hf'], ['sp', 'pl', 'hf', 'rw'], ['pl', 'hf', 'rw', 'sp'], ['hf', 'rw', 'sp', 'pl']];
+  var pi = 0;
+  function shuffleDots(scope) {
+    pi = (pi + 1) % palettes.length;
+    $$('.dots', scope).forEach(function (d) { $$('i', d).forEach(function (i, k) { i.className = 'c-' + palettes[pi][k]; }); });
+  }
+  $('[data-shuffle]').addEventListener('click', function () { shuffleDots(document); window.scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }); });
+  var HUB = ['Everything orbits the same question.', 'The lab. Small, but it spins.', 'Four dots, five planets. Do not ask.', 'Still here. Try a planet.'];
+  var hi = 0, hub = $('[data-hub]'), hubCap = $('[data-hub-cap]');
+  hub.addEventListener('click', function () {
+    hub.classList.remove('pop'); void hub.offsetWidth; hub.classList.add('pop');
+    shuffleDots(hub); hubCap.textContent = HUB[hi++ % HUB.length];
+  });
+  var JOKES = [
+    'Queue length: classified.',
+    'Rule: one new idea per finished one. I am currently in debt.',
+    'Odds it uses the camera: high.',
+    'It is probably fudge. It is always a little bit fudge.',
+    'Ask again after RealWake ships.',
+    'Fine. Tap once more for the real answer.',
+    'The real answer: SpinePulse, for people who sit all day.',
+  ];
+  var ji = 0, joke = $('[data-joke]'), jokeText = $('[data-joke-text]');
+  joke.addEventListener('click', function () {
+    jokeText.classList.add('swap');
+    setTimeout(function () { jokeText.textContent = JOKES[ji++ % JOKES.length]; jokeText.classList.remove('swap'); }, still.matches ? 0 : 200);
+  });
+
+  // ---------- rules: open all three to find the fourth ----------
+  var rules = $$('[data-rule]'), secret = $('[data-rule-secret]');
+  rules.forEach(function (r) {
+    r.addEventListener('toggle', function () {
+      if (r.open) r.dataset.seen = '1';
+      if (secret.hidden && rules.every(function (x) { return x.dataset.seen; })) { secret.hidden = false; }
+    });
+  });
+
+  // ---------- timeline filter ----------
+  var chips = $$('[data-filter]'), entries = $$('.entry'), months = $$('[data-month]'), empty = $('[data-empty]');
+  function applyFilter(f) {
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.filter === f ? 'true' : 'false'); });
+    var shown = 0;
+    entries.forEach(function (e) {
+      var p = e.dataset.project;
+      var ok = f === 'all' || p === f || e.dataset.kind === f || (f === 'pulse' && (p === 'heartfelt' || p === 'pulselab'));
+      e.hidden = !ok;
+      if (ok) { shown++; e.classList.add('in'); }
+    });
+    months.forEach(function (m) { m.hidden = !$$('.entry', m).some(function (e) { return !e.hidden; }); });
+    empty.hidden = shown > 0;
+    onScroll();
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { applyFilter(c.dataset.filter); }); });
+
+  // ---------- detail sheet ----------
+  var sheet = $('[data-sheet]'), body = $('[data-sheet-body]');
+  var prevBtn = $('[data-sheet-prev]'), nextBtn = $('[data-sheet-next]');
+  var current = null, opener = null;
+  var byId = {}; DATA.entries.forEach(function (e, i) { e.i = i; byId[e.id] = e; });
+  var proj = {}; DATA.projects.forEach(function (p) { proj[p.id] = p; });
+  var bench = {}; DATA.bench.forEach(function (b) { bench[b.id] = b; });
+  var FILTER_FOR = { realwake: 'realwake', spinepulse: 'spinepulse', heartfelt: 'pulse', pulselab: 'pulse', family: 'family' };
+
+  function ext(url, label, cls) { return '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + ' ↗</a>'; }
+  function lists(l) {
+    if (!l) return '';
+    return '<div class="s-lists">' + Object.keys(l).map(function (k) {
+      return '<div><h3>' + esc(k) + '</h3><ul>' + l[k].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    }).join('') + '</div>';
+  }
+  function related(filterFn, skipId) {
+    var r = DATA.entries.filter(function (e) { return filterFn(e) && e.id !== skipId; }).slice(0, 5);
+    if (!r.length) return '';
+    return '<div class="s-related"><h3>From the log</h3>' + r.map(function (e) { return '<a href="#/log/' + e.id + '">' + esc(e.title) + ' <span class="date">· ' + esc(e.long) + '</span></a>'; }).join('') + '</div>';
+  }
+  function renderEntry(e) {
+    var img = e.image ? '<img class="s-img' + (/rw-(alarms|pushups|sleeplab|challenges|barcode)/.test(e.image) ? ' tall' : '') + '" src="' + esc(e.image) + '" alt="' + esc(e.imageAlt || '') + '">' : '';
+    return '<div class="c-' + e.c + '"><p class="meta">' + esc(e.pname) + ' · ' + esc(e.kindLabel) + '</p>' +
+      '<h2 id="sheet-title">' + esc(e.title) + '</h2><p class="date">' + esc(e.long) + '</p>' +
+      '<p class="lead">' + esc(e.summary) + '</p>' + img +
+      (e.body || []).map(function (p) { return '<p class="b">' + esc(p) + '</p>'; }).join('') + lists(e.lists) +
+      '<div class="s-actions">' + (e.link ? ext(e.link[0], e.link[1], 's-primary') : '') +
+      (proj[e.project] ? '<button type="button" class="s-secondary" data-goto="project:' + e.project + '">About ' + esc(proj[e.project].name) + '</button>' : '') + '</div></div>';
+  }
+  function renderProject(p) {
+    var img = p.image ? '<img class="s-img' + (p.contain ? ' contain' : '') + '" src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || '') + '">' : '';
+    var links = (p.links || (p.url ? [[p.url, p.urlLabel]] : [])).map(function (l, i) { return ext(l[0], l[1], i ? 's-secondary' : 's-primary'); }).join('');
+    var facts = p.facts ? '<dl class="s-facts">' + p.facts.map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>'; }).join('') + '</dl>' : '';
+    var f = FILTER_FOR[p.id];
+    return '<div class="c-' + p.c + '"><p class="meta">' + esc(p.status) + '</p><h2 id="sheet-title">' + esc(p.name) + '</h2>' +
+      '<p class="lead">' + esc(p.line) + '</p>' + img + p.about.map(function (x) { return '<p class="b">' + esc(x) + '</p>'; }).join('') + facts +
+      '<div class="s-actions">' + links + (f ? '<button type="button" class="s-secondary" data-show-log="' + f + '">Show its log</button>' : '') + '</div>' +
+      related(function (e) { return e.project === p.id; }) + '</div>';
+  }
+  function renderBench(b) {
+    return '<div class="c-bn"><p class="meta">On the bench · ' + esc(b.state) + '</p><h2 id="sheet-title">' + esc(b.name) + '</h2><p class="lead">' + esc(b.note) + '</p>' +
+      '<div class="s-actions">' + (b.url ? ext(b.url, 'Open it', 's-primary') : '') + '<button type="button" class="s-secondary" data-show-log="bench">Show the bench log</button></div>' +
+      related(function (e) { return e.project === 'bench' && (e.title + e.summary + e.id).toLowerCase().indexOf(b.name.split(' ')[0].toLowerCase()) > -1; }) + '</div>';
+  }
+  function renderBackdoor() {
+    return '<div class="c-kl"><p class="meta">You found the back door</p><h2 id="sheet-title">Open questions on my desk</h2>' +
+      '<p class="lead">Not secrets exactly. Just the things I have not figured out yet.</p>' +
+      '<div class="s-lists"><div><h3>Right now</h3><ul>' + QUESTIONS.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></div></div>' +
+      '<p class="b">If you have an answer to any of them, I would genuinely like to hear it.</p>' +
+      '<div class="s-actions"><a class="s-primary" href="mailto:kindlab.apps@gmail.com?subject=' + encodeURIComponent('Through the back door') + '">Write to me</a></div></div>';
+  }
+
+  function show(key, fromHash) {
+    var parts = key.split(':'), type = parts[0], id = parts[1], html = '';
+    if (type === 'entry' && byId[id]) { current = byId[id]; html = renderEntry(current); }
+    else if (type === 'project' && proj[id]) { current = null; html = renderProject(proj[id]); }
+    else if (type === 'bench' && bench[id]) { current = null; html = renderBench(bench[id]); }
+    else if (type === 'backdoor') { current = null; html = renderBackdoor(); }
+    else return;
+    body.innerHTML = html;
+    body.classList.remove('swap'); void body.offsetWidth; body.classList.add('swap');
+    body.scrollTop = 0;
+    prevBtn.hidden = nextBtn.hidden = !current;
+    if (current) { prevBtn.disabled = current.i === 0; nextBtn.disabled = current.i === DATA.entries.length - 1; }
+    if (!sheet.open) { sheet.showModal(); root.classList.add('locked'); }
+    var hash = type === 'entry' ? '#/log/' + id : '#/' + type + (id ? '/' + id : '');
+    if (!fromHash && location.hash !== hash) history.pushState({ sheet: 1 }, '', hash);
+  }
+  function close(fromHash) {
+    if (!sheet.open) return;
+    var done = function () { sheet.classList.remove('closing'); sheet.close(); root.classList.remove('locked'); if (opener) opener.focus({ preventScroll: true }); };
+    if (still.matches) done(); else { sheet.classList.add('closing'); setTimeout(done, 260); }
+    if (!fromHash && location.hash.indexOf('#/') === 0) history.pushState({}, '', location.pathname + location.search);
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-open],[data-goto],[data-show-log],a[href^="#/log/"]');
+    if (!t) return;
+    if (t.matches('[data-show-log]')) { ev.preventDefault(); close(); applyFilter(t.dataset.showLog); setTimeout(function () { $('#timeline').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); }, 300); return; }
+    ev.preventDefault();
+    if (!sheet.open) opener = t;
+    var key = t.dataset.open || t.dataset.goto || 'entry:' + t.getAttribute('href').slice(6);
+    show(key);
+  });
+  $('[data-sheet-close]').addEventListener('click', function () { close(); });
+  prevBtn.addEventListener('click', function () { if (current && current.i > 0) show('entry:' + DATA.entries[current.i - 1].id); });
+  nextBtn.addEventListener('click', function () { if (current && current.i < DATA.entries.length - 1) show('entry:' + DATA.entries[current.i + 1].id); });
+  sheet.addEventListener('cancel', function (ev) { ev.preventDefault(); close(); });
+  sheet.addEventListener('click', function (ev) { if (ev.target === sheet) close(); });
+  function fromHash() {
+    var h = location.hash, m;
+    if ((m = h.match(/^#\/log\/([\w-]+)$/))) show('entry:' + m[1], true);
+    else if ((m = h.match(/^#\/(project|bench)\/([\w-]+)$/))) show(m[1] + ':' + m[2], true);
+    else if (h === '#/backdoor') show('backdoor', true);
+    else close(true);
+  }
+  addEventListener('popstate', fromHash);
+  if (location.hash.indexOf('#/') === 0) fromHash();
+
+  // ---------- contact: compose an email in the visitor's own mail app ----------
+  var form = $('[data-contact]');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = form.elements.name.value.trim(), msg = form.elements.message.value.trim();
+    location.href = 'mailto:kindlab.apps@gmail.com?subject=' + encodeURIComponent('Hello KindLab' + (name ? ' from ' + name : '')) + '&body=' + encodeURIComponent(msg);
+  });
+
+  // For the curious ones who open the console.
+  try { console.log('%ckindlab', 'font: 700 20px sans-serif', '\nCurious? Good. Try the small dot at the very bottom of the page, or write to kindlab.apps@gmail.com'); } catch (e) {}
+})();
