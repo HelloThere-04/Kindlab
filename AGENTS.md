@@ -66,15 +66,17 @@ the list of every site below: when one of them moves, both sides change.
 | Site | Address | Repo / branch | Hosting | KindLab mention |
 |---|---|---|---|---|
 | KindLab | kindlab.app | Kindlab / `main` | Pages `kindlab` | - |
-| RealWake | realwake.kindlab.app | Wakelock / `docs/` on `dev` | Pages `realwake` | footer "© 2026 KindLab" |
-| SpinePulse site | kindlab.app/spinepulse/ (app: spinepulse.pages.dev/app) | spinepulse / `main` | Pages `spinepulse` + Worker `spinepulse-site` | contact hello@kindlab.app |
-| PulseLab | pulselab.kindlab.app | PulseLab / `main` | Worker `pulselab` | - |
+| RealWake | realwake.kindlab.app | Wakelock / `docs/` on `dev` | Pages `realwake` | "Designed by KindLab" + mark in every footer; homepage signature; press kit |
+| SpinePulse site | kindlab.app/spinepulse/ (app: spinepulse.pages.dev/app) | spinepulse / `main` | Pages `spinepulse` + Worker `spinepulse-site` | "Designed by KindLab" + mark on every page; "by KindLab" in the top bar; FAQ |
+| PulseLab | pulselab.kindlab.app | PulseLab / `main` | Worker `pulselab` | "Designed by KindLab" + mark in the footer and privacy page; info sheet |
 | Centre Ambande | centre-ambande.ch | family-websites / `sites/centre-ambande` | Worker `centre-ambande` | "Designed by KindLab" credit |
 | EasyTag | easytag.ch (preview on workers.dev until the Jimdo move) | family-websites / `sites/easytag` | Worker `easytag` | "Designed by KindLab" credit |
 
 - Each of those repos has its own `AGENTS.md` (RealWake: `docs/AGENTS.md`) and `CHANGELOG.md`.
 - When a project moves, renames or gets a new logo: update `content/projects.mjs`, `img/` (new file name),
   `sitemap-index.xml`, and a log entry; and update the other repo's link to kindlab.app if it has one.
+- Jonas's own sites carry the same words a bit more visibly: the mark (`brand/kindlab-mark-small.svg`, 20 px) + `Designed by KindLab`,
+  linking here, plus one more mention where it fits.
 - Sites made for others (family) carry the discreet credit `Designed by&nbsp;<a href="https://kindlab.app">KindLab</a>`.
 - Visitor counts everywhere: Cloudflare Web Analytics only (cookie-free beacon, one token per site, allowed in each
   site's CSP, mentioned in its privacy text). Never inside an app, an editor preview or the Windows/iOS app webviews.
