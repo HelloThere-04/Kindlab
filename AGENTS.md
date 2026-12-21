@@ -26,6 +26,9 @@ the built `index.html` is committed).
   CSS only (the CSP forbids inline styles). The ambient background (`.ambient`, `data-amb` on `<html>`) is in `style.css`.
 - Links: keep every project URL in `content/projects.mjs` current with where the project really lives (check before each change).
 - `img/`: WebP, max 1000 px. Sources: other repos (RealWake `docs/shots`, family-websites). No faces without a reason.
+- `robots.txt`, `sitemap.xml` (KindLab's own page), `sitemap-index.xml` (lists every sitemap served under
+  kindlab.app, e.g. `/spinepulse/sitemap.xml`; submitted once in Search Console). A new project or path on
+  kindlab.app adds its sitemap there. Only list sitemaps whose URLs are on kindlab.app.
 - `fonts/`: self-hosted Space Grotesk and Inter (SIL Open Font License).
 
 ## Rules

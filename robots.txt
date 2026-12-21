@@ -1,0 +1,6 @@
+# kindlab.app and every project served under it (e.g. /spinepulse/).
+# Google only reads robots.txt at the root of a host, so this file also covers /spinepulse/.
+User-agent: *
+Allow: /
+
+Sitemap: https://kindlab.app/sitemap-index.xml
