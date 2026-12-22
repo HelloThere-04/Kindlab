@@ -11,6 +11,7 @@ The mark: three filled dots for what exists, and a fine dashed ring for whatever
 | `kindlab-app-icon-light.svg` / `.png` | Square icon with a white tile (avatars, apple-touch-icon) |
 | `kindlab-app-icon-dark.svg` / `.png` | Square icon with a dark tile |
 | `../favicon.svg` | Browser tab: solid thin ring, because dashes blur at 16 px |
+| `kindlab-mark-small.svg` | Mark at 16 to 24 px on light or dark (solid ring, no tile): the "Designed by KindLab" line on other sites |
 
 PNGs: marks and icons 1024 × 1024, lockups 512 px tall, transparent where there is no tile.
 
