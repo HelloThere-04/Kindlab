@@ -1,7 +1,7 @@
-// The door on behind-the-prompts/: it answers when you knock, watches you, and opens for Jonas.
+// The door on behind-the-prompts/: it answers when you knock, somebody smiles through the peephole, and it opens for Jonas.
 (function () {
   var $ = function (s) { return document.querySelector(s); };
-  var frame = $('[data-frame]'), says = $('[data-says]'), pupil = $('[data-pupil]'), knocks = 0, sleep;
+  var frame = $('[data-frame]'), says = $('[data-says]'), knocks = 0, sleep;
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var lines = [
     "Who's there?",
@@ -21,21 +21,12 @@
     sleep = setTimeout(function () { frame.classList.remove('awake'); }, 6000);
   });
 
-  // The eye follows the finger or the mouse.
-  addEventListener('pointermove', look, { passive: true });
-  addEventListener('pointerdown', look, { passive: true });
-  function look(e) {
-    var r = pupil.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
-    var d = Math.hypot(x, y) || 1, k = Math.min(1, d / 90);
-    pupil.style.transform = 'translate(' + (x / d * 2.9 * k).toFixed(2) + 'px,' + (y / d * 1.7 * k).toFixed(2) + 'px)';
-  }
-
   $('[data-enter]').addEventListener('click', function (e) {
     if (calm.matches || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     var to = this.href;
     says.textContent = 'Ah, Jonas. Mind the step.';
-    frame.classList.add('open');
+    frame.classList.add('open', 'awake');
     setTimeout(function () { location.href = to; }, 950);
   });
   // Coming back with the browser's back button: the door is closed again.
