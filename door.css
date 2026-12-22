@@ -35,6 +35,22 @@
 :root[data-theme="dark"] .leaf { background: #20262f; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .leaf { background: #20262f; } }
 
+/* a note under the door: shows up after the first knock */
+.slip { min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--text2); font-size: 15px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; cursor: pointer; animation: slip-in .6s var(--ease); }
+.slip:hover { color: var(--text); text-decoration-color: currentColor; }
+.slip[hidden], .note[hidden] { display: none; }
+.note { position: relative; width: min(340px, 100%); padding: 20px; border-radius: 4px 18px 18px 18px; background: var(--surface); animation: slip-in .5s var(--ease); }
+.note label { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; }
+.note textarea, .note input { width: 100%; min-height: 46px; margin-bottom: 14px; padding: 11px 13px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); font: 16px Inter, sans-serif; resize: vertical; }
+.note .d-btn { width: 100%; border: 0; font-size: 16px; }
+.note .d-btn:disabled { opacity: .5; }
+.n-trap { position: absolute; left: -9999px; }
+.n-says { font-weight: 500; }
+.n-says:not(:empty) { margin-top: 12px; }
+.note.gone { animation: slip-under .55s ease-in forwards; }
+@keyframes slip-in { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes slip-under { to { opacity: 0; transform: translateY(-46px) scale(.9, .3); } }
+
 /* everyone else */
 .other { padding-bottom: 30px; }
 .other summary { list-style: none; }
@@ -61,10 +77,12 @@
 }
 
 @media (min-width: 880px) {
-  .door-page { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: 56px; padding-top: 34px; }
+  .door-page { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: start; gap: 56px; padding-top: 34px; }
+  .door-text { padding-top: 60px; }
   .frame { width: 310px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .slip, .note, .note.gone { animation: none; }
   .leaf, .face { transition: none; }
   .leaf:hover { transform: none; }
   .frame.hit .leaf, .frame.hit .dot, .frame.awake.hit .smile { animation: none; }

@@ -15,9 +15,9 @@
 <link rel="canonical" href="https://kindlab.app/behind-the-prompts/">
 <link rel="preload" href="../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css?v=5c0693b9">
-<link rel="stylesheet" href="../door.css?v=28a67b50">
+<link rel="stylesheet" href="../door.css?v=f20c1daa">
 <script src="../theme.js?v=4c711691"></script>
-<script src="../door.js?v=867cfd34" defer></script>
+<script src="../door.js?v=07515d34" defer></script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts, no profiles -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3050be2149de44b89a3bf8b8c4a35092"}'></script>
 </head>
@@ -52,6 +52,17 @@
       </button>
     </div>
     <p class="says" aria-live="polite" data-says>Go on, knock.</p>
+    <button class="slip" type="button" data-slip aria-expanded="false" aria-controls="note" hidden>Slip a note under the door</button>
+    <form class="note" id="note" data-note hidden novalidate>
+      <label for="n-text">Why would you like to come in?</label>
+      <textarea id="n-text" name="message" rows="4" maxlength="1000" required></textarea>
+      <label for="n-mail">Where can I answer you?</label>
+      <input id="n-mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="160" required>
+      <p class="n-trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <button class="d-btn d-main" type="submit">Push it under</button>
+      <p class="d-note">Only I read it. I use your address to answer you and for nothing else, and the note is deleted after 90 days at the latest.</p>
+      <p class="n-says" role="status" data-note-says></p>
+    </form>
   </div>
 </main>
 

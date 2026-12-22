@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The door: after a knock, visitors can slip a note under it to ask for access (a message and an email address). Only Jonas reads the notes, and they are deleted after 90 days.
 - The door: a small smiling face looks out when you knock, instead of an eye (Jonas found the eye scary).
 - Behind the prompts: a door under the project cards leads to a public welcome page (`/behind-the-prompts/`) for Jonas's private course. The door answers when you knock, and visitors get one question to try. The course itself stays behind its login.
 - PulseLab is now Heartfelt: one project card and sheet linking to heartfelt.kindlab.app, one filter chip, and a log entry. Older entries keep the old name, and old links to the PulseLab sheet open Heartfelt. Fudge Labs takes its free place in the orbit.
