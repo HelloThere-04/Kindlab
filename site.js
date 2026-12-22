@@ -189,8 +189,10 @@
   var current = null, opener = null;
   var byId = {}; DATA.entries.forEach(function (e, i) { e.i = i; byId[e.id] = e; });
   var proj = {}; DATA.projects.forEach(function (p) { proj[p.id] = p; });
+  var RENAMED = { pulselab: 'heartfelt' }; // old project ids keep working in links and log entries
+  var pid = function (id) { return RENAMED[id] || id; };
   var bench = {}; DATA.bench.forEach(function (b) { bench[b.id] = b; });
-  var FILTER_FOR = { realwake: 'realwake', spinepulse: 'spinepulse', heartfelt: 'pulse', pulselab: 'pulse', family: 'family', fudge: 'fudge' };
+  var FILTER_FOR = { realwake: 'realwake', spinepulse: 'spinepulse', heartfelt: 'pulse', family: 'family', fudge: 'fudge' };
 
   function ext(url, label, cls) { return '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + ' ↗</a>'; }
   function lists(l) {
@@ -211,7 +213,7 @@
       '<p class="lead">' + esc(e.summary) + '</p>' + img +
       (e.body || []).map(function (p) { return '<p class="b">' + esc(p) + '</p>'; }).join('') + lists(e.lists) +
       '<div class="s-actions">' + (e.link ? ext(e.link[0], e.link[1], 's-primary') : '') +
-      (proj[e.project] ? '<button type="button" class="s-secondary" data-goto="project:' + e.project + '">About ' + esc(proj[e.project].name) + '</button>' : '') + '</div></div>';
+      (proj[pid(e.project)] ? '<button type="button" class="s-secondary" data-goto="project:' + pid(e.project) + '">About ' + esc(proj[pid(e.project)].name) + '</button>' : '') + '</div></div>';
   }
   // A gallery shows each picture whole, at its own shape (never cropped).
   function gallery(g) {
@@ -226,7 +228,7 @@
     return '<div class="c-' + p.c + '"><p class="meta">' + esc(p.status) + '</p><h2 id="sheet-title">' + esc(p.name) + '</h2>' +
       '<p class="lead">' + esc(p.line) + '</p>' + img + p.about.map(function (x) { return '<p class="b">' + esc(x) + '</p>'; }).join('') + facts + gallery(p.gallery) +
       '<div class="s-actions">' + links + (f ? '<button type="button" class="s-secondary" data-show-log="' + f + '">Show its log</button>' : '') + '</div>' +
-      related(function (e) { return e.project === p.id; }) + '</div>';
+      related(function (e) { return pid(e.project) === p.id; }) + '</div>';
   }
   function renderBench(b) {
     return '<div class="c-bn"><p class="meta">On the bench · ' + esc(b.state) + '</p><h2 id="sheet-title">' + esc(b.name) + '</h2><p class="lead">' + esc(b.note) + '</p>' +
@@ -243,6 +245,7 @@
 
   function show(key, fromHash) {
     var parts = key.split(':'), type = parts[0], id = parts[1], html = '';
+    if (type === 'project') id = pid(id);
     if (type === 'entry' && byId[id]) { current = byId[id]; html = renderEntry(current); }
     else if (type === 'project' && proj[id]) { current = null; html = renderProject(proj[id]); }
     else if (type === 'bench' && bench[id]) { current = null; html = renderBench(bench[id]); }

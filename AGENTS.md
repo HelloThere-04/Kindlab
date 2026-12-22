@@ -27,6 +27,7 @@ the list of every site below: when one of them moves, both sides change.
 ## Files
 - `content/entries.mjs`: the log. One object per entry: `id`, `date` (YYYY-MM-DD), `project`
   (kindlab | realwake | spinepulse | heartfelt | pulselab | family | fudge | bench), `kind` (milestone | release | learning),
+  (`pulselab` = entries from before it was renamed Heartfelt; use `heartfelt` for new ones),
   `title`, `summary`, `body` (paragraphs), optional `lists` ({heading: [items]}), `image`, `link` ([url, label]),
   `approx` ([short, long] date labels for entries whose exact date is unknown), `mood: 'dark'` for a stalling or
   doubting chapter (page turns to night while it is in view; ask Jonas before marking more). Sorted by date at build time.
@@ -68,7 +69,7 @@ the list of every site below: when one of them moves, both sides change.
 | KindLab | kindlab.app | Kindlab / `main` | Pages `kindlab` | - |
 | RealWake | realwake.kindlab.app | Wakelock / `docs/` on `dev` | Pages `realwake` | "Designed by KindLab" + mark in every footer; homepage signature; press kit |
 | SpinePulse site | kindlab.app/spinepulse/ (app: spinepulse.pages.dev/app) | spinepulse / `main` | Pages `spinepulse` + Worker `spinepulse-site` | contact hello@kindlab.app; "Designed by KindLab" on every page, top bar and FAQ once spinepulse PR 62 is merged |
-| PulseLab | pulselab.kindlab.app | PulseLab / `main` | Worker `pulselab` | "Designed by KindLab" + mark in the footer and privacy page; info sheet |
+| Heartfelt (formerly PulseLab) | heartfelt.kindlab.app; pulselab.kindlab.app stays, never redirect it (saved readings are per address, and it is the iOS app's privacy URL) | PulseLab / `main` | Worker `pulselab` | "Designed by KindLab" + mark in the footer and privacy page; info sheet |
 | Centre Ambande | centre-ambande.ch | family-websites / `sites/centre-ambande` | Worker `centre-ambande` | "Designed by KindLab" credit |
 | EasyTag | easytag.ch (preview on workers.dev until the Jimdo move) | family-websites / `sites/easytag` | Worker `easytag` | "Designed by KindLab" credit |
 
