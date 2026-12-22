@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- PulseLab is now Heartfelt: one project card and sheet linking to heartfelt.kindlab.app, one filter chip, and a log entry. Older entries keep the old name, and old links to the PulseLab sheet open Heartfelt. Fudge Labs takes its free place in the orbit.
 - New log entry: the great usage-limit heist (a learning about priorities).
 - Log dates checked against the repos: the three KindLab launch entries are one now, Fudge Labs batch #1 has its real date (28 Oct). Everything still on 21 Dec really happened that day.
 - Fudge Labs survey entry now uses the real Tally numbers (253 views, 49 answers) instead of "over 130 scans".

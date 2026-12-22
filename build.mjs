@@ -66,7 +66,7 @@ tl += '\n        </ol>\n      </div>';
 // Chip counts
 const count = (f) => entries.filter((e) => f === 'all' || e.project === f || e.kind === f || (f === 'pulse' && (e.project === 'heartfelt' || e.project === 'pulselab'))).length;
 const chip = (f, label, c = '') => `<button type="button" class="chip${c ? ' c-' + c : ''}" aria-pressed="${f === 'all'}" data-filter="${f}">${c ? '<i></i>' : ''}${label}<span class="n">${count(f)}</span></button>`;
-const chips = [chip('all', 'All'), chip('realwake', 'RealWake', 'rw'), chip('spinepulse', 'SpinePulse', 'sp'), chip('pulse', 'Heartfelt &amp; PulseLab', 'hf'), chip('family', 'Family', 'fam'), chip('fudge', 'Fudge Labs', 'fl'), chip('bench', 'The bench', 'bn'), chip('learning', 'Learnings only')].join('\n        ');
+const chips = [chip('all', 'All'), chip('realwake', 'RealWake', 'rw'), chip('spinepulse', 'SpinePulse', 'sp'), chip('pulse', 'Heartfelt', 'hf'), chip('family', 'Family', 'fam'), chip('fudge', 'Fudge Labs', 'fl'), chip('bench', 'The bench', 'bn'), chip('learning', 'Learnings only')].join('\n        ');
 
 // Data for the detail sheets (read by site.js; not executed)
 const data = {

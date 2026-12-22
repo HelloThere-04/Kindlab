@@ -138,7 +138,16 @@ export const entries = [
     summary: 'The posture coach moves to GitHub, with a stricter default.',
     body: ['The first pull requests on GitHub: a detector for the rounded C-shape slouch, a stricter default and a steadier Today screen. Windows first, the same interface on the web.'] },
 
-  // ---------- Heartfelt + PulseLab ----------
+  // ---------- Heartfelt (project 'pulselab' = entries from before the rename; they keep the old name) ----------
+  { id: 'hf-rename', date: '2026-12-22', project: 'heartfelt', kind: 'milestone',
+    title: 'PulseLab is now Heartfelt',
+    summary: 'One name for the website and the iPhone app: Heartfelt by KindLab.',
+    image: 'img/pl-icon.webp', imageAlt: 'Heartfelt icon', contain: true,
+    body: [
+      'PulseLab was the pulse reader, Heartfelt the meditation that grew out of it. Two names for one thing only made it harder to explain, so PulseLab goes and Heartfelt stays.',
+      'The website moves to heartfelt.kindlab.app. The old address keeps working, because readings are saved in your browser per address and nobody should open the page to an empty history. Older entries in this log keep the old name.',
+    ],
+    link: ['https://heartfelt.kindlab.app', 'heartfelt.kindlab.app'] },
   { id: 'hf-ios', date: '2026-12-06', project: 'heartfelt', kind: 'release',
     title: 'Heartfelt for iPhone, version 1.0.4',
     summary: 'And a privacy policy that says plainly what stays on your phone.',

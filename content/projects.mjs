@@ -23,26 +23,16 @@ export const projects = [
     facts: [['Runs on', 'Windows app and the web'], ['Privacy', 'Frames never leave the device'], ['Status', 'Pilot']],
   },
   {
-    id: 'heartfelt', c: 'hf', name: 'Heartfelt', icon: 'hf', status: 'In TestFlight',
+    id: 'heartfelt', c: 'hf', name: 'Heartfelt', icon: 'hf', status: 'Web live, iPhone in TestFlight',
     line: 'Feel your pulse, then slow it down.',
-    image: 'img/pl-icon.webp', imageAlt: 'PulseLab and Heartfelt icon', contain: true,
+    links: [['https://heartfelt.kindlab.app', 'heartfelt.kindlab.app'], ['https://heartfelt.kindlab.app/privacy.html', 'Privacy policy']],
+    image: 'img/pl-icon.webp', imageAlt: 'Heartfelt icon', contain: true,
     about: [
-      "Heartfelt grew out of PulseLab: it reads your pulse from the camera, then guides a meditation from 2 to 20 minutes with a recorded voice and slow waves.",
-      'The iPhone app is in TestFlight. Data stays on the device, with optional Apple Health and iCloud.',
+      'Heartfelt reads your pulse from the camera, guides a meditation from 2 to 20 minutes with a recorded voice and slow waves, then measures again so you can see how your heart settled.',
+      'It started as PulseLab: point the camera at your face and it estimates your pulse from tiny colour changes in the skin (remote photoplethysmography). That quick check is still there, and an expert mode measures heart-rate variability at 60 frames per second when the light allows it.',
+      'On the web everything runs in your browser. The iPhone app is in TestFlight, with optional Apple Health and iCloud. Camera frames never leave the device.',
     ],
-    facts: [['Platform', 'iPhone (TestFlight)'], ['Engine', 'PulseLab'], ['Privacy policy', 'pulselab.kindlab.app/privacy.html']],
-    url: 'https://pulselab.kindlab.app/privacy.html', urlLabel: 'Privacy policy',
-  },
-  {
-    id: 'pulselab', c: 'pl', name: 'PulseLab', icon: 'pl', status: 'Live',
-    line: 'A contactless pulse estimate, right in your browser.',
-    url: 'https://pulselab.kindlab.app', urlLabel: 'pulselab.kindlab.app',
-    image: 'img/pl-icon.webp', imageAlt: 'PulseLab icon', contain: true,
-    about: [
-      'Point your camera at your face and PulseLab estimates your pulse from tiny colour changes in the skin (remote photoplethysmography). An expert mode measures heart-rate variability at 60 frames per second when the light allows it.',
-      'Everything runs in the browser. Camera frames never leave the device.',
-    ],
-    facts: [['Method', 'rPPG: POS + CHROM'], ['Runs in', 'Any modern browser'], ['Sister app', 'SpinePulse']],
+    facts: [['Runs on', 'Any modern browser, iPhone (TestFlight)'], ['Method', 'rPPG: POS + CHROM'], ['Formerly', 'PulseLab'], ['Sister app', 'SpinePulse']],
   },
   {
     id: 'family', c: 'fam', name: 'Family websites', icon: 'fam', status: 'One live, one moving',
