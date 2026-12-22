@@ -14,8 +14,8 @@ the list of every site below: when one of them moves, both sides change.
   Several agents work here in parallel: `git fetch` and rebase on `origin/main` right before pushing, rebuild
   `index.html` after a rebase (never hand-merge it), keep both lines when `CHANGELOG.md` conflicts, and keep each PR to one topic.
 - The zone `kindlab.app` also carries Email Routing (hello@ and a catch-all to kindlab.apps@gmail.com), the
-  `kindlab.app/realwake` short-link redirect and the Worker route `kindlab.app/spinepulse*` (SpinePulse's site,
-  lives in the spinepulse repo). Don't remove any of them from here.
+  `kindlab.app/realwake` short-link redirect, the Worker route `kindlab.app/spinepulse*` (SpinePulse's site,
+  lives in the spinepulse repo) and the Worker route `kindlab.app/learn*` (Jonas's private course, behind a Cloudflare Access login). Don't remove any of them from here.
 
 ## Workflow
 - Edit `template.html`, `content/*.mjs`, `style.css` or `site.js`. Never edit `index.html` by hand.
@@ -34,6 +34,8 @@ the list of every site below: when one of them moves, both sides change.
 - `content/projects.mjs`: project cards / detail sheets, and the bench (smaller experiments).
 - `template.html`: page skeleton; the build fills `<!--CARDS-->`, `<!--BENCH-->`, `<!--CHIPS-->`, `<!--TIMELINE-->`,
   `<!--COUNT-->` and `<!--DATA-->` (JSON read by `site.js` for the detail sheets).
+- `door.template.html`, `door.css`, `door.js`: the public door to the private course, built into `behind-the-prompts/index.html`
+  (never edit that by hand). Its button leads to `/learn/`; nothing from the course itself belongs in this public repo.
 - `site.js`: theme, scroll reveals, progress bar, timeline rail and filter, detail sheet with `#/log/<id>`,
   `#/project/<id>`, `#/bench/<id>`, `#/backdoor` links, and the small toys (question, hub, queue joke, fourth rule).
 - `scenes.js`: the animated SVG scene at the top of each sheet (`KLScenes[project | 'bench' | 'kindlab' | 'night']`).

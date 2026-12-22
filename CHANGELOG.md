@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Behind the prompts: a door under the project cards leads to a public welcome page (`/behind-the-prompts/`) for Jonas's private course. The door answers when you knock, and visitors get one question to try. The course itself stays behind its login.
 - PulseLab is now Heartfelt: one project card and sheet linking to heartfelt.kindlab.app, one filter chip, and a log entry. Older entries keep the old name, and old links to the PulseLab sheet open Heartfelt. Fudge Labs takes its free place in the orbit.
 - New log entry: the great usage-limit heist (a learning about priorities).
 - Log dates checked against the repos: the three KindLab launch entries are one now, Fudge Labs batch #1 has its real date (28 Oct). Everything still on 21 Dec really happened that day.

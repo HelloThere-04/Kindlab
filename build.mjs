@@ -1,5 +1,5 @@
-// Builds index.html from template.html + content/*.mjs. Run: node build.mjs  (node build.mjs --check fails if index.html is stale)
-import { readFileSync, writeFileSync } from 'node:fs';
+// Builds index.html from template.html + content/*.mjs, and behind-the-prompts/index.html from door.template.html. Run: node build.mjs  (node build.mjs --check fails if index.html is stale)
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 // Cache-busting: each CSS/JS link gets ?v=<content hash>, so a returning visitor never keeps an old copy.
 const ver = (f) => createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 8);
@@ -84,10 +84,19 @@ const out = readFileSync('template.html', 'utf8')
   .replace('<!--COUNT-->', String(entries.length))
   .replace('<!--DATA-->', json);
 
+// The public door to the private course: same logo symbol, versions on its CSS/JS too.
+const DOOR = 'behind-the-prompts/index.html';
+const door = readFileSync('door.template.html', 'utf8')
+  .replace(/(href|src)="\.\.\/(style\.css|door\.css|theme\.js|door\.js)"/g, (m, a, f) => `${a}="../${f}?v=${ver(f)}"`)
+  .replace('<!--SPRITE-->', () => `<svg class="sprite" width="0" height="0" aria-hidden="true">${readFileSync('template.html', 'utf8').match(/<symbol id="kl-mark".*?<\/symbol>/s)[0]}</svg>`);
+
 if (process.argv.includes('--check')) {
+  if (readFileSync(DOOR, 'utf8') !== door) { console.error(`${DOOR} is out of date: run node build.mjs`); process.exit(1); }
   if (readFileSync('index.html', 'utf8') !== out) { console.error('index.html is out of date: run node build.mjs'); process.exit(1); }
   console.log('index.html is up to date');
 } else {
   writeFileSync('index.html', out);
+  mkdirSync('behind-the-prompts', { recursive: true });
+  writeFileSync(DOOR, door);
   console.log(`index.html: ${entries.length} entries, ${projects.length} projects, ${bench.length} bench items`);
 }
