@@ -17,17 +17,19 @@
 .leaf:hover { transform: rotateY(-7deg); }
 .leaf svg { position: absolute; left: 14%; top: 13%; width: 72%; }
 .dot { transform-box: fill-box; transform-origin: center; }
-.hole { fill: #05070a; }
+.hole { fill: transparent; }
 .hole-ring { fill: none; stroke: #8a93a1; stroke-width: 1.4; }
-.eye { transform-box: fill-box; transform-origin: center; transform: scaleY(0); transition: transform .28s var(--ease); }
-.awake .eye { transform: none; }
-.white { fill: #fff; } .iris { fill: #3a6fe0; } .black { fill: #0e1116; }
-[data-pupil] { transition: transform .18s ease-out; }
+.face { transform-box: fill-box; transform-origin: center; opacity: 0; transform: scale(.4) rotate(-30deg); transition: transform .45s var(--ease), opacity .25s; }
+.awake .face { opacity: 1; transform: none; }
+.skin { fill: #ffd27a; }
+.smile { fill: none; stroke: #5a3a10; stroke-width: 1.1; stroke-linecap: round; }
 .knob { position: absolute; right: 9%; top: 56%; width: 17px; height: 17px; border-radius: 50%; background: #e8ab3f; }
 .says { min-height: 2.6em; max-width: 17em; text-align: center; font: 500 20px/1.3 var(--display); letter-spacing: -.01em; text-wrap: balance; }
 .frame.hit .leaf { animation: thud .34s ease; }
 .frame.hit .dot { animation: bump .34s ease; }
+.frame.awake.hit .smile { animation: nod .7s ease .3s; transform-box: view-box; transform-origin: 34px 34px; }
 @keyframes thud { 25% { transform: rotateY(-3deg); } 55% { transform: rotateY(1deg); } }
+@keyframes nod { 30% { transform: translateY(1.2px); } 60% { transform: translateY(-.5px); } }
 @keyframes bump { 35% { transform: scale(.86); } }
 .frame.open .leaf { transform: rotateY(-104deg); transition-duration: .85s; }
 :root[data-theme="dark"] .leaf { background: #20262f; }
@@ -63,7 +65,7 @@
   .frame { width: 310px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .leaf, .eye, [data-pupil] { transition: none; }
+  .leaf, .face { transition: none; }
   .leaf:hover { transform: none; }
-  .frame.hit .leaf, .frame.hit .dot { animation: none; }
+  .frame.hit .leaf, .frame.hit .dot, .frame.awake.hit .smile { animation: none; }
 }
