@@ -35,21 +35,36 @@
 :root[data-theme="dark"] .leaf { background: #20262f; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .leaf { background: #20262f; } }
 
-/* a note under the door: shows up after the first knock */
-.slip { min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--text2); font-size: 15px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; cursor: pointer; animation: slip-in .6s var(--ease); }
+/* a letter for the gap under the door: offered after the first knock */
+.gap { position: absolute; left: 12px; right: 12px; bottom: 0; height: 8px; background: #ffd27a; }
+.leaf { position: absolute; left: 12px; top: 12px; z-index: 1; width: calc(100% - 24px); height: calc(100% - 19px); }
+.slip { min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--text2); font-size: 15px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; cursor: pointer; animation: slip-in .6s var(--ease) .5s backwards; }
 .slip:hover { color: var(--text); text-decoration-color: currentColor; }
-.slip[hidden], .note[hidden] { display: none; }
-.note { position: relative; width: min(340px, 100%); padding: 20px; border-radius: 4px 18px 18px 18px; background: var(--surface); animation: slip-in .5s var(--ease); }
-.note label { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; }
-.note textarea, .note input { width: 100%; min-height: 46px; margin-bottom: 14px; padding: 11px 13px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); font: 16px Inter, sans-serif; resize: vertical; }
-.note .d-btn { width: 100%; border: 0; font-size: 16px; }
-.note .d-btn:disabled { opacity: .5; }
+.slip[hidden], .note[hidden], .post[hidden] { display: none; }
+.note { position: relative; width: min(360px, 100%); padding: 24px 22px 20px; border-radius: 3px; background: #fbf6ea; color: #0e1116; transform-origin: 50% 0; animation: unfold .5s var(--ease); }
+.note label { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 600; }
+.note .dear { font: 500 24px/1.2 var(--display); letter-spacing: -.02em; }
+.note textarea, .note input { width: 100%; padding: 0; border: 0; border-radius: 0; color: #0e1116; font: 17px Inter, sans-serif; }
+.note textarea { display: block; min-height: 170px; margin-bottom: 20px; line-height: 34px; resize: vertical; background: repeating-linear-gradient(transparent 0 32px, #d8cbb0 32px 34px) local; }
+.note input { min-height: 44px; margin-bottom: 16px; border-bottom: 2px solid #d8cbb0; background: none; }
+.note ::placeholder { color: #6d6452; opacity: 1; }
+.note .d-btn { width: 100%; border: 0; font-size: 16px; background: #0e1116; color: #fff; }
+.note .d-note { color: #5b5344; }
 .n-trap { position: absolute; left: -9999px; }
-.n-says { font-weight: 500; }
-.n-says:not(:empty) { margin-top: 12px; }
-.note.gone { animation: slip-under .55s ease-in forwards; }
+.n-says { font-weight: 500; color: #8f2447; }
+.n-says:not(:empty) { margin-bottom: 14px; }
+.note.fold { animation: fold .42s ease-in forwards; }
+/* it lies on the floor in front of the door, and slides in behind the leaf */
+.posting .frame { margin-bottom: 92px; }
+.post { position: absolute; left: 50%; bottom: -84px; width: 66%; margin-left: -33%; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; transition: transform .45s var(--ease); -webkit-tap-highlight-color: transparent; }
+.post svg { display: block; width: 100%; transform: perspective(420px) rotateX(38deg); transform-origin: 50% 100%; }
+.post.drag { transition: none; cursor: grabbing; }
+.post.lands { animation: lands .5s var(--ease); }
+.post.in { transform: translateY(-190px); transition: transform .75s cubic-bezier(.5, 0, .3, 1); pointer-events: none; }
 @keyframes slip-in { from { opacity: 0; transform: translateY(-8px); } }
-@keyframes slip-under { to { opacity: 0; transform: translateY(-46px) scale(.9, .3); } }
+@keyframes unfold { from { opacity: 0; transform: perspective(900px) rotateX(-60deg); } }
+@keyframes fold { 60% { opacity: 1; } to { opacity: 0; transform: perspective(900px) rotateX(-78deg) scale(.7); } }
+@keyframes lands { from { opacity: 0; transform: translateY(70px) rotate(5deg); } }
 
 /* everyone else */
 .other { padding-bottom: 30px; }
@@ -82,7 +97,8 @@
   .frame { width: 310px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .slip, .note, .note.gone { animation: none; }
+  .slip, .note, .note.fold, .post.lands { animation: none; }
+  .post, .post.in { transition: none; }
   .leaf, .face { transition: none; }
   .leaf:hover { transform: none; }
   .frame.hit .leaf, .frame.hit .dot, .frame.awake.hit .smile { animation: none; }

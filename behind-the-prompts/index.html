@@ -15,9 +15,9 @@
 <link rel="canonical" href="https://kindlab.app/behind-the-prompts/">
 <link rel="preload" href="../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css?v=5c0693b9">
-<link rel="stylesheet" href="../door.css?v=f20c1daa">
+<link rel="stylesheet" href="../door.css?v=fbce5ff5">
 <script src="../theme.js?v=4c711691"></script>
-<script src="../door.js?v=07515d34" defer></script>
+<script src="../door.js?v=c9790b26" defer></script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts, no profiles -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3050be2149de44b89a3bf8b8c4a35092"}'></script>
 </head>
@@ -34,13 +34,17 @@
     <p class="lede">It's made for me, Jonas, and only for me. Everyone else is welcome to&nbsp;knock.</p>
     <div class="door-go">
       <a class="d-btn d-main" href="/learn/" data-enter>I'm Jonas, let me in</a>
-      <p class="d-note">The next page asks for an email address and sends a code. It only sends one to mine.</p>
+      <p class="d-note">The next page asks for an email address and sends a code. It only sends one to me and to people I've let in.</p>
     </div>
   </div>
 
   <div class="door-side">
     <div class="frame" data-frame>
       <div class="layers" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i><i class="l6"></i><i class="l7"></i></div>
+      <span class="gap" aria-hidden="true"></span>
+      <button class="post" type="button" data-post aria-label="Push the letter under the door" hidden>
+        <svg viewBox="0 0 150 94" aria-hidden="true"><rect x="1" y="1" width="148" height="92" rx="5" fill="#fbf6ea"/><path d="M2 91 58 45M148 91 92 45" stroke="#d8cbb0" stroke-width="2"/><path d="M2 3 75 58 148 3" fill="#f3ead6" stroke="#d8cbb0" stroke-width="2" stroke-linejoin="round"/><circle cx="75" cy="55" r="13" fill="#8f2447"/><g><circle cx="71" cy="51" r="3" fill="#f08a4b"/><circle cx="79" cy="51" r="3" fill="#1f9e89"/><circle cx="71" cy="59" r="3" fill="#3a6fe0"/><circle cx="79" cy="59" r="2.4" fill="none" stroke="#fff" stroke-width="1.2"/></g></svg>
+      </button>
       <button class="leaf" type="button" data-knock aria-label="Knock on the door">
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <circle class="m1 dot" cx="14" cy="14" r="9"/><circle class="m2 dot" cx="34" cy="14" r="9"/><circle class="m3 dot" cx="14" cy="34" r="9"/>
@@ -52,16 +56,16 @@
       </button>
     </div>
     <p class="says" aria-live="polite" data-says>Go on, knock.</p>
-    <button class="slip" type="button" data-slip aria-expanded="false" aria-controls="note" hidden>Slip a note under the door</button>
+    <button class="slip" type="button" data-slip aria-expanded="false" aria-controls="note" hidden>Slip a letter under the door</button>
     <form class="note" id="note" data-note hidden novalidate>
-      <label for="n-text">Why would you like to come in?</label>
-      <textarea id="n-text" name="message" rows="4" maxlength="1000" required></textarea>
-      <label for="n-mail">Where can I answer you?</label>
+      <label class="dear" for="n-text">Dear Jonas,</label>
+      <textarea id="n-text" name="message" rows="5" maxlength="1000" placeholder="I would like to come in because…" required></textarea>
+      <label for="n-mail">Please answer me at</label>
       <input id="n-mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="160" required>
       <p class="n-trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
-      <button class="d-btn d-main" type="submit">Push it under</button>
-      <p class="d-note">Only I read it. I use your address to answer you and for nothing else, and the note is deleted after 90 days at the latest.</p>
       <p class="n-says" role="status" data-note-says></p>
+      <button class="d-btn d-main" type="submit">Fold the letter</button>
+      <p class="d-note">Only I read it. I use your address to answer you and for nothing else, and the letter is deleted after 90 days at the latest.</p>
     </form>
   </div>
 </main>
