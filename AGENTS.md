@@ -34,7 +34,7 @@ the list of every site below: when one of them moves, both sides change.
 - `content/projects.mjs`: project cards / detail sheets, and the bench (smaller experiments).
 - `template.html`: page skeleton; the build fills `<!--CARDS-->`, `<!--BENCH-->`, `<!--CHIPS-->`, `<!--TIMELINE-->`,
   `<!--COUNT-->` and `<!--DATA-->` (JSON read by `site.js` for the detail sheets).
-- `door.template.html`, `door.css`, `door.js`: the public door to the private course, built into `behind-the-prompts/index.html`
+- `door.template.html`, `door.css`, `door.js`: the public door to the private course, built into `behind-the-prompts/index.html` (its note form posts to `/behind-the-prompts/note`, a Worker route `kindlab-door` with its own database; don't remove that route, and keep the 90 days promised on the page)
   (never edit that by hand). Its button leads to `/learn/`; nothing from the course itself belongs in this public repo.
 - `site.js`: theme, scroll reveals, progress bar, timeline rail and filter, detail sheet with `#/log/<id>`,
   `#/project/<id>`, `#/bench/<id>`, `#/backdoor` links, and the small toys (question, hub, queue joke, fourth rule).

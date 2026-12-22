@@ -52,6 +52,17 @@
       </button>
     </div>
     <p class="says" aria-live="polite" data-says>Go on, knock.</p>
+    <button class="slip" type="button" data-slip aria-expanded="false" aria-controls="note" hidden>Slip a note under the door</button>
+    <form class="note" id="note" data-note hidden novalidate>
+      <label for="n-text">Why would you like to come in?</label>
+      <textarea id="n-text" name="message" rows="4" maxlength="1000" required></textarea>
+      <label for="n-mail">Where can I answer you?</label>
+      <input id="n-mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="160" required>
+      <p class="n-trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <button class="d-btn d-main" type="submit">Push it under</button>
+      <p class="d-note">Only I read it. I use your address to answer you and for nothing else, and the note is deleted after 90 days at the latest.</p>
+      <p class="n-says" role="status" data-note-says></p>
+    </form>
   </div>
 </main>
 

@@ -13,10 +13,38 @@
     'You know there are other projects, right?',
   ];
 
+  // The note: goes to the Worker kindlab-door, which stores it for Jonas and nobody else.
+  var slip = $('[data-slip]'), note = $('[data-note]'), noteSays = $('[data-note-says]'), sent = false;
+  slip.addEventListener('click', function () {
+    note.hidden = !note.hidden;
+    slip.setAttribute('aria-expanded', String(!note.hidden));
+    if (!note.hidden) note.elements.message.focus();
+  });
+  note.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = note.elements, b = note.querySelector('[type=submit]');
+    if (f.message.value.trim().length < 2) { noteSays.textContent = 'The note is still empty.'; return f.message.focus(); }
+    if (!f.email.value.trim() || !f.email.checkValidity()) { noteSays.textContent = 'I need an address to answer you.'; return f.email.focus(); }
+    b.disabled = true; noteSays.textContent = 'Pushing.';
+    fetch('note', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message: f.message.value, email: f.email.value, website: f.website.value }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ''); }); })
+      .then(function () {
+        sent = true; noteSays.textContent = ''; note.classList.add('gone');
+        setTimeout(function () {
+          note.hidden = slip.hidden = true;
+          says.textContent = "It's under the door. Jonas will answer you by email.";
+          frame.classList.add('awake'); clearTimeout(sleep);
+          $('[data-knock]').focus({ preventScroll: true });
+        }, calm.matches ? 0 : 550);
+      })
+      .catch(function (x) { b.disabled = false; noteSays.textContent = (x instanceof TypeError ? '' : x.message) || "It got stuck. Your text is still here, so try again in a moment."; });
+  });
+
   $('[data-knock]').addEventListener('click', function () {
     says.textContent = lines[knocks++ % lines.length];
     frame.classList.remove('hit'); void frame.offsetWidth;
     frame.classList.add('hit', 'awake');
+    if (!sent) slip.hidden = false;
     clearTimeout(sleep);
     sleep = setTimeout(function () { frame.classList.remove('awake'); }, 6000);
   });
