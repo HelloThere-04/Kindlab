@@ -46,20 +46,20 @@ export const projects = [
     links: [['https://centre-ambande.ch', 'centre-ambande.ch'], ['https://easytag.ch', 'easytag.ch']],
   },
   {
-    id: 'fudge', c: 'fl', name: 'Fudge Labs', icon: 'fl', status: 'Coming back',
+    id: 'fudge', c: 'fl', name: 'Fudge Labs', icon: 'fl', status: 'Paused',
     line: 'Dark chocolate fudge with honest macros, handmade in Oberkirch.',
     image: 'img/fl-logo.webp', imageAlt: 'The Fudge Labs Oberkirch stamp logo', contain: true,
     about: [
       'A handmade dark chocolate fudge brownie with more protein and far less sugar, sold chilled. It is where the "Lab" in KindLab comes from: the first project where I tested, measured and wrote everything down.',
-      'It went on the shelf when the apps took over my evenings. Now it has its own repository with every batch log, what worked and what failed, the labels and the flyers, and it is coming back step by step: one recipe, packaging that lasts in the fridge, then real testers.',
+      'It went on the shelf in November 2026, when the apps took over my evenings, and it is still paused. Its notes now live in one repository: every batch log, what worked and what failed, the label and the tester survey. When it picks up again, the next steps are clear: lock one recipe, find packaging that lasts in the fridge, then real testers.',
     ],
-    facts: [['Product', 'Dark chocolate fudge, chilled'], ['Made', 'By hand in Oberkirch (LU)'], ['Slogan', '«Pure Fudgy Heaven. Honest Macros.»'], ['Status', 'Recipe and packaging tests']],
+    facts: [['Product', 'Dark chocolate fudge, chilled'], ['Made', 'By hand in Oberkirch (LU)'], ['Slogan', '«Pure Fudgy Heaven. Honest Macros.»'], ['Status', 'Paused since November 2026']],
     gallery: [
-      ['img/fl-tray.webp', 'A pan of fudge brownie, straight out of the oven'],
-      ['img/fl-piece.webp', 'A piece of the fudge brownie, held up to the light'],
-      ['img/fl-wrapped.webp', 'Two wrapped bars with the Dark Chocolate Fudge label'],
-      ['img/fl-label.webp', 'The label design: Dark Chocolate Fudge, 22%+ protein, -70% sugar'],
-      ['img/fl-flyer.webp', 'The "Testesser gesucht!" flyer that asked for testers (QR code blurred)'],
+      ['img/fl-tray.webp', 'A pan of fudge brownie straight out of the oven (autumn 2026)'],
+      ['img/fl-piece.webp', 'A piece of the fudge brownie (autumn 2026)'],
+      ['img/fl-wrapped.webp', 'Two wrapped batch #2 bars with the Dark Chocolate Fudge label (autumn 2026)'],
+      ['img/fl-label.webp', 'The batch #2 label draft: Dark Chocolate Fudge, 22%+ protein, -70% sugar'],
+      ['img/fl-flyer.webp', 'The "Testesser gesucht!" flyer from the tester survey, Oct to Dec 2026 (QR code blurred)'],
     ],
   },
 ];
