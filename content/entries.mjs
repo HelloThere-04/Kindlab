@@ -174,6 +174,26 @@ export const entries = [
     body: ['The HRV test starts only when you are very still in excellent light. It times beats on the upstroke of the pulse wave, using the camera frame timestamps.'] },
 
   // ---------- Family ----------
+  { id: 'family-moved', date: '2026-12-23', project: 'family', kind: 'milestone',
+    title: 'Both family websites have moved in',
+    summary: 'New sites, own addresses, working email, and new QR codes on paper. The move off Jimdo is done.',
+    image: 'img/ca-machines.webp', imageAlt: 'Sewing machines at the training centre in Mbandaka',
+    body: [
+      "My mom's site and my dad's site are both live on their own addresses, and visitors who still use an old one find their way to the new. Email to the new addresses is forwarded to the inboxes they already use, so nobody had to learn a new mailbox.",
+      "The part you don't see on a screen: all of my mom's documents now carry the new website address and new QR codes.",
+      "One small detour: her old Jimdo site can't forward visitors by itself. So every page there now opens with «Wir sind umgezogen» and a button to the new site, in German and French. Old flyers and the sign in Mbandaka still point to it, and they still work.",
+    ],
+    link: ['https://centre-ambande.ch', 'Visit centre-ambande.ch'] },
+  { id: 'et-live', date: '2026-12-22', project: 'family', kind: 'release',
+    title: 'easytag.ch is live',
+    summary: "My dad's bike workshop has its new website.",
+    image: 'img/et-workshop.webp', imageAlt: 'An e-bike hanging on the repair stand in the EasyTag workshop',
+    body: [
+      "EasyTag is my dad's one-person bike workshop in Oberkirch, and also the name of his clip that hangs a backpack on a bike rack. The new site replaces the Jimdo one, and old page addresses lead to the matching place on the new one.",
+      'Two new pages came with it: one for bike repairs near Sursee, where a small bike rides along as you scroll, and one that shows how EasyTag works, with photos and short films.',
+      'His cards got QR codes with their own short addresses. If a target ever changes, a printed card stays right.',
+    ],
+    link: ['https://www.easytag.ch', 'Visit easytag.ch'] },
   { id: 'ca-live', date: '2026-12-21', project: 'family', kind: 'release',
     title: 'centre-ambande.ch is live',
     summary: "My mom's association, in German and French, with an editor she uses herself.",

@@ -72,8 +72,8 @@ the list of every site below: when one of them moves, both sides change.
 | RealWake | realwake.kindlab.app | Wakelock / `docs/` on `dev` | Pages `realwake` | "Designed by KindLab" + mark in every footer; homepage signature; press kit |
 | SpinePulse site | kindlab.app/spinepulse/ (app: spinepulse.pages.dev/app) | spinepulse / `main` | Pages `spinepulse` + Worker `spinepulse-site` | contact hello@kindlab.app; "Designed by KindLab" + mark on every page; "by KindLab" in the top bar; FAQ |
 | Heartfelt (formerly PulseLab) | heartfelt.kindlab.app; pulselab.kindlab.app stays, never redirect it (saved readings are per address, and it is the iOS app's privacy URL) | PulseLab / `main` | Worker `pulselab` | "Designed by KindLab" + mark in the footer and privacy page; info sheet |
-| Centre Ambande | centre-ambande.ch | family-websites / `sites/centre-ambande` | Worker `centre-ambande` | "Designed by KindLab" credit |
-| EasyTag | easytag.ch (preview on workers.dev until the Jimdo move) | family-websites / `sites/easytag` | Worker `easytag` | "Designed by KindLab" credit |
+| Centre Ambande | centre-ambande.ch | family-websites / `sites/centre-ambande` | Worker `centre-ambande` | «Website ehrenamtlich gestaltet von KindLab» credit (French too) |
+| EasyTag | www.easytag.ch (easytag.ch forwards there) | family-websites / `sites/easytag` | Worker `easytag` | "Designed by KindLab" credit |
 
 - Each of those repos has its own `AGENTS.md` (RealWake: `docs/AGENTS.md`) and `CHANGELOG.md`.
 - When a project moves, renames or gets a new logo: update `content/projects.mjs`, `img/` (new file name),
