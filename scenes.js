@@ -8,7 +8,7 @@
     for (var i = 0; i < n; i++) out += '<circle class="star t' + (i % 4) + '" cx="' + (r() * 400).toFixed(1) + '" cy="' + (r() * h).toFixed(1) + '" r="' + (0.5 + r() * 1.1).toFixed(2) + '"/>';
     return '<g class="stars">' + out + '</g>';
   }
-  var svg = function (cls, inner, label) { return '<div class="scene ' + cls + '" aria-hidden="true"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice">' + inner + '</svg>' + (label || '') + '</div>'; };
+  var svg = function (cls, inner, label) { return '<div class="scene ' + cls + '" aria-hidden="true"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidY' + (cls === 'sc-rw' || cls === 'sc-night' ? 'Max' : 'Mid') + ' slice">' + inner + '</svg>' + (label || '') + '</div>'; };
 
   var S = {};
   // RealWake: night sky, then the sun rises over the hills as you scroll (like Happy Sunrise in the app).
@@ -80,6 +80,10 @@
       '<g transform="translate(152 62) scale(2)"><circle cx="14" cy="14" r="9" fill="#f08a4b"/><circle cx="34" cy="14" r="9" fill="#1f9e89"/><circle cx="14" cy="34" r="9" fill="#3a6fe0"/>' +
       '<g class="kl-ring"><path d="' + ring + '" fill="none" stroke="#8a93a1" stroke-width="1.5"/></g></g>',
       '<p class="sc-cap"><span class="cap-a">Three dots for what exists…</span><span class="cap-b">…and one for what comes next.</span></p>');
+  };
+  // The notebook: the same sky, with the ring as far as this visitor has closed it (colours come from secrets.js).
+  S.ring = function () {
+    return svg('sc-ring', '<rect width="400" height="220" fill="#0d1015"/>' + stars(40, 5, 220) + '<use href="#kl-mark" x="146" y="42" width="108" height="108"/>');
   };
   // A stalling chapter: night, a slow moon, and the questions come back.
   S.night = function () {
