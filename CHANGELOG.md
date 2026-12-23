@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Family websites: both are live now (status, facts and the link to www.easytag.ch), with two new log entries: easytag.ch goes live (22 Dec) and the finished move off Jimdo (23 Dec).
 - Fudge Labs corrected: still paused (not coming back yet), the repo entry says so, photos captioned as autumn 2026.
 - The door: after a knock, visitors can write a letter to ask for access (a message and an email address), fold it, and push it under the door with a finger. Only Jonas reads the letters, and they are deleted after 90 days.
 - The door: a small smiling face looks out when you knock, instead of an eye (Jonas found the eye scary).

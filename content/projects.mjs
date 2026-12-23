@@ -35,15 +35,15 @@ export const projects = [
     facts: [['Runs on', 'Any modern browser, iPhone (TestFlight)'], ['Method', 'rPPG: POS + CHROM'], ['Formerly', 'PulseLab'], ['Sister app', 'SpinePulse']],
   },
   {
-    id: 'family', c: 'fam', name: 'Family websites', icon: 'fam', status: 'One live, one moving',
+    id: 'family', c: 'fam', name: 'Family websites', icon: 'fam', status: 'Both live',
     line: "My dad's bike workshop and my mom's association.",
     image: 'img/et-wheel.webp', imageAlt: 'A bicycle wheel in the EasyTag workshop',
     about: [
       "centre-ambande.ch is the site of my mom's association. It funds a dressmaking training for young single mothers in Mbandaka, DR Congo, in German and French, with a simple editor she can use herself.",
-      "EasyTag is my dad's one-person bike workshop in Oberkirch LU. Its new site is ready and moves off Jimdo next.",
+      "EasyTag is my dad's one-person bike workshop in Oberkirch LU. Its new site shows the repairs, the pickup service and the EasyTag clip that hangs a backpack on a bike rack.",
     ],
-    facts: [['Centre Ambande', 'Live since 21 Dec 2026'], ['EasyTag', 'Moving from Jimdo']],
-    links: [['https://centre-ambande.ch', 'centre-ambande.ch'], ['https://easytag.ch', 'easytag.ch']],
+    facts: [['Centre Ambande', 'Live since 21 Dec 2026'], ['EasyTag', 'Live since 22 Dec 2026']],
+    links: [['https://centre-ambande.ch', 'centre-ambande.ch'], ['https://www.easytag.ch', 'easytag.ch']],
   },
   {
     id: 'fudge', c: 'fl', name: 'Fudge Labs', icon: 'fl', status: 'Paused',
