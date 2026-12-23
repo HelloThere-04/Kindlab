@@ -5,14 +5,14 @@
 // mood: 'dark' (optional) marks a stalling / doubting chapter: the page goes to night while it is in view.
 export const entries = [
   // ---------- KindLab ----------
-  { id: 'fudge-back', date: '2026-12-21', project: 'fudge', kind: 'milestone',
-    title: 'Fudge Labs comes off the shelf',
-    summary: 'The brownie project that started the "Lab" gets its own repository, and a second chance.',
-    image: 'img/fl-wrapped.webp', imageAlt: 'Two wrapped bars with the Dark Chocolate Fudge label',
+  { id: 'fudge-back', date: '2026-12-21', project: 'fudge', kind: 'milestone', mood: 'dark',
+    title: 'Fudge Labs, written down',
+    summary: 'Still paused. But every batch log, lesson and the tester survey now live in one place.',
+    image: 'img/fl-wrapped.webp', imageAlt: 'Two wrapped batch #2 bars from autumn 2026',
     body: [
-      'Fudge Labs went on the shelf in November, when the apps took over my evenings. The tester survey had gone well, so it was never really over.',
-      'Now everything from those weeks lives in one place: the batch logs, what worked and what failed, the label, the flyers and the open questions. The next steps are clear: lock one recipe, find packaging that survives six days in the fridge, and get the first real testers.',
-      'No date yet. It comes back as the apps allow.',
+      'Fudge Labs has been on the shelf since November, when the apps took over my evenings. Nothing new was baked. What changed: the notes from those weeks moved into their own repository, so nothing gets lost.',
+      'It holds the batch logs, what worked and what failed, the label, and the tester survey (253 form views, 49 answers). The photos are from the autumn batches.',
+      'It will pick up again one day. No date.',
     ] },
   { id: 'kindlab-live', date: '2026-12-21', project: 'kindlab', kind: 'milestone',
     title: 'KindLab gets a home, with one dot left open',

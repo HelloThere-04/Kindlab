@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Fudge Labs corrected: still paused (not coming back yet), the repo entry says so, photos captioned as autumn 2026.
 - The door: after a knock, visitors can write a letter to ask for access (a message and an email address), fold it, and push it under the door with a finger. Only Jonas reads the letters, and they are deleted after 90 days.
 - The door: a small smiling face looks out when you knock, instead of an eye (Jonas found the eye scary).
 - Behind the prompts: a door under the project cards leads to a public welcome page (`/behind-the-prompts/`) for Jonas's private course. The door answers when you knock, and visitors get one question to try. The course itself stays behind its login.
