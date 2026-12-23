@@ -71,6 +71,8 @@
 
   $('[data-knock]').addEventListener('click', function () {
     says.textContent = lines[knocks++ % lines.length];
+    // One of the twelve gaps in the ring (see secrets.js); announced back on the main page.
+    try { var ring = JSON.parse(localStorage.getItem('kl-ring') || '[]'); if (ring.indexOf('knock') < 0) { ring.push('knock'); localStorage.setItem('kl-ring', JSON.stringify(ring)); sessionStorage.setItem('kl-knocked', '1'); } } catch (e) {}
     frame.classList.remove('hit'); void frame.offsetWidth;
     frame.classList.add('hit', 'awake');
     if (!sent && post.hidden) slip.hidden = false;

@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- The intro has a living sky: one light per log entry (colour = project, distance = age). Hover or tap a light to read and open it. Each project's entries join into a constellation, planets circle and can be pulled, and "Hear the sky" turns constellations into small melodies (off until tapped).
+- New chapter between intro and projects: the lights scatter and gather into the logo while three lines pass.
+- Twelve secrets, one per dash of the logo's ring. A notebook in the footer keeps the hints; closing the ring has an ending. Progress stays in the visitor's browser.
+- Project cards carry their scene, which plays with the scroll. A card or planet grows into its page and shrinks back; the dark mode switch spreads from its button; the small door becomes the big one (browsers with View Transitions, others keep the old behaviour).
+- Log: "Open one at random", a counter for how many days down you are (laptop), swipe or arrow keys between entries, and an end.
+- A 404 page. Before, unknown addresses showed the home page.
+- Fixed: dark outline around the logo dots in the middle of the intro, month labels covering entry titles, no section links on phones, the contact card glaring in dark mode, straight quotes that looked like closing ones, project scenes cropped on laptops, and the missing background colour for Fudge Labs.
 - Family websites: both are live now (status, facts and the link to www.easytag.ch), with two new log entries: easytag.ch goes live (22 Dec) and the finished move off Jimdo (23 Dec).
 - Fudge Labs corrected: still paused (not coming back yet), the repo entry says so, photos captioned as autumn 2026.
 - The door: after a knock, visitors can write a letter to ask for access (a message and an email address), fold it, and push it under the door with a finger. Only Jonas reads the letters, and they are deleted after 90 days.

@@ -18,7 +18,7 @@ the list of every site below: when one of them moves, both sides change.
   lives in the spinepulse repo) and the Worker route `kindlab.app/learn*` (Jonas's private course, behind a Cloudflare Access login). Don't remove any of them from here.
 
 ## Workflow
-- Edit `template.html`, `content/*.mjs`, `style.css` or `site.js`. Never edit `index.html` by hand.
+- Edit `template.html`, `content/*.mjs`, `style.css` or `site.js`. Never edit `index.html` or `404.html` by hand.
 - Run `node build.mjs` (no dependencies), then commit `index.html` with your change.
   `node build.mjs --check` fails if `index.html` is stale. The build also rejects unknown projects/kinds and duplicate ids.
 - Check at 390 px and 1280 px, light and dark, with Playwright: no sideways scrolling, no console errors.
@@ -36,8 +36,14 @@ the list of every site below: when one of them moves, both sides change.
   `<!--COUNT-->` and `<!--DATA-->` (JSON read by `site.js` for the detail sheets).
 - `door.template.html`, `door.css`, `door.js`: the public door to the private course, built into `behind-the-prompts/index.html` (its note form posts to `/behind-the-prompts/note`, a Worker route `kindlab-door` with its own database; don't remove that route, and keep the 90 days promised on the page)
   (never edit that by hand). Its button leads to `/learn/`; nothing from the course itself belongs in this public repo.
+- `sky.js`: the one canvas behind the page (lights = log entries, constellations, planets, the "stage" chapter, the word after 18 s of stillness, sound). It takes
+  everything from the entries, so new ones appear by themselves. It stops drawing when the sky is off screen; keep it that way.
+- `secrets.js`: the twelve secrets, one per dash of the ring (`LIST`), notebook, ending. Call `KLRing.find(id)` where a secret is found (`door.js` writes `kl-ring`
+  itself). Always exactly twelve, all reachable by touch, never needed to understand the page. Progress is in localStorage only.
+- `404.template.html`: built into `404.html` (root paths on purpose, it answers at any address).
 - `site.js`: theme, scroll reveals, progress bar, timeline rail and filter, detail sheet with `#/log/<id>`,
-  `#/project/<id>`, `#/bench/<id>`, `#/backdoor` links, and the small toys (question, hub, queue joke, fourth rule).
+  `#/project/<id>`, `#/bench/<id>`, `#/backdoor` links, and the small toys (question, hub, queue joke, fourth rule, eclipse, heart).
+  Views change through `transition()` (View Transitions API, with a plain fallback); a new way to open a sheet should use `show()`.
 - `scenes.js`: the animated SVG scene at the top of each sheet (`KLScenes[project | 'bench' | 'kindlab' | 'night']`).
   Scroll-linked parts read `--s` (0 to 1) set on the sheet body; `data-late` flips the caption. SVG attributes and
   CSS only (the CSP forbids inline styles). The ambient background (`.ambient`, `data-amb` on `<html>`) is in `style.css`.
@@ -95,6 +101,9 @@ the list of every site below: when one of them moves, both sides change.
 - **Only link a page once it renders.** The SpinePulse link was switched only after its new address really showed
   the site; check the live URL before changing a link.
 - The live check after a deploy matters more than the local one: open the real address (and a phone) before saying it is done.
+
+- **`.node svg { stroke }` also outlined the logo dots** in the hub (dark rings nobody drew on purpose). Look at the mark up close after styling its parent.
+- **Cloudflare Pages without a `404.html` answers every unknown address with the home page**, whose relative CSS then breaks in subfolders.
 
 ## A small explanation for Jonas (final reply only)
 

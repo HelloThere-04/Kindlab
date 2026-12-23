@@ -20,13 +20,16 @@ for (const e of entries) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date)) throw new Error(`Bad date in ${e.id}`);
   if (e.mood && e.mood !== 'dark') throw new Error(`Unknown mood "${e.mood}" in ${e.id} (only 'dark')`);
 }
+// Space Grotesk draws straight quotes like closing ones, so quotes in display text become real pairs.
+const curly = (t) => t && t.replace(/"([^"]*)"/g, '\u201c$1\u201d');
+for (const e of entries) { e.title = curly(e.title); e.summary = curly(e.summary); }
 const ids = new Set();
 for (const e of entries) { if (ids.has(e.id)) throw new Error(`Duplicate id ${e.id}`); ids.add(e.id); }
 const sorted = [...entries].sort((a, b) => b.date.localeCompare(a.date));
 
 // Project cards
 const cards = projects.map((p) => `
-      <button class="card c-${p.c} reveal" type="button" data-open="project:${p.id}">
+      <button class="card c-${p.c} reveal" type="button" data-open="project:${p.id}" data-scene="${p.id}">
         <span class="icon">${icon(p.icon)}</span>
         <span class="name">${esc(p.name)}</span>
         <span class="line">${esc(p.line)}</span>
@@ -76,27 +79,34 @@ const data = {
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 
 const out = readFileSync('template.html', 'utf8')
-  .replace(/(href|src)="(style\.css|theme\.js|scenes\.js|site\.js)"/g, (m, a, f) => `${a}="${f}?v=${ver(f)}"`)
+  .replace(/(href|src)="(style\.css|theme\.js|scenes\.js|secrets\.js|sky\.js|site\.js)"/g, (m, a, f) => `${a}="${f}?v=${ver(f)}"`)
   .replace('<!--CARDS-->', cards)
   .replace('<!--BENCH-->', benchHtml)
   .replace('<!--CHIPS-->', chips)
   .replace('<!--TIMELINE-->', tl)
-  .replace('<!--COUNT-->', String(entries.length))
+  .replaceAll('<!--COUNT-->', String(entries.length))
   .replace('<!--DATA-->', json);
 
 // The public door to the private course: same logo symbol, versions on its CSS/JS too.
 const DOOR = 'behind-the-prompts/index.html';
+const NOT_FOUND = '404.html';
+const sprite = () => `<svg class="sprite" width="0" height="0" aria-hidden="true">${readFileSync('template.html', 'utf8').match(/<symbol id="kl-mark".*?<\/symbol>/s)[0]}</svg>`;
+const lost = readFileSync('404.template.html', 'utf8')
+  .replace(/(href|src)="\/(style\.css|theme\.js)"/g, (m, a, f) => `${a}="/${f}?v=${ver(f)}"`)
+  .replace('<!--SPRITE-->', sprite);
 const door = readFileSync('door.template.html', 'utf8')
   .replace(/(href|src)="\.\.\/(style\.css|door\.css|theme\.js|door\.js)"/g, (m, a, f) => `${a}="../${f}?v=${ver(f)}"`)
-  .replace('<!--SPRITE-->', () => `<svg class="sprite" width="0" height="0" aria-hidden="true">${readFileSync('template.html', 'utf8').match(/<symbol id="kl-mark".*?<\/symbol>/s)[0]}</svg>`);
+  .replace('<!--SPRITE-->', sprite);
 
 if (process.argv.includes('--check')) {
   if (readFileSync(DOOR, 'utf8') !== door) { console.error(`${DOOR} is out of date: run node build.mjs`); process.exit(1); }
+  if (readFileSync(NOT_FOUND, 'utf8') !== lost) { console.error(`${NOT_FOUND} is out of date: run node build.mjs`); process.exit(1); }
   if (readFileSync('index.html', 'utf8') !== out) { console.error('index.html is out of date: run node build.mjs'); process.exit(1); }
   console.log('index.html is up to date');
 } else {
   writeFileSync('index.html', out);
   mkdirSync('behind-the-prompts', { recursive: true });
   writeFileSync(DOOR, door);
+  writeFileSync(NOT_FOUND, lost);
   console.log(`index.html: ${entries.length} entries, ${projects.length} projects, ${bench.length} bench items`);
 }

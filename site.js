@@ -12,12 +12,40 @@
   var toggle = $('[data-theme-toggle]');
   function isDark() { return root.dataset.theme ? root.dataset.theme === 'dark' : sysDark.matches; }
   function label() { toggle.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode'); }
+  // Where the browser can (View Transitions), changes grow out of the thing that was tapped. Everywhere else they just happen.
+  var vtNow = null;
+  function transition(kind, update, ready) {
+    if (still.matches || !document.startViewTransition) { update(); return false; }
+    root.dataset.vt = kind;
+    var t = vtNow = document.startViewTransition(update);
+    if (ready) t.ready.then(ready).catch(function () {});
+    t.ready.catch(function () {});
+    t.finished.catch(function () {}).then(function () { if (vtNow === t) { delete root.dataset.vt; vtNow = null; } });
+    return t;
+  }
+  var flips = [];
   toggle.addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('kl-theme', next); } catch (e) {}
-    label();
+    var next = isDark() ? 'light' : 'dark', b = toggle.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+    transition('theme', function () {
+      root.dataset.theme = next;
+      try { localStorage.setItem('kl-theme', next); } catch (e) {}
+      label(); document.dispatchEvent(new Event('kl-theme'));
+    }, function () {
+      var far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.animate({ clipPath: ['circle(0 at ' + x + 'px ' + y + 'px)', 'circle(' + far + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 620, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
+    });
+    // Day, night, day, night, quickly: the two meet.
+    var now = Date.now(); flips = flips.filter(function (t) { return now - t < 5000; }); flips.push(now);
+    if (flips.length >= 4) { flips = []; eclipse(); }
   });
+  function eclipse() {
+    if ($('.eclipse')) return;
+    var e = document.createElement('div'); e.className = 'eclipse'; e.setAttribute('aria-hidden', 'true');
+    e.innerHTML = '<div class="ec-sky"></div><div class="ec-sun"></div><div class="ec-moon"></div><p>Both, then.</p>';
+    document.body.appendChild(e);
+    setTimeout(function () { KLRing.find('eclipse'); }, 3600);
+    setTimeout(function () { e.remove(); }, 6400);
+  }
   sysDark.addEventListener('change', label);
   label();
 
@@ -51,10 +79,10 @@
   }
 
   // ---------- scroll: progress bar, timeline rail, orbit drift, nav ----------
-  var bar = $('[data-progress]'), rail = $('[data-rail]'), tlMain = $('[data-entries]'), orbit = $('[data-parallax]');
+  var bar = $('[data-progress]'), rail = $('[data-rail]'), tlMain = $('[data-entries]'), depth = $('[data-depth]'), depthDay = $('[data-depth-day]'), depthDown = $('[data-depth-down]');
   var navLinks = $$('.nav a'), navSecs = navLinks.map(function (a) { return $(a.getAttribute('href')); });
   var ambEls = $$('[data-amb]'), ambient = $('.ambient');
-  var ticking = false;
+  var ticking = false, entries = $$('.entry');
   function onScroll() {
     ticking = false;
     var max = document.documentElement.scrollHeight - innerHeight;
@@ -62,23 +90,63 @@
     var cur = -1;
     navSecs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
     navLinks.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
-    if (still.matches) return;
+    if (still.matches) { scenes.forEach(function (c) { c.style.setProperty('--s', 0.8); }); return; }
+    setStage();
     var r = tlMain.getBoundingClientRect();
     rail.style.setProperty('--p', Math.max(0, Math.min(1, (innerHeight * 0.6 - r.top) / r.height)).toFixed(3));
-    orbit.style.setProperty('--py', (Math.min(scrollY, 600) * -0.06).toFixed(1) + 'px');
+    cardScenes();
     // The background takes the colour of whatever sits in the middle of the screen; stalling chapters turn it to night.
     var mid = innerHeight * 0.5, amb = '';
     for (var i = 0; i < ambEls.length; i++) {
       var b = ambEls[i].getBoundingClientRect();
-      if (b.height && b.top <= mid && b.bottom >= mid) { amb = ambEls[i].dataset.amb; if (ambEls[i].tagName === 'LI') break; }
+      if (b.height && b.top <= mid && b.bottom >= mid) { amb = ambEls[i].dataset.amb; if (ambEls[i].tagName === 'LI') { setDepth(ambEls[i]); break; } }
     }
     if (root.dataset.amb !== amb) root.dataset.amb = amb;
+    if (r.bottom < mid) { var left = entries.filter(function (e) { return !e.hidden; }); if (left.length) setDepth(left[left.length - 1]); }
     var inTl = r.top < innerHeight && r.bottom > 0;
     ambient.style.setProperty('--depth', inTl ? (+rail.style.getPropertyValue('--p')).toFixed(3) : 0);
+  }
+  // How far down the log you are, counted in days from its newest entry.
+  var newest = Date.parse(DATA.entries[0].date), lastDay = '';
+  function setDepth(li) {
+    var tm = $('time', li), d = tm.dateTime; if (d === lastDay) return; lastDay = d;
+    var n = Math.round((newest - Date.parse(d)) / 864e5);
+    depthDay.textContent = tm.textContent; depthDown.textContent = n ? n + (n === 1 ? ' day' : ' days') + ' down' : 'the surface';
+    depth.className = 'depth on ' + li.className.match(/\bc-\w+/)[0];
+  }
+  // Each project card carries its scene; it plays with the scroll (the sun rises, the spine straightens).
+  var scenes = $$('[data-scene]').map(function (c) {
+    var h = window.KLScenes && KLScenes[c.dataset.scene] ? KLScenes[c.dataset.scene]() : '';
+    if (h) { c.insertAdjacentHTML('afterbegin', h); c.classList.add('has-art'); }
+    return c;
+  });
+  function cardScenes() {
+    scenes.forEach(function (c) {
+      var b = c.getBoundingClientRect(), on = b.bottom > -40 && b.top < innerHeight + 40;
+      c.classList.toggle('awake', on);
+      if (on) { var k = Math.max(0, Math.min(1, (innerHeight * 0.92 - b.top) / (innerHeight * 0.5))); c.style.setProperty('--s', (k * k * (3 - 2 * k)).toFixed(3)); }
+    });
+  }
+  // On a laptop the cards lean a little towards the cursor.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) $$('.card').forEach(function (c) {
+    c.addEventListener('pointermove', function (ev) {
+      if (still.matches) return;
+      var b = c.getBoundingClientRect(), x = (ev.clientX - b.left) / b.width - 0.5, y = (ev.clientY - b.top) / b.height - 0.5;
+      c.style.setProperty('--rx', (y * -5).toFixed(2) + 'deg'); c.style.setProperty('--ry', (x * 6).toFixed(2) + 'deg');
+    });
+    c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+  });
+  // The chapter between intro and projects: three lines, one at a time.
+  var stage = $('[data-stage]'), lines = $$('[data-line]');
+  function setStage() {
+    var b = stage.getBoundingClientRect(), t = b.height - innerHeight, p = t > 0 ? -b.top / t : 0;
+    var beat = b.top > innerHeight * 0.35 ? -1 : p < 0.3 ? 0 : p < 0.64 ? 1 : 2;
+    lines.forEach(function (l, i) { l.classList.toggle('on', i === beat); l.classList.toggle('past', i < beat); });
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
+  $('.words').classList.add('in');
 
   // ---------- a soft light follows the cursor in the intro (mouse and trackpad only) ----------
   var glow = $('[data-glow]'), hero = $('.hero');
@@ -101,12 +169,12 @@
     'What does the camera really see?',
     'Is this a feature, or just a fear?',
   ];
-  var qBtn = $('[data-question]'), qText = $('[data-q-text]'), qi = 0;
+  var qBtn = $('[data-question]'), qText = $('[data-q-text]'), qi = 0, asked = 0;
   qBtn.addEventListener('click', function () {
-    qi = (qi + 1) % QUESTIONS.length;
+    asked++; var eighth = asked === QUESTIONS.length; qi = eighth ? qi : (qi + 1) % QUESTIONS.length;
     qBtn.classList.remove('spin'); void qBtn.offsetWidth; qBtn.classList.add('spin');
     qText.classList.add('swap');
-    setTimeout(function () { qText.textContent = QUESTIONS[qi]; qText.classList.remove('swap'); }, still.matches ? 0 : 220);
+    setTimeout(function () { qText.textContent = eighth ? 'What would you build if nobody was watching?' : QUESTIONS[qi]; qText.classList.remove('swap'); if (eighth) KLRing.find('question'); }, still.matches ? 0 : 220);
   });
 
   // ---------- small toys: logo shuffle, the hub, the queue joke ----------
@@ -117,10 +185,11 @@
   }
   $('[data-shuffle]').addEventListener('click', function () { shuffleDots(); window.scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }); });
   var HUB = ['Everything orbits the same question.', 'The lab. Small, but it spins.', 'Three dots, and one still to come.', 'Still here. Try a planet.'];
-  var hi = 0, hub = $('[data-hub]'), hubCap = $('[data-hub-cap]');
+  var hi = 0, hub = $('[data-hub]'), hubCap = $('[data-hub-cap]'), hubT;
   hub.addEventListener('click', function () {
     hub.classList.remove('pop'); void hub.offsetWidth; hub.classList.add('pop');
     shuffleDots(); hubCap.textContent = HUB[hi++ % HUB.length];
+    KLRing.find('hub'); clearTimeout(hubT); hubT = setTimeout(function () { hubCap.textContent = ''; }, 5000);
   });
   var JOKES = [
     'Queue length: classified.',
@@ -134,7 +203,7 @@
   var ji = 0, joke = $('[data-joke]'), jokeText = $('[data-joke-text]');
   joke.addEventListener('click', function () {
     jokeText.classList.add('swap');
-    setTimeout(function () { jokeText.textContent = JOKES[ji++ % JOKES.length]; jokeText.classList.remove('swap'); }, still.matches ? 0 : 200);
+    setTimeout(function () { jokeText.textContent = JOKES[ji++ % JOKES.length]; jokeText.classList.remove('swap'); if (ji === JOKES.length) KLRing.find('queue'); }, still.matches ? 0 : 200);
   });
 
   // ---------- rules: open all three to find the fourth ----------
@@ -146,8 +215,10 @@
     });
   });
 
+  secret.addEventListener('toggle', function () { if (secret.open) KLRing.find('rule'); });
+
   // ---------- timeline filter ----------
-  var chips = $$('[data-filter]'), entries = $$('.entry'), months = $$('[data-month]'), empty = $('[data-empty]');
+  var chips = $$('[data-filter]'), months = $$('[data-month]'), empty = $('[data-empty]');
   function applyFilter(f) {
     chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.filter === f ? 'true' : 'false'); });
     var shown = 0;
@@ -158,14 +229,21 @@
       if (ok) { shown++; e.classList.add('in'); }
     });
     months.forEach(function (m) { m.hidden = !$$('.entry', m).some(function (e) { return !e.hidden; }); });
-    empty.hidden = shown > 0;
+    empty.hidden = shown > 0; $('[data-tl-end]').hidden = f !== 'all';
     onScroll();
   }
   chips.forEach(function (c) { c.addEventListener('click', function () { applyFilter(c.dataset.filter); }); });
 
+  // ---------- open one at random: every entry once before any comes twice ----------
+  var bag = [];
+  $('[data-random]').addEventListener('click', function () {
+    if (!bag.length) { bag = DATA.entries.map(function (e) { return e.id; }); for (var i = bag.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = bag[i]; bag[i] = bag[j]; bag[j] = t; } }
+    opener = this; show('entry:' + bag.pop());
+  });
+
   // ---------- detail sheet ----------
   var sheet = $('[data-sheet]'), body = $('[data-sheet-body]');
-  var RING = ($('#kl-mark .mr') || { getAttribute: function () { return ''; } }).getAttribute('d');
+  var RING = $$('#kl-mark .mr').map(function (p) { return p.getAttribute('d'); }).join('');
   // Scenes are scroll-linked: --s goes 0 to 1 over the first part of the sheet (stars to sunrise, slouch to upright...).
   // A sheet too short to scroll plays its scene on its own (the sun still rises).
   var playId = 0;
@@ -243,15 +321,28 @@
       '<div class="s-actions"><a class="s-primary" href="mailto:hello@kindlab.app?subject=' + encodeURIComponent('Through the back door') + '">Write to me</a></div></div>';
   }
 
-  function show(key, fromHash) {
+  // A card (or a planet) grows into its page and shrinks back into its place when you close it.
+  var morph = null, nightT;
+  var seen = function (el) { var b = el.getBoundingClientRect(); return b.width && b.bottom > 80 && b.top < innerHeight - 20; };
+  function show(key, fromHash, dir) {
+    var src = !sheet.open && opener && opener.matches('.card,.node,.bench-item') && seen(opener) && !fromHash ? opener : null;
+    if (!src) { fill(key, fromHash, dir); return; }
+    src.style.viewTransitionName = 'kl-morph';
+    var went = transition('open', function () { src.style.viewTransitionName = ''; sheet.classList.add('morphed'); sheet.style.viewTransitionName = 'kl-morph'; fill(key, fromHash); morph = src; });
+    if (went) went.finished.catch(function () {}).then(function () { sheet.style.viewTransitionName = ''; });
+    else { sheet.style.viewTransitionName = ''; sheet.classList.remove('morphed'); morph = null; }
+  }
+  function fill(key, fromHash, dir) {
+    clearTimeout(nightT);
     var parts = key.split(':'), type = parts[0], id = parts[1], html = '';
     if (type === 'project') id = pid(id);
     if (type === 'entry' && byId[id]) { current = byId[id]; html = renderEntry(current); }
     else if (type === 'project' && proj[id]) { current = null; html = renderProject(proj[id]); }
     else if (type === 'bench' && bench[id]) { current = null; html = renderBench(bench[id]); }
-    else if (type === 'backdoor') { current = null; html = renderBackdoor(); }
+    else if (type === 'backdoor') { current = null; html = renderBackdoor(); setTimeout(KLRing.find, 1400, 'door'); }
+    else if (type === 'notebook') { current = null; html = KLRing.notebook(); KLRing.hide(); }
     else return;
-    var sk = type === 'entry' ? (current.mood === 'dark' ? 'night' : current.project) : type === 'project' ? id : type === 'bench' ? 'bench' : 'kindlab';
+    var sk = type === 'entry' ? (current.mood === 'dark' ? 'night' : current.project) : type === 'project' ? id : type === 'bench' ? 'bench' : type === 'notebook' ? 'ring' : 'kindlab';
     var scene = window.KLScenes && KLScenes[sk] ? KLScenes[sk](RING) : '';
     body.classList.toggle('has-scene', !!scene);
     body.classList.toggle('short', type === 'entry');
@@ -263,18 +354,30 @@
       if (im.complete && im.naturalWidth) fit(); else im.addEventListener('load', fit, { once: true });
     });
     if (scene && !still.matches) requestAnimationFrame(function () { if (body.scrollHeight - body.clientHeight < 180) playScene(); });
-    body.classList.remove('swap'); void body.offsetWidth; body.classList.add('swap');
+    if (type === 'entry') {
+      if (current.i === DATA.entries.length - 1) setTimeout(KLRing.find, 1600, 'oldest');
+      if (current.mood === 'dark') nightT = setTimeout(function () { if (sheet.open && current && current.id === id) KLRing.find('night'); }, 9000);
+    }
+    if (id === 'heartfelt') tapHeart();
+    body.dataset.dir = dir || ''; body.classList.remove('swap'); void body.offsetWidth; body.classList.add('swap');
     body.scrollTop = 0;
     prevBtn.hidden = nextBtn.hidden = !current;
     if (current) { prevBtn.disabled = current.i === 0; nextBtn.disabled = current.i === DATA.entries.length - 1; }
-    if (!sheet.open) { sheet.showModal(); root.classList.add('locked'); }
+    if (!sheet.open) { sheet.showModal(); root.classList.add('locked'); document.dispatchEvent(new Event('kl-sheet')); }
     var hash = type === 'entry' ? '#/log/' + id : '#/' + type + (id ? '/' + id : '');
     if (!fromHash && location.hash !== hash) history.pushState({ sheet: 1 }, '', hash);
   }
   function close(fromHash) {
     if (!sheet.open) return;
-    var done = function () { sheet.classList.remove('closing'); sheet.close(); root.classList.remove('locked'); if (opener) opener.focus({ preventScroll: true }); };
-    if (still.matches) done(); else { sheet.classList.add('closing'); setTimeout(done, 260); }
+    clearTimeout(nightT); KLRing.hide();
+    var done = function () { sheet.classList.remove('closing', 'morphed'); sheet.close(); root.classList.remove('locked'); document.dispatchEvent(new Event('kl-sheet')); if (opener) opener.focus({ preventScroll: true }); };
+    var back = morph; morph = null;
+    if (still.matches) done();
+    else if (back && document.startViewTransition && back.isConnected && seen(back)) {
+      sheet.style.viewTransitionName = 'kl-morph';
+      transition('close', function () { sheet.style.viewTransitionName = ''; done(); back.style.viewTransitionName = 'kl-morph'; })
+        .finished.catch(function () {}).then(function () { back.style.viewTransitionName = ''; });
+    } else { sheet.classList.add('closing'); setTimeout(done, 260); }
     if (!fromHash && location.hash.indexOf('#/') === 0) history.pushState({}, '', location.pathname + location.search);
   }
   document.addEventListener('click', function (ev) {
@@ -287,8 +390,14 @@
     show(key);
   });
   $('[data-sheet-close]').addEventListener('click', function () { close(); });
-  prevBtn.addEventListener('click', function () { if (current && current.i > 0) show('entry:' + DATA.entries[current.i - 1].id); });
-  nextBtn.addEventListener('click', function () { if (current && current.i < DATA.entries.length - 1) show('entry:' + DATA.entries[current.i + 1].id); });
+  function step(d) { var e = current && DATA.entries[current.i + d]; if (e) show('entry:' + e.id, false, d > 0 ? 'older' : 'newer'); }
+  // Arrow keys on a keyboard, a sideways swipe on a phone.
+  sheet.addEventListener('keydown', function (ev) { if (ev.key === 'ArrowLeft') step(-1); else if (ev.key === 'ArrowRight') step(1); });
+  var tx = 0, ty = 0;
+  body.addEventListener('touchstart', function (ev) { tx = ev.touches.length === 1 ? ev.touches[0].clientX : NaN; ty = ev.touches[0].clientY; }, { passive: true });
+  body.addEventListener('touchend', function (ev) { var q = ev.changedTouches[0], dx = q.clientX - tx, dy = q.clientY - ty; if (Math.abs(dx) > 70 && Math.abs(dy) < 40 && tx > 30 && tx < innerWidth - 30) step(dx < 0 ? 1 : -1); }, { passive: true });
+  prevBtn.addEventListener('click', function () { if (current && current.i > 0) step(-1); });
+  nextBtn.addEventListener('click', function () { if (current && current.i < DATA.entries.length - 1) step(1); });
   sheet.addEventListener('cancel', function (ev) { ev.preventDefault(); close(); });
   sheet.addEventListener('click', function (ev) { if (ev.target === sheet) close(); });
   function fromHash() {
@@ -296,8 +405,40 @@
     if ((m = h.match(/^#\/log\/([\w-]+)$/))) show('entry:' + m[1], true);
     else if ((m = h.match(/^#\/(project|bench)\/([\w-]+)$/))) show(m[1] + ':' + m[2], true);
     else if (h === '#/backdoor') show('backdoor', true);
+    else if (h === '#/notebook') show('notebook', true);
     else close(true);
   }
+  // The notebook: pick the colour of the fourth dot, or start over.
+  body.addEventListener('click', function (ev) {
+    var d = ev.target.closest('[data-dot]'), x = ev.target.closest('[data-ring-reset]');
+    if (d) KLRing.pick(d.dataset.dot); else if (x) KLRing.reset(); else return;
+    var top = body.scrollTop; $('.sheet-panel', body).innerHTML = KLRing.notebook(); body.scrollTop = d ? top : 0;
+    var f = d ? $('[data-dot="' + d.dataset.dot + '"]', body) : $('[data-sheet-close]'); if (f) f.focus({ preventScroll: true });
+  });
+  document.addEventListener('kl-found', function () { if (sheet.open && location.hash === '#/notebook') $('.sheet-panel', body).innerHTML = KLRing.notebook(); });
+
+  // Heartfelt: tap a rhythm on the heart and it follows you. Only a toy, not a measurement.
+  function tapHeart() {
+    var sc = $('.scene', body), taps = [], b = document.createElement('button'), say = document.createElement('span');
+    b.type = 'button'; b.className = 'heart-tap'; b.setAttribute('aria-label', 'Tap a rhythm for the heart'); say.className = 'heart-say'; say.setAttribute('role', 'status');
+    sc.removeAttribute('aria-hidden'); sc.appendChild(b); sc.appendChild(say);
+    b.addEventListener('click', function () {
+      var now = performance.now(); if (taps.length && now - taps[taps.length - 1] > 2500) taps = [];
+      taps.push(now); taps = taps.slice(-6); playId++;
+      b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
+      if (taps.length < 4) { say.textContent = 'Keep the rhythm…'; return; }
+      var ms = (now - taps[0]) / (taps.length - 1);
+      body.style.setProperty('--beat', (ms / 1000).toFixed(2) + 's');
+      say.textContent = 'It follows you: ' + Math.round(6e4 / ms) + ' a minute.'; KLRing.find('heart');
+    });
+  }
+
+  // Going through the door: the small door on this page becomes the big one on the next (where the browser can).
+  var doorway = $('.doorway');
+  doorway.addEventListener('click', function () { $('svg', doorway).style.viewTransitionName = 'kl-door'; });
+  addEventListener('pageshow', function () { $('svg', doorway).style.viewTransitionName = ''; });
+
+  window.KLOpen = function (key) { opener = null; show(key); };
   addEventListener('popstate', fromHash);
   if (location.hash.indexOf('#/') === 0) fromHash();
 
@@ -310,5 +451,5 @@
   });
 
   // For the curious ones who open the console.
-  try { console.log('%ckindlab', 'font: 700 20px sans-serif', '\nCurious? Good. Try the small dot at the very bottom of the page, or write to hello@kindlab.app'); } catch (e) {}
+  try { console.log('%ckindlab', 'font: 700 20px sans-serif', '\nCurious? Good. The ring in the logo has twelve gaps, and each one hides something. No need to read the code. You can, though.'); } catch (e) {}
 })();

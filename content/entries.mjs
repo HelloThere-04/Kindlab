@@ -5,6 +5,15 @@
 // mood: 'dark' (optional) marks a stalling / doubting chapter: the page goes to night while it is in view.
 export const entries = [
   // ---------- KindLab ----------
+  { id: 'kindlab-ring', date: '2026-12-24', project: 'kindlab', kind: 'milestone',
+    title: 'Twelve gaps in a ring',
+    summary: 'The page got a sky. Every light in it is one entry of this log, and the logo started keeping secrets.',
+    image: 'brand/kindlab-mark-light.png', imageAlt: 'The KindLab logo: three coloured dots and a dashed grey ring', contain: true,
+    body: [
+      'The first version of this page was tidy. Too tidy for a place that is supposed to be about curiosity: the interesting parts were hidden so well that nobody would have known there was anything to look for.',
+      'So the log moved up into the sky. Every light at the top of the page is a real entry, with its project\'s colour, and the older it is, the further out it sits. Scroll, and the lights scatter, then gather into the logo.',
+      'The open dot in that logo is drawn with twelve dashes. That was a drawing decision, nothing more. Now each dash hides something small. What happens when the ring closes is not written down here.',
+    ] },
   { id: 'fudge-back', date: '2026-12-21', project: 'fudge', kind: 'milestone', mood: 'dark',
     title: 'Fudge Labs, written down',
     summary: 'Still paused. But every batch log, lesson and the tester survey now live in one place.',
