@@ -1,4 +1,4 @@
-// Builds index.html from template.html + content/*.mjs, and behind-the-prompts/index.html from door.template.html. Run: node build.mjs  (node build.mjs --check fails if index.html is stale)
+// Builds index.html from template.html + content/*.mjs, behind-the-prompts/index.html from door.template.html and privacy/index.html from privacy.template.html. Run: node build.mjs  (node build.mjs --check fails if index.html is stale)
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 // Cache-busting: each CSS/JS link gets ?v=<content hash>, so a returning visitor never keeps an old copy.
@@ -90,9 +90,13 @@ const out = readFileSync('template.html', 'utf8')
 // The public door to the private course: same logo symbol, versions on its CSS/JS too.
 const DOOR = 'behind-the-prompts/index.html';
 const NOT_FOUND = '404.html';
+const PRIVACY = 'privacy/index.html';
 const sprite = () => `<svg class="sprite" width="0" height="0" aria-hidden="true">${readFileSync('template.html', 'utf8').match(/<symbol id="kl-mark".*?<\/symbol>/s)[0]}</svg>`;
 const lost = readFileSync('404.template.html', 'utf8')
   .replace(/(href|src)="\/(style\.css|theme\.js)"/g, (m, a, f) => `${a}="/${f}?v=${ver(f)}"`)
+  .replace('<!--SPRITE-->', sprite);
+const privacy = readFileSync('privacy.template.html', 'utf8')
+  .replace(/(href|src)="\.\.\/(style\.css|theme\.js)"/g, (m, a, f) => `${a}="../${f}?v=${ver(f)}"`)
   .replace('<!--SPRITE-->', sprite);
 const door = readFileSync('door.template.html', 'utf8')
   .replace(/(href|src)="\.\.\/(style\.css|door\.css|theme\.js|door\.js)"/g, (m, a, f) => `${a}="../${f}?v=${ver(f)}"`)
@@ -100,6 +104,7 @@ const door = readFileSync('door.template.html', 'utf8')
 
 if (process.argv.includes('--check')) {
   if (readFileSync(DOOR, 'utf8') !== door) { console.error(`${DOOR} is out of date: run node build.mjs`); process.exit(1); }
+  if (readFileSync(PRIVACY, 'utf8') !== privacy) { console.error(`${PRIVACY} is out of date: run node build.mjs`); process.exit(1); }
   if (readFileSync(NOT_FOUND, 'utf8') !== lost) { console.error(`${NOT_FOUND} is out of date: run node build.mjs`); process.exit(1); }
   if (readFileSync('index.html', 'utf8') !== out) { console.error('index.html is out of date: run node build.mjs'); process.exit(1); }
   console.log('index.html is up to date');
@@ -107,6 +112,8 @@ if (process.argv.includes('--check')) {
   writeFileSync('index.html', out);
   mkdirSync('behind-the-prompts', { recursive: true });
   writeFileSync(DOOR, door);
+  mkdirSync('privacy', { recursive: true });
+  writeFileSync(PRIVACY, privacy);
   writeFileSync(NOT_FOUND, lost);
   console.log(`index.html: ${entries.length} entries, ${projects.length} projects, ${bench.length} bench items`);
 }

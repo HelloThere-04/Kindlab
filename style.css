@@ -588,3 +588,13 @@ html.locked { overflow: hidden; }
 
 /* Behind the prompts: the door opens as you scroll, one colour per part of the course behind it */
 .sc-pr .pr-leaf { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(calc(1 - var(--s) * .78)); }
+
+/* privacy/ */
+.top-in .brand { text-decoration: none; }
+.privacy { padding-top: 22px; padding-bottom: 34px; }
+.privacy h1 { font-size: clamp(38px, 9.5vw, 64px); font-weight: 600; line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; }
+.privacy h2 { margin-top: 34px; font-size: 22px; }
+.privacy p:not(.lede), .privacy ul { margin-top: 8px; max-width: 38em; }
+.privacy ul { padding-left: 1.2em; list-style: disc; }
+.privacy li { padding: 4px 0; }
+.privacy .p-date { font-size: 14px; color: var(--text2); }

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- KindLab's own pages. The project sheets are #/ links on the same page, so there is one URL. -->
+<!-- KindLab's own pages. The project sheets are #/ links on the same page, so they have no URL of their own. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kindlab.app/</loc></url>
+  <url><loc>https://kindlab.app/privacy/</loc></url>
 </urlset>
