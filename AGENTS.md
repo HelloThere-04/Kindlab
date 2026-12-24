@@ -13,8 +13,9 @@ the list of every site below: when one of them moves, both sides change.
 - Work on a branch and open a pull request into `main`; whether and when it merges is Jonas's call.
   Several agents work here in parallel: `git fetch` and rebase on `origin/main` right before pushing, rebuild
   `index.html` after a rebase (never hand-merge it), keep both lines when `CHANGELOG.md` conflicts, and keep each PR to one topic.
+- AI crawlers are welcome on every KindLab site. Don't switch on Cloudflare's "AI training: block" (it also blocks Google, Bing and Apple) or Bot Fight Mode (it can stop AI search crawlers and allows no exceptions).
 - The zone `kindlab.app` also carries Email Routing (hello@ and a catch-all to kindlab.apps@gmail.com), the
-  `kindlab.app/realwake` short-link redirect, the Worker route `kindlab.app/spinepulse*` (SpinePulse's site,
+  `kindlab.app/realwake` short-link redirect, the redirect from www to kindlab.app, a rule that blocks break-in scanners (`.php`, `.env`, `.git`, `wp-` paths), the Worker route `kindlab.app/spinepulse*` (SpinePulse's site,
   lives in the spinepulse repo) and the Worker route `kindlab.app/learn*` (Jonas's private course, behind a Cloudflare Access login). Don't remove any of them from here.
 
 ## Workflow
@@ -44,6 +45,7 @@ the list of every site below: when one of them moves, both sides change.
 - `secrets.js`: the twelve secrets, one per dash of the ring (`LIST`), notebook, ending. Call `KLRing.find(id)` where a secret is found (`door.js` writes `kl-ring`
   itself). Always exactly twelve, all reachable by touch, never needed to understand the page. Progress is in localStorage only.
 - `privacy.template.html`: built into `privacy/index.html`, the privacy page for kindlab.app (visits, letters, course login). Change it in the same commit as anything that counts, stores or sends data.
+- Structured data (`application/ld+json` in `template.html`): KindLab, Jonas and the live apps. Update it when an app is added, renamed or moves.
 - `404.template.html`: built into `404.html` (root paths on purpose, it answers at any address).
 - `site.js`: theme, scroll reveals, progress bar, timeline rail and filter, detail sheet with `#/log/<id>`,
   `#/project/<id>`, `#/bench/<id>`, `#/backdoor` links, and the small toys (question, hub, queue joke, fourth rule, eclipse, heart).
