@@ -1,10 +1,10 @@
-// The twelve gaps in the ring. Every small secret on the site closes one dash of the ring in the logo.
+// The twelve secrets. A small moon (footer, notice, notebook) fills up with every one that is found; the logo itself never changes before the end.
 // Progress stays in this browser (localStorage 'kl-ring'); nothing is sent anywhere.
 // window.KLRing: find(id), has(id), render(), notebook(), pick(colour), reset().
 (function () {
   var root = document.documentElement;
   var KEY = 'kl-ring', PICK = 'kl-dot';
-  // Order = position in the ring, clockwise. The hint shows until it is found, the note afterwards.
+  // The hint shows until it is found, the note afterwards.
   var LIST = [
     ['hub', 'The middle', 'Everything circles something.', 'You touched the centre and the colours changed places.'],
     ['pull', 'Gravity', 'Planets hold on to their orbit. How tightly?', 'You pulled a planet out of its orbit. It came back. They do.'],
@@ -20,7 +20,6 @@
     ['door', 'The back door', 'The last full stop on the page is not a full stop.', 'You found the questions I have not answered.'],
   ];
   var DOTS = [['#7a5ac8', 'Violet'], ['#e8b13a', 'Gold'], ['#5fa84f', 'Moss'], ['#35a7d4', 'Sky'], ['#8b5a3c', 'Fudge'], ['#8a93a1', 'Moon']];
-  var INK = ['#f08a4b', '#1f9e89', '#3a6fe0'];
   function read() { try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function write(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
   function getPick() { try { var c = localStorage.getItem(PICK); return DOTS.some(function (d) { return d[0] === c; }) ? c : ''; } catch (e) { return ''; } }
@@ -28,23 +27,27 @@
   var known = function (id) { return LIST.some(function (x) { return x[0] === id; }); };
   mem = mem.filter(known);
 
+  // The lit part of a moon, k from 0 (new) to 1 (full): the right edge, then back along the line between day and night.
+  function phase(k) {
+    if (!k) return '';
+    return 'M24 5A19 19 0 0 1 24 43A' + (Math.abs(1 - 2 * k) * 19).toFixed(2) + ' 19 0 0 ' + (k < 0.5 ? 0 : 1) + ' 24 5Z';
+  }
+
   function render() {
-    LIST.forEach(function (x, i) {
-      if (mem.indexOf(x[0]) > -1) { root.style.setProperty('--d' + (i + 1), INK[Math.floor(i / 4)]); root.style.setProperty('--w' + (i + 1), 3); }
-      else { root.style.removeProperty('--d' + (i + 1)); root.style.removeProperty('--w' + (i + 1)); }
-    });
+    var lit = document.querySelector('#kl-moon .mo-lit');
+    if (lit) lit.setAttribute('d', phase(mem.length / LIST.length));
     var c = getPick();
     if (c && mem.length === LIST.length) root.style.setProperty('--m4', c); else root.style.removeProperty('--m4');
     var n = document.querySelector('[data-ring-count]');
-    if (n) n.textContent = !mem.length ? 'The ring has twelve gaps' : mem.length < LIST.length ? mem.length + ' of 12 gaps closed' : 'The ring is closed';
+    if (n) n.textContent = !mem.length ? 'Twelve small secrets' : mem.length < LIST.length ? mem.length + ' of 12 secrets found' : 'The moon is full';
   }
   function toast(i) {
     if (!box) return;
     var sheet = document.querySelector('[data-sheet]');
     (sheet && sheet.open ? sheet : document.body).appendChild(box);
-    box.innerHTML = '<button type="button" data-open="notebook"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#kl-mark"/></svg><span><b></b><i></i></span></button>';
+    box.innerHTML = '<button type="button" data-open="notebook"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#kl-moon"/></svg><span><b></b><i></i></span></button>';
     box.querySelector('b').textContent = LIST[i][1];
-    box.querySelector('i').textContent = mem.length === LIST.length ? 'The ring is closed. Come and see.' : 'One gap closed. ' + mem.length + ' of 12';
+    box.querySelector('i').textContent = mem.length === LIST.length ? 'The moon is full. Come and see.' : 'Secret found. ' + mem.length + ' of 12';
     try { if (box.showPopover) { if (box.matches(':popover-open')) box.hidePopover(); box.showPopover(); } } catch (e) {}
     box.classList.remove('on'); void box.offsetWidth; box.classList.add('on');
     clearTimeout(hideT);
@@ -67,11 +70,11 @@
       return '<li class="' + (ok ? 'ok' : '') + '"><span class="nb-n">' + (i + 1) + '</span><span><b>' + (ok ? x[1] : 'Not found yet') + '</b><span>' + (ok ? x[3] : x[2]) + '</span></span></li>';
     }).join('');
     var end = !full ? '' : '<div class="nb-end"><h3>' + (c ? 'Your fourth dot' : 'The fourth dot is yours') + '</h3><p>' +
-      (c ? 'From now on this is how KindLab looks in your browser. Nobody else sees it exactly like this.' : 'I keep that place open for what comes next. You closed the whole ring, so here it belongs to you. Which colour?') + '</p>' +
+      (c ? 'From now on this is how KindLab looks in your browser. Nobody else sees it exactly like this.' : 'I keep that place open for what comes next. You found everything, so here it belongs to you. Which colour?') + '</p>' +
       '<div class="nb-dots">' + DOTS.map(function (d) { return '<button type="button" data-dot="' + d[0] + '" aria-pressed="' + (d[0] === c) + '" aria-label="' + d[1] + '"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="' + d[0] + '"/></svg></button>'; }).join('') + '</div>' +
-      '<p class="s-actions"><a class="s-primary" href="mailto:hello@kindlab.app?subject=' + encodeURIComponent('I closed the ring') + '">Tell me you closed it</a></p></div>';
-    return '<div class="c-kl nb"><p class="meta">' + mem.length + ' of 12</p><h2 id="sheet-title">' + (full ? 'The ring is closed' : 'Twelve gaps in a ring') + '</h2>' +
-      '<p class="lead">' + (full ? 'You looked at everything twice. That is most of the job.' : 'The open dot in the logo is drawn with twelve dashes. Each one hides something small on this site.') + '</p>' + end +
+      '<p class="s-actions"><a class="s-primary" href="mailto:hello@kindlab.app?subject=' + encodeURIComponent('The moon is full') + '">Tell me you found them all</a></p></div>';
+    return '<div class="c-kl nb"><p class="meta">' + mem.length + ' of 12</p><h2 id="sheet-title">' + (full ? 'The moon is full' : 'Twelve small secrets') + '</h2>' +
+      '<p class="lead">' + (full ? 'You looked at everything twice. That is most of the job.' : 'Twelve small things are hidden on this site. With each one you find, the moon fills up a little.') + '</p>' + end +
       '<ol class="nb-list">' + items + '</ol>' +
       '<p class="nb-foot">Kept only in this browser.' + (mem.length ? ' <button type="button" data-ring-reset>Forget everything</button>' : '') + '</p></div>';
   }

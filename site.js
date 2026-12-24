@@ -57,19 +57,23 @@
       e.target.style.setProperty('--d', Math.min(n++ * 0.06, 0.3) + 's');
       e.target.classList.add('in');
       io.unobserve(e.target);
-      if (e.target.classList.contains('stats')) countUp();
     });
   }, { rootMargin: '0px 0px -6% 0px' }) : null;
   $$('.reveal').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
-  if (!io) countUp();
 
   // ---------- stats count up ----------
-  var counted = false;
+  // The numbers wait at zero until they are well inside the screen, so the counting happens where somebody can see it.
+  // The huge margin at the top also counts them when a link jumps past them.
+  if (io && !still.matches && $('.stats')) {
+    $$('[data-count]').forEach(function (el) { el.textContent = '0'; });
+    var statsIo = new IntersectionObserver(function (list) {
+      if (list.some(function (e) { return e.isIntersecting; })) { statsIo.disconnect(); countUp(); }
+    }, { rootMargin: '100000px 0px -38% 0px' });
+    statsIo.observe($('.stats'));
+  }
   function countUp() {
-    if (counted) return; counted = true;
-    if (still.matches) return;
     $$('[data-count]').forEach(function (el) {
-      var end = +el.dataset.count, t0 = performance.now(), dur = 1400;
+      var end = +el.dataset.count, t0 = performance.now(), dur = 1900;
       (function step(t) {
         var k = Math.min(1, (t - t0) / dur); k = 1 - Math.pow(1 - k, 3);
         el.textContent = Math.round(end * k).toLocaleString('en-US');

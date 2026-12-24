@@ -12,7 +12,7 @@ export const entries = [
     body: [
       'The first version of this page was tidy. Too tidy for a place that is supposed to be about curiosity: the interesting parts were hidden so well that nobody would have known there was anything to look for.',
       'So the log moved up into the sky. Every light at the top of the page is a real entry, with its project\'s colour, and the older it is, the further out it sits. Scroll, and the lights scatter, then gather into the logo.',
-      'The open dot in that logo is drawn with twelve dashes. That was a drawing decision, nothing more. Now each dash hides something small. What happens when the ring closes is not written down here.',
+      'The open dot in that logo is drawn with twelve dashes. That was a drawing decision, nothing more. Now there are twelve small secrets on this page as well, and a moon at the very bottom that fills up as you find them. What happens when it is full is not written down here.',
     ] },
   { id: 'fudge-back', date: '2026-12-21', project: 'fudge', kind: 'milestone', mood: 'dark',
     title: 'Fudge Labs, written down',

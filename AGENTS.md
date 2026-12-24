@@ -42,7 +42,7 @@ the list of every site below: when one of them moves, both sides change.
   (never edit that by hand). Its button leads to `/learn/`; nothing from the course itself belongs in this public repo.
 - `sky.js`: the one canvas behind the page (lights = log entries, constellations, planets, the "stage" chapter, the word after 18 s of stillness, sound). It takes
   everything from the entries, so new ones appear by themselves. It stops drawing when the sky is off screen; keep it that way.
-- `secrets.js`: the twelve secrets, one per dash of the ring (`LIST`), notebook, ending. Call `KLRing.find(id)` where a secret is found (`door.js` writes `kl-ring`
+- `secrets.js`: the twelve secrets (`LIST`), notebook, ending. Progress shows as a moon that fills up (`#kl-moon`: footer, notice, notebook). Call `KLRing.find(id)` where a secret is found (`door.js` writes `kl-ring`
   itself). Always exactly twelve, all reachable by touch, never needed to understand the page. Progress is in localStorage only.
 - `privacy.template.html`: built into `privacy/index.html`, the privacy page for kindlab.app (visits, letters, course login). Change it in the same commit as anything that counts, stores or sends data.
 - Structured data (`application/ld+json` in `template.html`): KindLab, Jonas and the live apps. Update it when an app is added, renamed or moves.
@@ -115,6 +115,7 @@ How to apply it:
 ## Lessons learned (each one happened once)
 - **Browsers keep old files.** A returning visitor kept the old `site.js`; now the build adds `?v=<hash>` to CSS/JS.
   Jonas's phone kept the old SpinePulse logo because the picture kept its file name: changed pictures get a new name.
+- **The logo's ring stays plain grey.** Found secrets used to colour its dashes; at header size that looked like a rendering bug (Jonas). Show progress outside the logo.
 - **Dashed rings drawn with `stroke-dasharray` came out lopsided** (Jonas noticed): the ring is 12 arc segments.
   At 16 px the dashes blur, so the favicon uses a solid ring.
 - **Absolute paths break sites served under a folder.** Under kindlab.app/spinepulse/, a root path like
