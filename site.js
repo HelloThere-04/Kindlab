@@ -270,7 +270,7 @@
   var RENAMED = { pulselab: 'heartfelt' }; // old project ids keep working in links and log entries
   var pid = function (id) { return RENAMED[id] || id; };
   var bench = {}; DATA.bench.forEach(function (b) { bench[b.id] = b; });
-  var FILTER_FOR = { realwake: 'realwake', spinepulse: 'spinepulse', heartfelt: 'pulse', family: 'family', fudge: 'fudge' };
+  var FILTER_FOR = { realwake: 'realwake', spinepulse: 'spinepulse', heartfelt: 'pulse', family: 'family', fudge: 'fudge', prompts: 'prompts' };
 
   function ext(url, label, cls) { return '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + ' ↗</a>'; }
   function lists(l) {

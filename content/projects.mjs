@@ -62,6 +62,17 @@ export const projects = [
       ['img/fl-flyer.webp', 'The "Testesser gesucht!" flyer from the tester survey, Oct to Dec 2026 (QR code blurred)'],
     ],
   },
+  // door: no card of its own, the door under the cards leads there. "Finished so far" follows the course's own record (see AGENTS.md).
+  {
+    id: 'prompts', c: 'pr', name: 'Behind the prompts', door: true, status: 'Started',
+    line: 'A course with exactly one student: me.',
+    url: 'https://kindlab.app/behind-the-prompts/', urlLabel: 'Go to the door',
+    about: [
+      'I build things with AI. This is where I learn what really happens when I do: how a website finds you, why an email gets lost, how to finish what I start.',
+      'The course is private and uses my own projects as its examples. This log is the public part: what I finished, and when.',
+    ],
+    facts: [['Started', '22 Dec 2026'], ['Finished so far', '0 of 112 sessions'], ['The course', '7 parts, 28 chapters']],
+  },
 ];
 
 // Smaller things on the bench. Honest status, no promises.

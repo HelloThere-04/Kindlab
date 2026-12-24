@@ -93,6 +93,14 @@
       '<path d="M-10 196C80 186 160 200 240 192S350 186 410 194V230H-10Z" fill="#0b0f1c"/>',
       '<p class="sc-cap"><span class="cap-a">Not every week moves forward…</span><span class="cap-b">…some just ask better questions.</span></p>');
   };
+  // Behind the prompts: the door from its public page. Behind it, one colour for each of the course's seven parts.
+  S.prompts = function (ring) {
+    var parts = ['#f08a4b', '#e8ab3f', '#137060', '#2453c4', '#5d3fae', '#8f2447', '#2a303b'].map(function (c, i) { return '<rect x="152" y="' + (40 + i * 26) + '" width="96" height="27" fill="' + c + '"/>'; }).join('');
+    return svg('sc-pr', '<defs><clipPath id="prHole"><path d="M152 220V58a18 18 0 0 1 18-18h60a18 18 0 0 1 18 18v162Z"/></clipPath></defs><rect width="400" height="220" fill="#161b0c"/>' +
+      '<path d="M142 220V54a24 24 0 0 1 24-24h68a24 24 0 0 1 24 24v166Z" fill="#39431f"/><g clip-path="url(#prHole)">' + parts +
+      '<g class="pr-leaf"><rect x="152" y="40" width="96" height="180" fill="#0e1116"/><g transform="translate(170 58) scale(1.25)"><circle cx="14" cy="14" r="9" fill="#f08a4b"/><circle cx="34" cy="14" r="9" fill="#1f9e89"/><circle cx="14" cy="34" r="9" fill="#3a6fe0"/><path d="' + ring + '" fill="none" stroke="#8a93a1" stroke-width="1.6"/></g><circle cx="236" cy="146" r="5" fill="#e8ab3f"/></g></g>',
+      '<p class="sc-cap"><span class="cap-a">One student…</span><span class="cap-b">…seven parts.</span></p>');
+  };
   // Fudge Labs: a slab on parchment that gets sliced as you scroll.
   S.fudge = function () {
     var slab = function (x, cls) { return '<g class="' + cls + '"><rect x="' + x + '" y="112" width="70" height="46" rx="6" fill="#3a2216"/><rect x="' + x + '" y="112" width="70" height="10" rx="5" fill="#4d2e1e"/>' +

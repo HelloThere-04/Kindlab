@@ -21,12 +21,12 @@
   var rnd = (function (s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; })(4711);
 
   // ---------- the lights ----------
-  var RGB = { rw: [240, 138, 75], sp: [31, 158, 137], hf: [217, 70, 111], pl: [217, 70, 111], fam: [122, 90, 200], bn: [200, 144, 50], fl: [150, 98, 66] };
-  var SKY = { rw: [255, 160, 100], sp: [64, 214, 190], hf: [250, 110, 148], pl: [250, 110, 148], fam: [170, 142, 250], bn: [240, 190, 96], fl: [214, 154, 118] };
+  var RGB = { rw: [240, 138, 75], sp: [31, 158, 137], hf: [217, 70, 111], pl: [217, 70, 111], fam: [122, 90, 200], bn: [200, 144, 50], fl: [150, 98, 66], pr: [125, 154, 43] };
+  var SKY = { rw: [255, 160, 100], sp: [64, 214, 190], hf: [250, 110, 148], pl: [250, 110, 148], fam: [170, 142, 250], bn: [240, 190, 96], fl: [214, 154, 118], pr: [185, 212, 106] };
   var LOGO = [[240, 138, 75], [31, 158, 137], [58, 111, 224]];
   // Where each project lives (in turns, clockwise from the top). Planets first, the bench between two of them.
-  var HOME = { rw: 0, sp: 0.2, hf: 0.4, pl: 0.4, fl: 0.6, fam: 0.8, bn: 0.9 };
-  var GROUP = { rw: 'RealWake', sp: 'SpinePulse', hf: 'Heartfelt', fam: 'Family websites', fl: 'Fudge Labs', bn: 'The bench' };
+  var HOME = { rw: 0, sp: 0.2, hf: 0.4, pl: 0.4, fl: 0.6, fam: 0.8, bn: 0.9, pr: 0.5 };
+  var GROUP = { rw: 'RealWake', sp: 'SpinePulse', hf: 'Heartfelt', fam: 'Family websites', fl: 'Fudge Labs', bn: 'The bench', pr: 'Behind the prompts' };
   var grp = function (c) { return c === 'pl' ? 'hf' : c; };
   var N = DATA.length;
   var lights = DATA.map(function (e, i) {
@@ -104,7 +104,7 @@
 
   // ---------- constellations: touch a light and a line grows out of it, both ways, through its project's entries in the
   // order they happened. Nothing is drawn unless somebody asks. ----------
-  var ORDER = ['rw', 'sp', 'hf', 'bn', 'fam', 'fl', 'kl'], oi = 0, held = null, dwell = 0, scrolled = -1e9;
+  var ORDER = ['rw', 'sp', 'hf', 'bn', 'fam', 'fl', 'pr', 'kl'], oi = 0, held = null, dwell = 0, scrolled = -1e9;
   var SPEED = 130, HOLD = 1500; // px per second at full pace; ms a line stays after you let go
   var cons = {}; ORDER.forEach(function (g) { cons[g] = { g: g, set: lights.filter(function (l) { return l.g === g; }).reverse(), from: 0, reach: 0, pace: 0, a: 0, on: false, until: 0, rung: {} }; });
   var skyCap = $('[data-sky-cap]'), hubCap = $('[data-hub-cap]'), plain = skyCap.textContent, capT;
@@ -132,7 +132,7 @@
   // ---------- sound: off until asked for. Every project has its own note, every constellation is a small melody ----------
   var sound = (function () {
     var ac, out, on = false, btn = $('[data-sound]'), lab = $('[data-sound-label]');
-    var BASE = { rw: 0, sp: 3, hf: 5, fl: 1, fam: 7, bn: 2, kl: 4 }, SC = [0, 2, 4, 7, 9];
+    var BASE = { rw: 0, sp: 3, hf: 5, fl: 1, fam: 7, bn: 2, pr: 6, kl: 4 }, SC = [0, 2, 4, 7, 9];
     btn.addEventListener('click', function () {
       on = !on;
       if (on && !ac) {
@@ -143,7 +143,7 @@
       }
       if (ac) { if (on) ac.resume(); else ac.suspend(); }
       btn.setAttribute('aria-pressed', String(on)); lab.textContent = on ? 'Quiet, please' : 'Hear the sky';
-      if (on) { var c = cons[ORDER[oi++ % 6]]; c.a = 0; startCon(c.set[0]); c.until = performance.now() + 9000; }
+      if (on) { var tunes = ORDER.filter(function (g) { return g !== 'kl' && cons[g].set.length > 1; }), c = cons[tunes[oi++ % tunes.length]]; c.a = 0; startCon(c.set[0]); c.until = performance.now() + 9000; }
     });
     document.addEventListener('visibilitychange', function () { if (ac && on) { if (document.hidden) ac.suspend(); else ac.resume(); } });
     return { note: function (g, step, vol) {

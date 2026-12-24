@@ -1,5 +1,5 @@
 // The timeline. Newest first is not required: build.mjs sorts by date.
-// project: kindlab | realwake | spinepulse | heartfelt | pulselab | family | fudge | bench
+// project: kindlab | realwake | spinepulse | heartfelt | pulselab | family | fudge | prompts | bench
 // kind: milestone | release | learning
 // Only real facts. Lists (ideas / broke / decided) are optional.
 // mood: 'dark' (optional) marks a stalling / doubting chapter: the page goes to night while it is in view.
@@ -48,6 +48,16 @@ export const entries = [
     body: [
       'Every project on this page started as "a quick experiment". Most of them are still running. Curiosity is the engine, and also the thing that needs a steering wheel.',
       'Writing it all down in one timeline is the steering wheel. If something has not appeared here for a month, that is an answer too.',
+    ] },
+
+  // ---------- Behind the prompts (only sessions the course itself has marked as finished) ----------
+  { id: 'prompts-start', date: '2026-12-22', project: 'prompts', kind: 'milestone',
+    title: 'Back to school, class of one',
+    summary: 'A private course about what happens behind the things I build with AI. The first step is done.',
+    body: [
+      'I build things with AI. Behind the prompts is a course about what really happens when I do, with exactly one student. It goes from what a website does before you see it to leading a whole project, in 7 parts, 28 chapters and 112 sessions.',
+      'The examples are my own projects, and the sessions are still being written while I work through them.',
+      'On the first evening I got one step into session one. That leaves all 112 sessions to finish. From here on, this log keeps count.',
     ] },
 
   // ---------- RealWake (from the build diary) ----------
