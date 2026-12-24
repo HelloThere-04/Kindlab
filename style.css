@@ -12,6 +12,7 @@
   --fam: #7a5ac8; --fam-ink: #5d3fae; --fam-tint: #f1edfa;
   --bn: #c0892e; --bn-ink: #8a5f14; --bn-tint: #faf3e6;
   --fl: #8b5a3c; --fl-ink: #6e4128; --fl-tint: #f6eee9;
+  --pr: #7d9a2b; --pr-ink: #56700f; --pr-tint: #f3f7e6;
   --kl: #0e1116; --kl-ink: #0e1116; --kl-tint: #f2f3f5;
   --display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --mring: #9aa3b2; --panel: #0e1116; --pad: 20px; --ease: cubic-bezier(.2,.7,.2,1);
@@ -22,7 +23,7 @@
   --invert: #eceff4; --invert-text: #0d1015; --scrim: rgba(0,0,0,.6);
   --rw-ink: #f6a676; --rw-tint: rgba(240,138,75,.13); --sp-ink: #4cc7b0; --sp-tint: rgba(31,158,137,.15);
   --hf-ink: #f07a9a; --hf-tint: rgba(217,70,111,.15); --pl-ink: #85a6f2; --pl-tint: rgba(58,111,224,.17);
-  --fam-ink: #b39cf0; --fam-tint: rgba(122,90,200,.18); --bn-ink: #e3b25f; --bn-tint: rgba(192,137,46,.15); --fl-ink: #d9a27f; --fl-tint: rgba(139,90,60,.2);
+  --fam-ink: #b39cf0; --fam-tint: rgba(122,90,200,.18); --bn-ink: #e3b25f; --bn-tint: rgba(192,137,46,.15); --fl-ink: #d9a27f; --fl-tint: rgba(139,90,60,.2); --pr-ink: #b9d46a; --pr-tint: rgba(125,154,43,.18);
   --kl: #eceff4; --kl-ink: #eceff4; --kl-tint: #171b22; --mring: #8a93a1; --panel: #171b22;
   color-scheme: dark;
 }
@@ -32,7 +33,7 @@
     --invert: #eceff4; --invert-text: #0d1015; --scrim: rgba(0,0,0,.6);
     --rw-ink: #f6a676; --rw-tint: rgba(240,138,75,.13); --sp-ink: #4cc7b0; --sp-tint: rgba(31,158,137,.15);
     --hf-ink: #f07a9a; --hf-tint: rgba(217,70,111,.15); --pl-ink: #85a6f2; --pl-tint: rgba(58,111,224,.17);
-    --fam-ink: #b39cf0; --fam-tint: rgba(122,90,200,.18); --bn-ink: #e3b25f; --bn-tint: rgba(192,137,46,.15); --fl-ink: #d9a27f; --fl-tint: rgba(139,90,60,.2);
+    --fam-ink: #b39cf0; --fam-tint: rgba(122,90,200,.18); --bn-ink: #e3b25f; --bn-tint: rgba(192,137,46,.15); --fl-ink: #d9a27f; --fl-tint: rgba(139,90,60,.2); --pr-ink: #b9d46a; --pr-tint: rgba(125,154,43,.18);
     --kl: #eceff4; --kl-ink: #eceff4; --kl-tint: #171b22; --mring: #8a93a1; --panel: #171b22;
     color-scheme: dark;
   }
@@ -59,6 +60,7 @@ button { font: inherit; color: inherit; }
 .c-fam { --c: var(--fam); --ink: var(--fam-ink); --tint: var(--fam-tint); }
 .c-bn { --c: var(--bn); --ink: var(--bn-ink); --tint: var(--bn-tint); }
 .c-fl { --c: var(--fl); --ink: var(--fl-ink); --tint: var(--fl-tint); }
+.c-pr { --c: var(--pr); --ink: var(--pr-ink); --tint: var(--pr-tint); }
 .c-kl { --c: var(--kl); --ink: var(--kl-ink); --tint: var(--kl-tint); }
 
 /* header */
@@ -439,10 +441,11 @@ html.locked { overflow: hidden; }
 .ambient .a-fam { left: 10vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(122,90,200,.14), transparent); }
 .ambient .a-bn { right: -25vmax; top: -15vmax; background: radial-gradient(closest-side, rgba(192,137,46,.15), transparent); }
 .ambient .a-fl { left: -20vmax; top: 20vmax; background: radial-gradient(closest-side, rgba(139,90,60,.16), transparent); animation-direction: alternate-reverse; }
+.ambient .a-pr { right: -20vmax; top: 15vmax; background: radial-gradient(closest-side, rgba(125,154,43,.14), transparent); }
 .ambient .a-kl { left: 15vmax; top: 15vmax; background: radial-gradient(closest-side, rgba(154,163,178,.14), transparent); }
 @keyframes amb { to { transform: translate(6vmax, 4vmax) scale(1.1); } }
 :root[data-amb="rw"] .a-rw, :root[data-amb="sp"] .a-sp, :root[data-amb="hf"] .a-hf, :root[data-amb="pl"] .a-pl,
-:root[data-amb="fam"] .a-fam, :root[data-amb="bn"] .a-bn, :root[data-amb="fl"] .a-fl, :root[data-amb="kl"] .a-kl { opacity: 1; }
+:root[data-amb="fam"] .a-fam, :root[data-amb="bn"] .a-bn, :root[data-amb="fl"] .a-fl, :root[data-amb="pr"] .a-pr, :root[data-amb="kl"] .a-kl { opacity: 1; }
 /* Deeper into the past, the page dims a little. Stalling chapters turn it to night. */
 .ambient .a-depth, .ambient .a-night { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
 .ambient .a-depth { background: linear-gradient(180deg, transparent, rgba(30,36,52,.07)); opacity: var(--depth, 0); }
@@ -582,3 +585,6 @@ html.locked { overflow: hidden; }
 .lost { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 40px; padding-bottom: 40px; }
 .lost .mark { width: 84px; height: 84px; margin-bottom: 26px; }
 .sc-ring { --mring: #8a93a1; }
+
+/* Behind the prompts: the door opens as you scroll, one colour per part of the course behind it */
+.sc-pr .pr-leaf { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(calc(1 - var(--s) * .78)); }

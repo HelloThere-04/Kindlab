@@ -26,12 +26,15 @@ the list of every site below: when one of them moves, both sides change.
 
 ## Files
 - `content/entries.mjs`: the log. One object per entry: `id`, `date` (YYYY-MM-DD), `project`
-  (kindlab | realwake | spinepulse | heartfelt | pulselab | family | fudge | bench), `kind` (milestone | release | learning),
+  (kindlab | realwake | spinepulse | heartfelt | pulselab | family | fudge | prompts | bench), `kind` (milestone | release | learning),
   (`pulselab` = entries from before it was renamed Heartfelt; use `heartfelt` for new ones),
   `title`, `summary`, `body` (paragraphs), optional `lists` ({heading: [items]}), `image`, `link` ([url, label]),
   `approx` ([short, long] date labels for entries whose exact date is unknown), `mood: 'dark'` for a stalling or
   doubting chapter (page turns to night while it is in view; ask Jonas before marking more). Sorted by date at build time.
 - `content/projects.mjs`: project cards / detail sheets, and the bench (smaller experiments).
+- Behind the prompts (`prompts`): `door: true` in `projects.mjs` means no card, the door under the cards stands for it. Its log follows the sessions Jonas has
+  really finished, as saved by the course (kindlab.app/learn). When new ones are finished, update "Finished so far" and `status`, and add one entry for them together, dated to
+  the last one. Public: how many, when, and the topic in a few words. Never: his answers, test results, profile, visitors' letters, or course text.
 - `template.html`: page skeleton; the build fills `<!--CARDS-->`, `<!--BENCH-->`, `<!--CHIPS-->`, `<!--TIMELINE-->`,
   `<!--COUNT-->` and `<!--DATA-->` (JSON read by `site.js` for the detail sheets).
 - `door.template.html`, `door.css`, `door.js`: the public door to the private course, built into `behind-the-prompts/index.html` (its note form posts to `/behind-the-prompts/note`, a Worker route `kindlab-door` with its own database; don't remove that route, and keep the 90 days promised on the page)
