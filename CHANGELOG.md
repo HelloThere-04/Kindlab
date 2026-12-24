@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New privacy page (`/privacy/`), linked in the footer and on the door page. The door page now says that visits are counted.
 - `AGENTS.md`: house rule for every KindLab app and site, "We count, we don't track" (anonymous daily totals only, no IDs, no cookies, everything else opt-in).
 - Behind the prompts has its own log: colour, filter, a page with an opening door and Jonas's progress (`#/project/prompts`, linked from the door page), and a first entry.
 - The sky is smoother: lights are attached to the page, so they stay with their planets while scrolling (Safari let them slip). Lines appear only from a light or planet somebody touches, and grow slowly out of it. Tapping a light's label opens its entry on phones too.

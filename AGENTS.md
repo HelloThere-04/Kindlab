@@ -43,6 +43,7 @@ the list of every site below: when one of them moves, both sides change.
   everything from the entries, so new ones appear by themselves. It stops drawing when the sky is off screen; keep it that way.
 - `secrets.js`: the twelve secrets, one per dash of the ring (`LIST`), notebook, ending. Call `KLRing.find(id)` where a secret is found (`door.js` writes `kl-ring`
   itself). Always exactly twelve, all reachable by touch, never needed to understand the page. Progress is in localStorage only.
+- `privacy.template.html`: built into `privacy/index.html`, the privacy page for kindlab.app (visits, letters, course login). Change it in the same commit as anything that counts, stores or sends data.
 - `404.template.html`: built into `404.html` (root paths on purpose, it answers at any address).
 - `site.js`: theme, scroll reveals, progress bar, timeline rail and filter, detail sheet with `#/log/<id>`,
   `#/project/<id>`, `#/bench/<id>`, `#/backdoor` links, and the small toys (question, hub, queue joke, fourth rule, eclipse, heart).
