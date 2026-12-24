@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- The lights start falling as soon as the lab leaves the screen, so there is no empty stretch on phones. The numbers wait at zero until they are well inside the screen, then count.
+- The lights start falling as soon as the lab leaves the screen, so there is no empty stretch on phones, and keep falling with the scroll until the chapter fills the screen. The numbers wait at zero until they are well inside the screen, then count.
 - The logo's ring stays grey. Found secrets now fill a small moon in the footer, the notice and the notebook instead of colouring the ring.
 - Structured data on the home page connects KindLab, Jonas, RealWake and SpinePulse, so search engines and AI assistants see who is behind the apps. Nothing visible changes.
 - www.kindlab.app forwards to kindlab.app (Cloudflare redirect rule).

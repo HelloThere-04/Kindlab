@@ -228,8 +228,9 @@
     if (!state.live) { setNear(null); state.p = -1; return; } // off screen: stop until the next scroll
     // The scroll only sets a goal; the lights glide there, so a coarse wheel or a late scroll event never shows as a jump.
     var travel = sr.height - S, p = quiet || travel <= 0 ? 0 : clamp(-sr.top / travel);
-    // They start to fall soon after the lab begins to leave the screen, so the empty stretch below it fills up on every screen height.
-    var lab = box.top + O.y, from = Math.min(S * 0.5, lab + scrollY - S * 0.08), enter = quiet ? 0 : smooth(from, from - S * 0.42, lab);
+    // The fall lasts exactly as long as the scroll it belongs to: it begins as the lab starts to
+    // leave the screen and ends just after the stage has filled it. Ending earlier looks as if the lights outrun the scrolling.
+    var lab = sr.top - X + O.y, from = Math.min(S * 0.5, lab + scrollY - S * 0.08), enter = quiet ? 0 : clamp((from - lab) / Math.max(1, from + X - O.y + S * 0.14));
     var ease = state.p < 0 || quiet ? 1 : 1 - Math.exp(-dt * 11);
     state.enter = mix(state.enter, enter, ease); state.p = mix(Math.max(0, state.p), p, ease);
     var open = $('[data-sheet]').open;
@@ -242,7 +243,7 @@
     ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, T);
     var dark = isDark(), pal = dark ? SKY : RGB, ink = dark ? [236, 239, 244] : [40, 46, 58];
     var cx = O.x, cy = O.y, R = O.R, p = state.p;
-    var scatter = state.enter, gather = smooth(0.24, 0.52, p), shape = smooth(0.46, 0.58, p);
+    var scatter = smooth(0, 0.6, state.enter), gather = smooth(0.24, 0.52, p), shape = smooth(0.46, 0.58, p);
     state.scatter = scatter; state.gather = gather;
     state.word += ((wordOn ? 1 : 0) - state.word) * (quiet ? 1 : 1 - Math.exp(-dt * (wordOn ? 1.6 : 5)));
     var word = state.word < 0.002 ? 0 : state.word;
@@ -272,7 +273,8 @@
       var x = cx + Math.sin(a) * r, y = cy - Math.cos(a) * r;
       if (scatter > 0) {
         var fx = W * (0.04 + 0.92 * l.sx) + Math.sin(t * 0.25 + l.drift) * 14, fy = X + S * (l.sy < 0.8 ? 0.12 + 0.64 * l.sy : 0.84 + 0.55 * (l.sy - 0.8)) + Math.cos(t * 0.21 + l.drift) * 14;
-        x = mix(x, fx, scatter); y = mix(y, fy, scatter);
+        var fall = clamp((state.enter - 0.3 * (1 - l.sy)) / 0.7); fall = mix(fall, smooth(0, 1, fall), 0.6); // the ones with the longest way go first
+        x = mix(x, fx, fall); y = mix(y, fy, fall);
       }
       if (gather > 0) { var g = smooth(0, 1, clamp(gather * 1.5 - l.sx * 0.5)); x = mix(x, mx + l.m[0] * mk, g); y = mix(y, my + l.m[1] * mk, g); l.k = g; } else l.k = 0;
       if (word) { var w = smooth(0, 1, clamp(word * 1.35 - l.sy * 0.35)); x = mix(x, wx + l.w[0] * ws, w); y = mix(y, wy + l.w[1] * ws, w); }
