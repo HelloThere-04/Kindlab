@@ -73,6 +73,23 @@ the list of every site below: when one of them moves, both sides change.
   solid thin ring. No red or pink in the mark.
 - Other sites reuse these files from `brand/`; copy them, don't redraw them.
 
+## House rules (every KindLab app and site)
+
+### We count, we don't track
+- Apps and sites may count usage only as **anonymous daily totals**, for example downloads per day and update checks per app version per day.
+- Never store IP addresses, device IDs, cookies or anything else that can link a count to a person.
+- Website analytics only cookieless (Cloudflare Web Analytics, one token per site), never inside the apps themselves, an editor preview or an app webview.
+- Each app's privacy policy gets one short plain line about it, e.g. "We count downloads and update checks anonymously to know how many people use the app. We store no IP addresses or IDs."
+- Anything beyond that (feature usage, retention) only with explicit opt-in.
+- Reference: SpinePulse (download and active-install counter on its pilot server, `pilot-server/src/counts.ts`, Dec 2026).
+
+How to apply it:
+- The privacy line names only what that project really counts. An app that counts nothing keeps saying so; don't add a counter to match the sentence.
+- The host (Cloudflare) handles IP addresses to deliver a page. Write "we store no IP addresses", never "nobody sees your IP address".
+- To count a device once, let the device remember that it was counted. Never send an ID so that the server can recognise it.
+- Workers Logs keep the visitor's IP address with every request by default. On a public Worker leave them off, or set `invocation_logs: false`.
+- Remembering a choice (language, theme) on the visitor's own device is fine if it holds no ID and the privacy text is true about it. Prefer `localStorage` to a cookie.
+
 ## Every KindLab site (keep these links current)
 
 | Site | Address | Repo / branch | Hosting | KindLab mention |
@@ -90,8 +107,7 @@ the list of every site below: when one of them moves, both sides change.
 - Jonas's own sites carry the same words a bit more visibly: the mark (`brand/kindlab-mark-small.svg`, 20 px) + `Designed by KindLab`,
   linking here, plus one more mention where it fits.
 - Sites made for others (family) carry the discreet credit `Designed by&nbsp;<a href="https://kindlab.app">KindLab</a>`.
-- Visitor counts everywhere: Cloudflare Web Analytics only (cookie-free beacon, one token per site, allowed in each
-  site's CSP, mentioned in its privacy text). Never inside an app, an editor preview or the Windows/iOS app webviews.
+- Visitor counts: see "We count, we don't track" above. The beacon is allowed in each site's CSP and mentioned in its privacy text.
 
 ## Lessons learned (each one happened once)
 - **Browsers keep old files.** A returning visitor kept the old `site.js`; now the build adds `?v=<hash>` to CSS/JS.
