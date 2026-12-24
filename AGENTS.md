@@ -103,6 +103,9 @@ the list of every site below: when one of them moves, both sides change.
 - The live check after a deploy matters more than the local one: open the real address (and a phone) before saying it is done.
 
 - **`.node svg { stroke }` also outlined the logo dots** in the hub (dark rings nobody drew on purpose). Look at the mark up close after styling its parent.
+- **Lights slipped off the planets while scrolling in Safari** (Jonas's iPad): a `position: fixed` canvas redrawn from scroll positions is always a moment late.
+  Anything that must line up with the page has to scroll with the page (see the top of `sky.js`). Also: Safari fires `resize` when its toolbar folds, and setting a canvas size wipes it.
+- **Lines that drew themselves felt abrupt.** Motion in the sky starts from a touch and eases in; nothing appears by itself.
 - **Cloudflare Pages without a `404.html` answers every unknown address with the home page**, whose relative CSS then breaks in subfolders.
 
 ## A small explanation for Jonas (final reply only)

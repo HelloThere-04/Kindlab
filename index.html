@@ -16,18 +16,17 @@
 <meta property="og:url" content="https://kindlab.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=08eb3469">
+<link rel="stylesheet" href="style.css?v=ad1883ee">
 <script src="theme.js?v=4c711691"></script>
 <script src="scenes.js?v=af585dfb" defer></script>
 <script src="secrets.js?v=af29b819" defer></script>
-<script src="sky.js?v=983a2c53" defer></script>
+<script src="sky.js?v=f8e1dae0" defer></script>
 <script src="site.js?v=575a8100" defer></script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts, no profiles -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3050be2149de44b89a3bf8b8c4a35092"}'></script>
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><i class="a-rw"></i><i class="a-sp"></i><i class="a-hf"></i><i class="a-pl"></i><i class="a-fam"></i><i class="a-bn"></i><i class="a-fl"></i><i class="a-kl"></i><div class="a-depth"></div><div class="a-night"></div><div class="a-stars"></div></div>
-<canvas class="sky" data-sky aria-hidden="true"></canvas>
 <!-- Built by build.mjs from template.html and content/. Edit those, not index.html. -->
 <a class="skip" href="#main">Skip to content</a>
 
@@ -52,6 +51,8 @@
 </header>
 
 <main id="main">
+  <div class="skyfield">
+  <div class="sky-track" aria-hidden="true"><canvas class="sky" data-sky></canvas></div>
   <section class="hero wrap">
     <div class="hero-glow" aria-hidden="true" data-glow></div>
     <div class="hero-text">
@@ -79,7 +80,7 @@
       <button class="node n5 c-fam" type="button" data-open="project:family" aria-label="Family websites"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fam"/></svg></button>
       </div>
     <div class="orbit-foot">
-      <p class="orbit-cap"><span data-sky-cap>47 lights, one for every entry in the log. The older, the further out.</span><span data-hub-cap aria-live="polite"></span></p>
+      <p class="orbit-cap"><span data-sky-cap>47 lights, one for every entry in the log. The older, the further out. Touch one.</span><span data-hub-cap aria-live="polite"></span></p>
       <button class="hear" type="button" data-sound aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span data-sound-label>Hear the sky</span></button>
     </div>
     </div>
@@ -94,6 +95,8 @@
       </div>
     </div>
   </section>
+
+  </div>
 
   <section class="wrap stats reveal" aria-label="So far">
     <div class="stat"><b data-count="1159">1,159</b><span>commits</span></div>
