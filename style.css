@@ -73,7 +73,6 @@ button { font: inherit; color: inherit; }
 .mr { fill: none; stroke: var(--mring); stroke-width: 1.5; transition: stroke .8s ease; }
 .m1, .m2, .m3, .m4 { stroke: none; }
 .m4 { fill: var(--m4, transparent); }
-.d1 { stroke: var(--d1, var(--mring)); stroke-width: var(--w1, 1.5); } .d2 { stroke: var(--d2, var(--mring)); stroke-width: var(--w2, 1.5); } .d3 { stroke: var(--d3, var(--mring)); stroke-width: var(--w3, 1.5); } .d4 { stroke: var(--d4, var(--mring)); stroke-width: var(--w4, 1.5); } .d5 { stroke: var(--d5, var(--mring)); stroke-width: var(--w5, 1.5); } .d6 { stroke: var(--d6, var(--mring)); stroke-width: var(--w6, 1.5); } .d7 { stroke: var(--d7, var(--mring)); stroke-width: var(--w7, 1.5); } .d8 { stroke: var(--d8, var(--mring)); stroke-width: var(--w8, 1.5); } .d9 { stroke: var(--d9, var(--mring)); stroke-width: var(--w9, 1.5); } .d10 { stroke: var(--d10, var(--mring)); stroke-width: var(--w10, 1.5); } .d11 { stroke: var(--d11, var(--mring)); stroke-width: var(--w11, 1.5); } .d12 { stroke: var(--d12, var(--mring)); stroke-width: var(--w12, 1.5); } 
 .m1, .m2, .m3 { transition: fill .5s ease; }
 .nav { display: flex; margin-left: auto; gap: 0; }
 .nav .wide { display: none; }
@@ -535,14 +534,15 @@ html.locked { overflow: hidden; }
 
 /* ---------- the ring: notebook, notice, eclipse, heart ---------- */
 .ringlink { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--text2); cursor: pointer; vertical-align: middle; }
-.ringlink .mark { width: 22px; height: 22px; } .ringlink:hover { color: var(--text); } .ringlink:hover .mark { transform: rotate(90deg); }
+.ringlink .mark { width: 18px; height: 18px; } .ringlink:hover { color: var(--text); } .ringlink:hover .mark { transform: rotate(-20deg); }
+.mo-dark { fill: var(--moon-dark, var(--surface)); stroke: var(--mring); stroke-width: var(--moon-line, 2.5); } .mo-lit { fill: var(--moon, #d9a93f); }
 .found { position: fixed; inset: auto 0 calc(20px + env(safe-area-inset-bottom)) 0; z-index: 60; width: fit-content; max-width: calc(100vw - 32px); margin: 0 auto; padding: 0; border: 0; background: none; opacity: 0; transform: translateY(12px); transition: opacity .4s, transform .4s var(--ease); pointer-events: none; overflow: visible; }
 .found:empty { display: none; }
 .found.on { opacity: 1; transform: none; pointer-events: auto; }
-.found button { display: flex; align-items: center; gap: 13px; padding: 11px 20px 11px 13px; border: 1px solid rgba(255,255,255,.12); border-radius: 20px; background: #0e1116; color: #fff; text-align: left; cursor: pointer; --mring: #5c6470; }
-.found .mark { width: 42px; height: 42px; } .found.on .mark { animation: turn 1.1s var(--ease); }
+.found button { display: flex; align-items: center; gap: 13px; padding: 11px 20px 11px 13px; border: 1px solid rgba(255,255,255,.12); border-radius: 20px; background: #0e1116; color: #fff; text-align: left; cursor: pointer; --mring: #5c6470; --moon: #f3dfae; --moon-dark: #1d222b; }
+.found .mark { width: 42px; height: 42px; } .found.on .mark { animation: rise 1.1s var(--ease); }
 .found b { display: block; font: 600 16px/1.25 var(--display); } .found i { display: block; font-style: normal; font-size: 13px; color: #b4bbc7; }
-@keyframes turn { from { transform: rotate(-180deg) scale(.7); } }
+@keyframes rise { from { transform: translateY(14px) rotate(-30deg) scale(.7); opacity: 0; } }
 .nb-list { list-style: none; margin: 20px 0 0; padding: 0; }
 .nb-list li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); }
 .nb-n { display: grid; place-items: center; width: 34px; height: 34px; border: 1.5px dashed var(--mring); border-radius: 50%; font: 500 13px var(--display); color: var(--text3); }
@@ -584,7 +584,7 @@ html.locked { overflow: hidden; }
 /* 404 */
 .lost { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 40px; padding-bottom: 40px; }
 .lost .mark { width: 84px; height: 84px; margin-bottom: 26px; }
-.sc-ring { --mring: #8a93a1; }
+.sc-moon { --mring: #4a515d; --moon: #f3dfae; --moon-dark: #171b23; --moon-line: .6; }
 
 /* Behind the prompts: the door opens as you scroll, one colour per part of the course behind it */
 .sc-pr .pr-leaf { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(calc(1 - var(--s) * .78)); }

@@ -81,9 +81,9 @@
       '<g class="kl-ring"><path d="' + ring + '" fill="none" stroke="#8a93a1" stroke-width="1.5"/></g></g>',
       '<p class="sc-cap"><span class="cap-a">Three dots for what exists…</span><span class="cap-b">…and one for what comes next.</span></p>');
   };
-  // The notebook: the same sky, with the ring as far as this visitor has closed it (colours come from secrets.js).
+  // The notebook: the same sky, with the moon as full as this visitor has made it (secrets.js).
   S.ring = function () {
-    return svg('sc-ring', '<rect width="400" height="220" fill="#0d1015"/>' + stars(40, 5, 220) + '<use href="#kl-mark" x="146" y="42" width="108" height="108"/>');
+    return svg('sc-moon', '<rect width="400" height="220" fill="#0d1015"/>' + stars(40, 5, 220) + '<use href="#kl-moon" x="138" y="34" width="124" height="124"/>');
   };
   // A stalling chapter: night, a slow moon, and the questions come back.
   S.night = function () {

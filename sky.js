@@ -227,7 +227,9 @@
     state.live = box.bottom > 0;
     if (!state.live) { setNear(null); state.p = -1; return; } // off screen: stop until the next scroll
     // The scroll only sets a goal; the lights glide there, so a coarse wheel or a late scroll event never shows as a jump.
-    var travel = sr.height - S, enter = quiet ? 0 : smooth(S * 0.62, 0, sr.top) /* they leave as the lab leaves the screen, not before */, p = quiet || travel <= 0 ? 0 : clamp(-sr.top / travel);
+    var travel = sr.height - S, p = quiet || travel <= 0 ? 0 : clamp(-sr.top / travel);
+    // They start to fall soon after the lab begins to leave the screen, so the empty stretch below it fills up on every screen height.
+    var lab = box.top + O.y, from = Math.min(S * 0.5, lab + scrollY - S * 0.08), enter = quiet ? 0 : smooth(from, from - S * 0.42, lab);
     var ease = state.p < 0 || quiet ? 1 : 1 - Math.exp(-dt * 11);
     state.enter = mix(state.enter, enter, ease); state.p = mix(Math.max(0, state.p), p, ease);
     var open = $('[data-sheet]').open;
