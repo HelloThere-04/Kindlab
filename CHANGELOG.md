@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Structured data on the home page connects KindLab, Jonas, RealWake and SpinePulse, so search engines and AI assistants see who is behind the apps. Nothing visible changes.
+- www.kindlab.app forwards to kindlab.app (Cloudflare redirect rule).
 - New privacy page (`/privacy/`), linked in the footer and on the door page. The door page now says that visits are counted.
 - `AGENTS.md`: house rule for every KindLab app and site, "We count, we don't track" (anonymous daily totals only, no IDs, no cookies, everything else opt-in).
 - Behind the prompts has its own log: colour, filter, a page with an opening door and Jonas's progress (`#/project/prompts`, linked from the door page), and a first entry.
