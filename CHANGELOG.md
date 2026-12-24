@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The sky is smoother: lights are attached to the page, so they stay with their planets while scrolling (Safari let them slip). Lines appear only from a light or planet somebody touches, and grow slowly out of it. Tapping a light's label opens its entry on phones too.
 - The intro has a living sky: one light per log entry (colour = project, distance = age). Hover or tap a light to read and open it. Each project's entries join into a constellation, planets circle and can be pulled, and "Hear the sky" turns constellations into small melodies (off until tapped).
 - New chapter between intro and projects: the lights scatter and gather into the logo while three lines pass.
 - Twelve secrets, one per dash of the logo's ring. A notebook in the footer keeps the hints; closing the ring has an ending. Progress stays in the visitor's browser.

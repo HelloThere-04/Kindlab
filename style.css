@@ -109,7 +109,10 @@ h1 { font-weight: 600; font-size: clamp(40px, 7.4vw, 76px); line-height: 1.02; l
 }
 
 /* orbit: the planets. The lights, threads and constellations around them are drawn by sky.js */
-.sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.skyfield { position: relative; }
+.sky-track { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.sky { position: sticky; top: 0; display: block; width: 100%; } /* height and the negative top come from sky.js */
+.orbit-cap span { transition: opacity .26s; } .orbit-cap .swap { opacity: 0; }
 .orbit { position: relative; width: min(100%, 340px); aspect-ratio: 1; margin: 6px auto 0; }
 .orbit > svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--hush, 1); }
 .ring { fill: none; stroke: var(--line); stroke-width: 1.2; }
@@ -130,7 +133,7 @@ h1 { font-weight: 600; font-size: clamp(40px, 7.4vw, 76px); line-height: 1.02; l
 .hear svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .hear[aria-pressed="true"] { background: var(--invert); color: var(--invert-text); }
 .on-light body { cursor: pointer; }
-.sky-tag { position: fixed; left: 0; top: 0; z-index: 15; display: block; max-width: min(300px, calc(100vw - 24px)); padding: 9px 13px; border-radius: 13px; background: var(--invert); color: var(--invert-text); font: 500 14px/1.3 var(--display); text-decoration: none; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.sky-tag { position: absolute; left: 0; top: 0; z-index: 15; display: block; max-width: min(300px, calc(100vw - 24px)); padding: 9px 13px; border-radius: 13px; background: var(--invert); color: var(--invert-text); font: 500 14px/1.3 var(--display); text-decoration: none; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .sky-tag b { display: block; font: 500 12px/1.4 Inter, sans-serif; opacity: .7; }
 .sky-tag.on { opacity: 1; }
 @media (pointer: coarse) { .sky-tag.on { pointer-events: auto; } }
