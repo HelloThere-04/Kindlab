@@ -144,8 +144,9 @@
   var stage = $('[data-stage]'), lines = $$('[data-line]');
   function setStage() {
     var b = stage.getBoundingClientRect(), t = b.height - innerHeight, p = t > 0 ? -b.top / t : 0;
-    var beat = b.top > innerHeight * 0.35 ? -1 : p < 0.3 ? 0 : p < 0.64 ? 1 : 2;
-    lines.forEach(function (l, i) { l.classList.toggle('on', i === beat); l.classList.toggle('past', i < beat); });
+    // Between two lines there is a stretch with no text at all, so the change is noticed (style.css adds a pause in time for fast scrolling).
+    var beat = b.top > innerHeight * 0.35 ? -1 : p < 0.26 ? 0 : p < 0.3 ? -1 : p < 0.61 ? 1 : p < 0.65 ? -1 : 2;
+    lines.forEach(function (l, i) { l.classList.toggle('on', i === beat); });
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
