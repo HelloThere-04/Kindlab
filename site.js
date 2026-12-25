@@ -141,11 +141,29 @@
     c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
   });
   // The chapter between intro and projects: three lines, one at a time.
-  var stage = $('[data-stage]'), lines = $$('[data-line]');
+  var stage = $('[data-stage]'), lines = $$('[data-line]'), beatNow = -1, lineGone = -1e4;
+  // Every line is written letter by letter. Screen readers get the whole sentence instead of single letters.
+  if (!still.matches) lines.forEach(function (l) {
+    var text = l.textContent, say = document.createElement('span'), ink = document.createElement('span');
+    say.className = 'line-say'; say.textContent = text;
+    ink.className = 'line-ink'; ink.setAttribute('aria-hidden', 'true');
+    Array.from(text).forEach(function (ch, i) {
+      var c = document.createElement('span'); c.textContent = ch; c.style.setProperty('--i', i); ink.appendChild(c);
+    });
+    l.style.setProperty('--n', text.length);
+    l.replaceChildren(say, ink);
+  });
+  var LINE_GAP = 1000;
   function setStage() {
     var b = stage.getBoundingClientRect(), t = b.height - innerHeight, p = t > 0 ? -b.top / t : 0;
-    // Between two lines there is a stretch with no text at all, so the change is noticed (style.css adds a pause in time for fast scrolling).
+    // Between two lines there is a stretch with no text at all, so the change is noticed. LINE_GAP (ms) keeps it for fast scrolling:
+    // the old line needs 550 ms to leave (style.css), the rest is empty.
     var beat = b.top > innerHeight * 0.35 ? -1 : p < 0.26 ? 0 : p < 0.3 ? -1 : p < 0.61 ? 1 : p < 0.65 ? -1 : 2;
+    if (beat === beatNow) return;
+    var now = performance.now();
+    if (beatNow > -1) lineGone = now;
+    if (beat > -1) lines[beat].style.setProperty('--wait', Math.round(Math.max(0, LINE_GAP - (now - lineGone))) + 'ms');
+    beatNow = beat;
     lines.forEach(function (l, i) { l.classList.toggle('on', i === beat); });
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
