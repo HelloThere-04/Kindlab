@@ -474,5 +474,5 @@
   });
 
   // For the curious ones who open the console.
-  try { console.log('%ckindlab', 'font: 700 20px sans-serif', '\nCurious? Good. The ring in the logo has twelve gaps, and each one hides something. No need to read the code. You can, though.'); } catch (e) {}
+  try { console.log('%ckindlab', 'font: 700 20px sans-serif', '\nCurious? Good. Twelve small secrets are hidden on this page. No need to read the code. You can, though.'); } catch (e) {}
 })();

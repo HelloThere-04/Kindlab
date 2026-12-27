@@ -1,6 +1,7 @@
 // The twelve secrets. A small moon (footer, notice, notebook) fills up with every one that is found; the logo itself never changes before the end.
 // Progress stays in this browser (localStorage 'kl-ring'); nothing is sent anywhere.
-// window.KLRing: find(id), has(id), render(), notebook(), pick(colour), reset().
+// window.KLRing: find(id), has(id), render(), notebook(), pick(colour), picked(), full(), dots, reset().
+// The last secret sends 'kl-full', which starts the celebration (finale.js).
 (function () {
   var root = document.documentElement;
   var KEY = 'kl-ring', PICK = 'kl-dot';
@@ -47,9 +48,10 @@
     (sheet && sheet.open ? sheet : document.body).appendChild(box);
     box.innerHTML = '<button type="button" data-open="notebook"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#kl-moon"/></svg><span><b></b><i></i></span></button>';
     box.querySelector('b').textContent = LIST[i][1];
-    box.querySelector('i').textContent = mem.length === LIST.length ? 'The moon is full. Come and see.' : 'Secret found. ' + mem.length + ' of 12';
+    box.querySelector('i').textContent = mem.length === LIST.length ? 'The moon is full.' : 'Secret found. ' + mem.length + ' of 12';
     try { if (box.showPopover) { if (box.matches(':popover-open')) box.hidePopover(); box.showPopover(); } } catch (e) {}
     box.classList.remove('on'); void box.offsetWidth; box.classList.add('on');
+    if (mem.length === LIST.length) document.dispatchEvent(new Event('kl-full'));
     clearTimeout(hideT);
     hideT = setTimeout(hide, mem.length === LIST.length ? 9000 : 5200);
   }
@@ -72,7 +74,7 @@
     var end = !full ? '' : '<div class="nb-end"><h3>' + (c ? 'Your fourth dot' : 'The fourth dot is yours') + '</h3><p>' +
       (c ? 'From now on this is how KindLab looks in your browser. Nobody else sees it exactly like this.' : 'I keep that place open for what comes next. You found everything, so here it belongs to you. Which colour?') + '</p>' +
       '<div class="nb-dots">' + DOTS.map(function (d) { return '<button type="button" data-dot="' + d[0] + '" aria-pressed="' + (d[0] === c) + '" aria-label="' + d[1] + '"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="' + d[0] + '"/></svg></button>'; }).join('') + '</div>' +
-      '<p class="s-actions"><a class="s-primary" href="mailto:hello@kindlab.app?subject=' + encodeURIComponent('The moon is full') + '">Tell me you found them all</a></p></div>';
+      '<p class="s-actions"><button type="button" class="s-primary" data-finale>See the full moon again</button></p></div>';
     return '<div class="c-kl nb"><p class="meta">' + mem.length + ' of 12</p><h2 id="sheet-title">' + (full ? 'The moon is full' : 'Twelve small secrets') + '</h2>' +
       '<p class="lead">' + (full ? 'You looked at everything twice. That is most of the job.' : 'Twelve small things are hidden on this site. With each one you find, the moon fills up a little.') + '</p>' + end +
       '<ol class="nb-list">' + items + '</ol>' +
@@ -81,6 +83,7 @@
   window.KLRing = {
     find: find, render: render, notebook: notebook, hide: hide,
     has: function (id) { return mem.indexOf(id) > -1; },
+    full: function () { return mem.length === LIST.length; }, picked: getPick, dots: DOTS,
     pick: function (c) { try { localStorage.setItem(PICK, c); } catch (e) {} render(); },
     reset: function () { mem = []; write(mem); try { localStorage.removeItem(PICK); } catch (e) {} render(); },
   };
