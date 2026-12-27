@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The bench has two new projects, KindLab Circuits (links to circuits.kindlab.app) and Fault Finder (in the works, no public link yet), each with a log entry and a picture. The line above the bench no longer mentions the fudge, which has its own card.
 - New lines in the scroll chapter: "Look long enough / and things fall into place. / Then a new question opens." Each line writes itself from left to right and leaves the same way, with a short empty moment before the next one.
 - The lights start falling as soon as the lab leaves the screen, so there is no empty stretch on phones, and keep falling with the scroll until the chapter fills the screen. The numbers wait at zero until they are well inside the screen, then count.
 - The logo's ring stays grey. Found secrets now fill a small moon in the footer, the notice and the notebook instead of colouring the ring.
