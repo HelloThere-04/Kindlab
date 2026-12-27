@@ -44,6 +44,7 @@ the list of every site below: when one of them moves, both sides change.
   everything from the entries, so new ones appear by themselves. It stops drawing when the sky is off screen; keep it that way.
 - `secrets.js`: the twelve secrets (`LIST`), notebook, ending. Progress shows as a moon that fills up (`#kl-moon`: footer, notice, notebook). Call `KLRing.find(id)` where a secret is found (`door.js` writes `kl-ring`
   itself). Always exactly twelve, all reachable by touch, never needed to understand the page. Progress is in localStorage only.
+- `finale.js`: the celebration after the twelfth secret (12 lights fill the moon, burst, fourth dot, message to Jonas). Preview any time at `kindlab.app/#/full-moon`; the preview saves nothing.
 - `privacy.template.html`: built into `privacy/index.html`, the privacy page for kindlab.app (visits, letters, course login). Change it in the same commit as anything that counts, stores or sends data.
 - Structured data (`application/ld+json` in `template.html`): KindLab, Jonas and the live apps. Update it when an app is added, renamed or moves.
 - `404.template.html`: built into `404.html` (root paths on purpose, it answers at any address).

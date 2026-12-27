@@ -79,7 +79,7 @@ const data = {
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 
 const out = readFileSync('template.html', 'utf8')
-  .replace(/(href|src)="(style\.css|theme\.js|scenes\.js|secrets\.js|sky\.js|site\.js)"/g, (m, a, f) => `${a}="${f}?v=${ver(f)}"`)
+  .replace(/(href|src)="(style\.css|theme\.js|scenes\.js|secrets\.js|sky\.js|site\.js|finale\.js)"/g, (m, a, f) => `${a}="${f}?v=${ver(f)}"`)
   .replace('<!--CARDS-->', cards)
   .replace('<!--BENCH-->', benchHtml)
   .replace('<!--CHIPS-->', chips)

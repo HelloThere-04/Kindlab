@@ -157,10 +157,11 @@ h1 { font-weight: 600; font-size: clamp(40px, 7.4vw, 76px); line-height: 1.02; l
   .js .stage-lines p { grid-area: 1 / 1; }
   /* Written from left to right, letter by letter, and taken away the same way: --i = place of the letter, --n = letters in the line.
      --wait (site.js) lets the line before leave first, plus a moment of nothing. */
-  .line-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .line-ink span { opacity: 0; transition: opacity .25s ease calc(var(--i) / var(--n) * .3s); }
   .on .line-ink span { opacity: 1; transition: opacity .35s ease calc(var(--wait, 0ms) + var(--i) * 38ms); }
 }
+
+.line-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* stats */
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; padding-top: 22px; padding-bottom: 8px; }
@@ -606,3 +607,34 @@ html.locked { overflow: hidden; }
 .privacy ul { padding-left: 1.2em; list-style: disc; }
 .privacy li { padding: 4px 0; }
 .privacy .p-date { font-size: 14px; color: var(--text2); }
+
+/* ---------- the full moon (finale.js): always night, in both themes ---------- */
+.finale { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; outline: 0; background: radial-gradient(circle at 50% 38%, #1a2138, #070910 68%); color: #eceff4; --mring: #5c6470; }
+.finale::backdrop { background: #070910; }
+.finale[open] { animation: fade .9s ease; } .finale[open]::backdrop { animation: fade .9s ease; }
+.finale.leaving, .finale.leaving::backdrop { opacity: 0; transition: opacity .36s ease; }
+.finale canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fi-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--fi-top, 240px) 20px calc(28px + env(safe-area-inset-bottom)); }
+.fi-card { max-width: 520px; margin: 0 auto; text-align: center; opacity: 0; transform: translateY(26px); visibility: hidden; }
+.settled .fi-card { opacity: 1; transform: none; visibility: visible; transition: opacity .9s ease, transform .9s var(--ease); }
+.fi-card h2 { font-size: clamp(32px, 6vw, 46px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; }
+.fi-lead { margin: 10px auto 0; max-width: 27em; color: #b4bbc7; text-wrap: balance; }
+.fi-dots { justify-content: center; } .fi-dots button[aria-pressed="true"] { border-color: #eceff4; }
+.fi-form { margin-top: 26px; padding: 22px 20px; border: 1px solid rgba(255,255,255,.1); border-radius: 24px; background: #12161e; text-align: left; }
+.fi-form h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; } .fi-form > p:not(.hint) { margin: 6px 0 14px; color: #b4bbc7; }
+.fi-form fieldset { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; border: 0; }
+.form .fi-topic { position: relative; margin: 0; opacity: 1; font-size: 14px; cursor: pointer; }
+.fi-topic input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.fi-topic span { display: flex; align-items: center; min-height: 44px; padding: 0 13px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; transition: background .2s, color .2s; }
+.fi-topic input:checked + span { background: #eceff4; color: #0d1015; } .fi-topic input:focus-visible + span { outline: 2px solid #eceff4; outline-offset: 2px; }
+.form textarea::placeholder { color: #98a1af; }
+.fi-send { display: flex; flex-wrap: wrap; gap: 8px; } .fi-send button { flex: 1 1 150px; }
+.fi-send [data-fi-copy] { background: rgba(255,255,255,.1); color: #eceff4; }
+.fi-more { margin-top: 14px; } .fi-more button { min-height: 44px; padding: 0 14px; border: 0; background: none; color: #b4bbc7; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.fi-line { position: absolute; left: 20px; right: 20px; top: 66%; margin: 0; text-align: center; font: 600 clamp(40px, 8vw, 84px)/1.05 var(--display); letter-spacing: -0.04em; pointer-events: none; }
+.fi-line .line-ink span { opacity: 0; transition: opacity .3s ease; } .fi-line.on .line-ink span { opacity: 1; transition: opacity .35s ease calc(var(--i) * 45ms + .25s); }
+.fi-top { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px; left: 14px; display: flex; gap: 8px; pointer-events: none; }
+.fi-top button { min-height: 44px; padding: 0 15px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; background: rgba(18,22,30,.94); color: #cfd5de; font-size: 14px; cursor: pointer; pointer-events: auto; }
+.fi-top [data-fi-skip] { margin-left: auto; } .settled [data-fi-skip] { visibility: hidden; }
+.fi-top .fi-x { width: 44px; padding: 0; } .fi-x svg { display: block; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@media (prefers-reduced-motion: reduce) { .finale[open], .finale[open]::backdrop { animation: none; } .settled .fi-card, .finale.leaving { transition: none; } }

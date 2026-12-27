@@ -133,8 +133,8 @@
   var sound = (function () {
     var ac, out, on = false, btn = $('[data-sound]'), lab = $('[data-sound-label]');
     var BASE = { rw: 0, sp: 3, hf: 5, fl: 1, fam: 7, bn: 2, pr: 6, kl: 4 }, SC = [0, 2, 4, 7, 9];
-    btn.addEventListener('click', function () {
-      on = !on;
+    function turn(v) {
+      on = v;
       if (on && !ac) {
         var A = window.AudioContext || window.webkitAudioContext; if (!A) { on = false; return; }
         ac = new A(); out = ac.createGain(); out.gain.value = 0.5;
@@ -143,10 +143,13 @@
       }
       if (ac) { if (on) ac.resume(); else ac.suspend(); }
       btn.setAttribute('aria-pressed', String(on)); lab.textContent = on ? 'Quiet, please' : 'Hear the sky';
+    }
+    btn.addEventListener('click', function () {
+      turn(!on);
       if (on) { var tunes = ORDER.filter(function (g) { return g !== 'kl' && cons[g].set.length > 1; }), c = cons[tunes[oi++ % tunes.length]]; c.a = 0; startCon(c.set[0]); c.until = performance.now() + 9000; }
     });
     document.addEventListener('visibilitychange', function () { if (ac && on) { if (document.hidden) ac.suspend(); else ac.resume(); } });
-    return { note: function (g, step, vol) {
+    return { on: function () { return on; }, turn: turn, note: function (g, step, vol) {
       if (!on || !ac) return;
       var s = (BASE[g] || 0) + step, hz = 220 * Math.pow(2, (SC[((s % 5) + 5) % 5] + 12 * Math.floor(s / 5)) / 12), t = ac.currentTime;
       [[1, 1, 'sine'], [2.004, 0.25, 'triangle']].forEach(function (p) {
@@ -156,6 +159,7 @@
       });
     } };
   })();
+  window.KLSound = sound; // finale.js plays on the same instrument
 
   // ---------- pointer: lights lean towards it, and say what they are ----------
   var ptr = { x: -999, y: -999, on: false }, near = null, tag = document.createElement('a');
@@ -199,7 +203,7 @@
   ['scroll', 'keydown', 'pointerdown', 'touchstart', 'wheel'].forEach(function (t) { addEventListener(t, calm, { passive: true }); });
   setInterval(function () {
     if (wordOn || document.hidden || performance.now() - lastMove < WAIT) return;
-    if (state.scatter > 0.05 || cv.getBoundingClientRect().top < -260 || !state.live || $('[data-sheet]').open) return;
+    if (root.classList.contains('in-finale') || state.scatter > 0.05 || cv.getBoundingClientRect().top < -260 || !state.live || $('[data-sheet]').open) return;
     wordOn = true; setNear(null); leave(); wake();
     setTimeout(function () { if (wordOn) KLRing.find('still'); }, 3400);
   }, 1000);
@@ -233,7 +237,7 @@
     var lab = sr.top - X + O.y, from = Math.min(S * 0.5, lab + scrollY - S * 0.08), enter = quiet ? 0 : clamp((from - lab) / Math.max(1, from + X - O.y + S * 0.14));
     var ease = state.p < 0 || quiet ? 1 : 1 - Math.exp(-dt * 11);
     state.enter = mix(state.enter, enter, ease); state.p = mix(Math.max(0, state.p), p, ease);
-    var open = $('[data-sheet]').open;
+    var open = $('[data-sheet]').open || root.classList.contains('in-finale');
     if (!open || quiet) draw(now, dt, quiet, box);
     var busy = nodes.some(function (n) { return n.drag || Math.abs(n.ox) + Math.abs(n.oy) > 0.5; }) || ORDER.some(function (g) { return cons[g].a > 0 || cons[g].on; });
     if (!document.hidden && (!quiet || busy)) raf = requestAnimationFrame(frame);
