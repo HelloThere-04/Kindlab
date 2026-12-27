@@ -226,6 +226,26 @@ export const entries = [
     body: ["My dad's bike workshop EasyTag and my mom's association get new sites that load fast, never scroll sideways on a phone, and keep their own voice."] },
 
   // ---------- The bench ----------
+  { id: 'kindlab-circuits', date: '2026-12-27', project: 'bench', kind: 'release',
+    title: 'KindLab Circuits: electronics, five minutes at a time',
+    summary: '18 short lessons, 3 projects and a lab where you can wire things wrong for free.',
+    image: 'img/kc-lab.webp', imageAlt: 'A circuit in the KindLab Circuits lab: a 9 V battery, a switch, a resistor and a glowing red LED',
+    body: [
+      'A beginner electronics course that runs in the browser. You guess first, then play with a live circuit and see whether you were right. Yellow dots show the current moving.',
+      'Every lesson comes in three levels, and the English can carry German terms next to it. The lab has 16 example circuits and 12 challenges that check themselves. At the end of the course wait a night light, a 5 V power supply and an automatic fan.',
+      'No account and no ads. Your progress stays in your own browser. This is version 1.0.0, so the next step is watching where people get stuck.',
+    ],
+    link: ['https://circuits.kindlab.app', 'Open the course'] },
+  { id: 'fault-finder', date: '2026-12-25', project: 'bench', kind: 'milestone',
+    title: 'Fault Finder: the freezer is off, and nobody did anything',
+    summary: 'A 3D game where apprentice electricians look for the fault instead of being told where it is.',
+    image: 'img/ff-box.webp', imageAlt: 'An open junction box in Fault Finder: white, yellow and red wires, connectors A to D, and numbered tubes without labels',
+    body: [
+      'A customer calls. You pack the van, walk through the house and open the boxes. The tubes are not labelled, just like in real life. You measure, make the circuit safe, say what you think is wrong, and only then repair it.',
+      'No reading is typed in by hand: each one is calculated from the whole installation, so a wrong idea gives a real, confusing number. The first course has 12 jobs, and each needs a different line of reasoning. In one of them nothing is broken at all.',
+      'It started on 23 December as a prototype and was rebuilt over the next two nights, in German and English. Being fast earns nothing. Being safe does.',
+      'Not public yet. It still needs a real person on a real iPad, and a professional to check the electrical details.',
+    ] },
   { id: 'sleep-ab', date: '2026-12-10', project: 'bench', kind: 'milestone',
     title: 'A sleep experiment logger',
     summary: 'Magnesium or nothing? Mouth tape or none? Log it, then let the data argue.',
