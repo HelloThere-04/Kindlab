@@ -12,15 +12,15 @@ export const projects = [
     facts: [['First commit', '23 Nov 2026'], ['Submitted', '19 Dec 2026, build 37'], ['Platform', 'iPhone, iOS 26']],
   },
   {
-    id: 'spinepulse', c: 'sp', name: 'SpinePulse', icon: 'sp', status: 'Windows pilot',
+    id: 'spinepulse', c: 'sp', name: 'SpinePulse', icon: 'sp', status: 'Open beta',
     line: 'A posture coach that runs on your own computer.',
     url: 'https://kindlab.app/spinepulse/', urlLabel: 'kindlab.app/spinepulse',
     image: 'img/sp-logo-2026-12.webp', imageAlt: 'The SpinePulse icon: two twisted teal ribbons, like a spine', contain: true,
     about: [
-      'SpinePulse watches your posture through the webcam and gives a soft glow at the screen edge when you slump. Every camera frame stays on the device; only durations and counts ever leave it, and only in an opt-in pilot.',
-      'It pauses itself during calls, offers guided desk breaks and a 20-20-20 eye reset, and is being tested with friends before a company pilot. Free during early access, with no ads and no account.',
+      'SpinePulse watches your posture through the webcam and gives a soft glow at the screen edge when you slump. The camera picture is checked on your own computer. The Windows app only adds to anonymous totals, such as how many copies are active; anything more is opt-in.',
+      'It pauses itself during calls, offers guided desk breaks and a 20-20-20 eye reset, and is in open beta for everyone. Free for now, with no ads and no account.',
     ],
-    facts: [['Runs on', 'Windows app and the web'], ['Privacy', 'Frames never leave the device'], ['Status', 'Pilot']],
+    facts: [['Runs on', 'Windows app and the web'], ['Privacy', 'Frames never leave the device'], ['Status', 'Open beta since 25 Dec 2026']],
   },
   {
     id: 'heartfelt', c: 'hf', name: 'Heartfelt', icon: 'hf', status: 'Web live, iPhone in TestFlight',
@@ -39,8 +39,8 @@ export const projects = [
     line: "My dad's bike workshop and my mom's association.",
     image: 'img/et-wheel.webp', imageAlt: 'A bicycle wheel in the EasyTag workshop',
     about: [
-      "centre-ambande.ch is the site of my mom's association. It funds a dressmaking training for young single mothers in Mbandaka, DR Congo, in German and French, with a simple editor she can use herself.",
-      "EasyTag is my dad's one-person bike workshop in Oberkirch LU. Its new site shows the repairs, the pickup service and the EasyTag clip that hangs a backpack on a bike rack.",
+      "centre-ambande.ch is the site of my mom's association. It funds a dressmaking training for young single mothers in Mbandaka, DR Congo, in German and French, with an editor made for her.",
+      "EasyTag is my dad's one-person bike workshop in Oberkirch LU. Its new site shows the repairs, the pickup service and the EasyTag clip that hangs a backpack on a bike rack. He has his own editor too, for holidays, prices and photos.",
     ],
     facts: [['Centre Ambande', 'Live since 21 Dec 2026'], ['EasyTag', 'Live since 22 Dec 2026']],
     links: [['https://centre-ambande.ch', 'centre-ambande.ch'], ['https://www.easytag.ch', 'easytag.ch']],
@@ -71,7 +71,7 @@ export const projects = [
       'I build things with AI. This is where I learn what really happens when I do: how a website finds you, why an email gets lost, how to finish what I start.',
       'The course is private and uses my own projects as its examples. This log is the public part: what I finished, and when.',
     ],
-    facts: [['Started', '22 Dec 2026'], ['Finished so far', '0 of 112 sessions'], ['The course', '7 parts, 28 chapters']],
+    facts: [['Started', '22 Dec 2026'], ['Finished so far', '1 of 112 sessions'], ['The course', '7 parts, 28 chapters']],
   },
 ];
 

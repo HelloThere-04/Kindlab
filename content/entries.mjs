@@ -51,6 +51,14 @@ export const entries = [
     ] },
 
   // ---------- Behind the prompts (only sessions the course itself has marked as finished) ----------
+  { id: 'prompts-session-1', date: '2026-12-24', project: 'prompts', kind: 'milestone',
+    title: 'One down, 111 to go',
+    summary: 'The first session is finished: what happens between typing an address and seeing a page.',
+    body: [
+      'On Christmas Eve I finished session one of Behind the prompts. The topic: what really happens when someone opens a website. The example was this one.',
+      'It has six steps: guess, watch, look inside, build, test, explain. 1 of 112 is done.',
+    ],
+    link: ['https://kindlab.app/behind-the-prompts/', 'Go to the door'] },
   { id: 'prompts-start', date: '2026-12-22', project: 'prompts', kind: 'milestone',
     title: 'Back to school, class of one',
     summary: 'A private course about what happens behind the things I build with AI. The first step is done.',
@@ -118,6 +126,16 @@ export const entries = [
     body: ['The first idea was simple and strict: lean on AlarmKit so the alarm rings through Silent mode, hold the volume up, and make you solve math or move before it stops. Math, photo match and camera exercises came first, plus a follow-the-dot emergency override.'] },
 
   // ---------- SpinePulse ----------
+  { id: 'sp-open-beta', date: '2026-12-25', project: 'spinepulse', kind: 'release',
+    title: 'SpinePulse is in open beta',
+    summary: 'Anyone with a Windows PC can download it now. Free, with no account and no ads.',
+    image: 'img/sp-logo-2026-12.webp', imageAlt: 'The SpinePulse icon: two twisted teal ribbons', contain: true,
+    body: [
+      'Until now the Windows app was called a pilot. Now it is an open beta: anyone can download it and use it, free for now. If paid plans ever come, people will hear about it well before anything changes.',
+      'The days before went into the parts around it: a redrawn picture of how to sit, a website that stops glitching on phones, and PDF reports with the latest security fixes.',
+      'I also wanted to know whether anybody uses it, without watching anybody. So the app adds to plain totals, such as installs and copies active per week. No ID, no IP address stored.',
+    ],
+    link: ['https://kindlab.app/spinepulse/', 'Get SpinePulse'] },
   { id: 'sp-website', date: '2026-12-21', project: 'spinepulse', kind: 'release',
     title: 'SpinePulse gets a new face and its own website',
     summary: 'A new logo of twisted teal ribbons, and a website at kindlab.app/spinepulse where you can try it live.',
@@ -193,6 +211,15 @@ export const entries = [
     body: ['The HRV test starts only when you are very still in excellent light. It times beats on the upstroke of the pulse wave, using the camera frame timestamps.'] },
 
   // ---------- Family ----------
+  { id: 'family-editors', date: '2026-12-27', project: 'family', kind: 'release',
+    title: 'Two editors, made for two people',
+    summary: 'My parents can now change their websites themselves, each with an editor built around what they really do.',
+    image: 'img/et-tools.webp', imageAlt: 'Tools in the EasyTag bike workshop',
+    body: [
+      "My mom's editor is about stories: a new post in three steps, photos she can sort and crop, German and French side by side. My dad's is about the workshop: a big red button for holidays, and prices that change everywhere at once.",
+      'Both show the real website while they edit. Nothing goes online before they press «Online stellen», and everything can be taken back.',
+      'If something is missing, they write a wish. An AI prepares it with before and after pictures, and I decide whether it goes live.',
+    ] },
   { id: 'family-moved', date: '2026-12-23', project: 'family', kind: 'milestone',
     title: 'Both family websites have moved in',
     summary: 'New sites, own addresses, working email, and new QR codes on paper. The move off Jimdo is done.',
