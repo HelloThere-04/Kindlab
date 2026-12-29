@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The door page to Behind the prompts says that the course is built as we go: the first chapter is finished, and feedback shapes the next ones.
 - SpinePulse: status is now open beta, and its page says what the Windows app counts. New log entries: SpinePulse's open beta (25 Dec), the new editors for both family websites (27 Dec) and the first finished session of Behind the prompts (24 Dec, 1 of 112).
 - Finding all twelve secrets now has a real celebration: twelve lights fill the moon, it bursts and becomes the fourth dot of the logo. The sky answers with fireworks where it is touched, and there is a direct way to send Jonas an idea or an offer to build something together.
 - The label over a light in the sky is frosted glass in the colours of the page instead of a solid white (or black) box.
