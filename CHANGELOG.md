@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Contact address is now info@kindlab.app (hello@ still arrives).
 - Redshade on the bench links to its new site, redshade.kindlab.app, and the site's sitemap is in the sitemap index.
 - The bench has a new project, Redshade (dark and red mode for Safari, in the works, no public link yet), with a log entry and a picture.
 - The home page now says plainly that KindLab is Jonas's one-person studio, not a company: in the intro, the contact section, the footer and the descriptions for search engines.
