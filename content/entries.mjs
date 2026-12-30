@@ -253,6 +253,16 @@ export const entries = [
     body: ["My dad's bike workshop EasyTag and my mom's association get new sites that load fast, never scroll sideways on a phone, and keep their own voice."] },
 
   // ---------- The bench ----------
+  { id: 'redshade', date: '2026-12-30', project: 'bench', kind: 'milestone',
+    title: 'Redshade: the web at midnight is too bright',
+    summary: 'A Safari extension that turns websites dark, or pure red on black. Its iPhone and iPad app now compiles for the first time.',
+    image: 'img/rs-three.webp', imageAlt: 'The same made-up newspaper page three times: white, dark, and pure red on black',
+    body: [
+      'You open one page at night and the whole room lights up. Redshade turns websites black, and if you want, takes out the green and blue too, until text, pictures and videos are only red.',
+      'Pages that are already dark are left alone. If you switch a website to light with its own button, it stays light. The recolouring itself builds on the engine of Dark Reader, a project that has worked on this problem for years.',
+      'It should stay free: no ads, no account, no tracking, no locked features. A tip in the app will be optional.',
+      'Not out yet. A test version has run on a real iPhone and iPad inside another app, Userscripts. The Redshade app itself has compiled since 30 December, but it has never run on a device. The name could still change.',
+    ] },
   { id: 'kindlab-circuits', date: '2026-12-27', project: 'bench', kind: 'release',
     title: 'KindLab Circuits: electronics, five minutes at a time',
     summary: '18 short lessons, 3 projects and a lab where you can wire things wrong for free.',
