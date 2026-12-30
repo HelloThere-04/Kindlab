@@ -341,7 +341,7 @@
       '<p class="lead">Not secrets exactly. Just the things I have not figured out yet.</p>' +
       '<div class="s-lists"><div><h3>Right now</h3><ul>' + QUESTIONS.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></div></div>' +
       '<p class="b">If you have an answer to any of them, I would genuinely like to hear it.</p>' +
-      '<div class="s-actions"><a class="s-primary" href="mailto:hello@kindlab.app?subject=' + encodeURIComponent('Through the back door') + '">Write to me</a></div></div>';
+      '<div class="s-actions"><a class="s-primary" href="mailto:info@kindlab.app?subject=' + encodeURIComponent('Through the back door') + '">Write to me</a></div></div>';
   }
 
   // A card (or a planet) grows into its page and shrinks back into its place when you close it.
@@ -470,7 +470,7 @@
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var name = form.elements.name.value.trim(), msg = form.elements.message.value.trim();
-    location.href = 'mailto:hello@kindlab.app?subject=' + encodeURIComponent('Hello KindLab' + (name ? ' from ' + name : '')) + '&body=' + encodeURIComponent(msg);
+    location.href = 'mailto:info@kindlab.app?subject=' + encodeURIComponent('Hello KindLab' + (name ? ' from ' + name : '')) + '&body=' + encodeURIComponent(msg);
   });
 
   // For the curious ones who open the console.

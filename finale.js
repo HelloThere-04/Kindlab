@@ -46,7 +46,7 @@
     $('form').addEventListener('change', topic);
     $('form').addEventListener('submit', function (ev) {
       ev.preventDefault();
-      location.href = 'mailto:hello@kindlab.app?subject=' + encodeURIComponent('All twelve secrets: ' + TOPICS[which()][1]) + '&body=' + encodeURIComponent($('textarea').value.trim());
+      location.href = 'mailto:info@kindlab.app?subject=' + encodeURIComponent('All twelve secrets: ' + TOPICS[which()][1]) + '&body=' + encodeURIComponent($('textarea').value.trim());
       hint('Your email app should open now. Nothing happened? Use “Copy instead”.');
     });
     addEventListener('resize', function () { if (dlg.open) { size(); if (still.matches) draw(0); } });
@@ -71,8 +71,8 @@
     }
   }
   function copy() {
-    var text = 'To: hello@kindlab.app\nSubject: All twelve secrets: ' + TOPICS[which()][1] + '\n\n' + $('textarea').value.trim();
-    var bad = function () { hint('Copying did not work here. The address is hello@kindlab.app.'); };
+    var text = 'To: info@kindlab.app\nSubject: All twelve secrets: ' + TOPICS[which()][1] + '\n\n' + $('textarea').value.trim();
+    var bad = function () { hint('Copying did not work here. The address is info@kindlab.app.'); };
     if (!navigator.clipboard) return bad();
     navigator.clipboard.writeText(text).then(function () { hint('Copied, with the address. Paste it into any mail app.'); }, bad);
   }

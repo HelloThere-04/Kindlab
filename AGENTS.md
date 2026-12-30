@@ -14,7 +14,7 @@ the list of every site below: when one of them moves, both sides change.
   Several agents work here in parallel: `git fetch` and rebase on `origin/main` right before pushing, rebuild
   `index.html` after a rebase (never hand-merge it), keep both lines when `CHANGELOG.md` conflicts, and keep each PR to one topic.
 - AI crawlers are welcome on every KindLab site. Don't switch on Cloudflare's "AI training: block" (it also blocks Google, Bing and Apple) or Bot Fight Mode (it can stop AI search crawlers and allows no exceptions).
-- The zone `kindlab.app` also carries Email Routing (hello@ and a catch-all to kindlab.apps@gmail.com), the
+- The zone `kindlab.app` also carries Email Routing (info@ is the public address; hello@ and a catch-all forward everything to kindlab.apps@gmail.com), the
   `kindlab.app/realwake` short-link redirect, the redirect from www to kindlab.app, a rule that blocks break-in scanners (`.php`, `.env`, `.git`, `wp-` paths), the Worker route `kindlab.app/spinepulse*` (SpinePulse's site,
   lives in the spinepulse repo) and the Worker route `kindlab.app/learn*` (Jonas's private course, behind a Cloudflare Access login). Don't remove any of them from here.
 
@@ -100,7 +100,7 @@ How to apply it:
 |---|---|---|---|---|
 | KindLab | kindlab.app | Kindlab / `main` | Pages `kindlab` | - |
 | RealWake | realwake.kindlab.app | Wakelock / `docs/` on `dev` | Pages `realwake` | "Designed by KindLab" + mark in every footer; homepage signature; press kit |
-| SpinePulse site | kindlab.app/spinepulse/ (app: spinepulse.pages.dev/app) | spinepulse / `main` | Pages `spinepulse` + Worker `spinepulse-site` | contact hello@kindlab.app; "Designed by KindLab" + mark on every page; "by KindLab" in the top bar; FAQ |
+| SpinePulse site | kindlab.app/spinepulse/ (app: spinepulse.pages.dev/app) | spinepulse / `main` | Pages `spinepulse` + Worker `spinepulse-site` | contact info@kindlab.app; "Designed by KindLab" + mark on every page; "by KindLab" in the top bar; FAQ |
 | Heartfelt (formerly PulseLab) | heartfelt.kindlab.app; pulselab.kindlab.app stays, never redirect it (saved readings are per address, and it is the iOS app's privacy URL) | PulseLab / `main` | Worker `pulselab` | "Designed by KindLab" + mark in the footer and privacy page; info sheet |
 | KindLab Circuits | circuits.kindlab.app (`noindex` while it is only for friends, so not in the sitemap index) | KindLab-Circuits / `main`, folder `site` | Pages `kindlab-circuits` | "Made by KindLab" on the start page |
 | Redshade | redshade.kindlab.app | Redshade / `main`, folder `site` (build `npm run build`) | Pages `redshade` | "Designed by KindLab" + mark in the footer |
