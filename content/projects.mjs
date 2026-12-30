@@ -79,7 +79,7 @@ export const projects = [
 export const bench = [
   { id: 'circuits', name: 'KindLab Circuits', state: 'First version', note: 'A free electronics course in the browser: 18 short lessons, 3 projects and a lab where nothing can burn. No account, no ads.', url: 'https://circuits.kindlab.app' },
   { id: 'fault-finder', name: 'Fault Finder', state: 'In the works', note: 'A 3D game for apprentice electricians in Switzerland. Something in the house is dead: measure, think, make it safe, then find out why.' },
-  { id: 'redshade', name: 'Redshade', state: 'In the works', note: 'Dark mode for websites in Safari on iPhone and iPad, and a red mode for the night: pure red on black. No ads, no account, no tracking.' },
+  { id: 'redshade', name: 'Redshade', state: 'In the works', note: 'Dark mode for websites in Safari on iPhone and iPad, and a red mode for the night: pure red on black. No ads, no account, no tracking.', url: 'https://redshade.kindlab.app' },
   { id: 'glasswater', name: 'Glasswater', state: 'Paused', note: 'Started as APEX ARENA 3D, a browser shooter. The project that got me into programming. Paused on purpose: fun, not a priority.', url: 'https://apexarena3d.pages.dev' },
   { id: 'skinclue', name: 'Skinclue', state: 'Dormant', note: 'An on-device skin journal that looks for your own triggers with 14-day experiments.' },
   { id: 'sleepab', name: 'Sleep A/B Logger', state: 'In use', note: 'A tiny app for personal sleep experiments, like mouth tape versus none.', url: 'https://sleep-ab.pages.dev' },

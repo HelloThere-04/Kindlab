@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Redshade on the bench links to its new site, redshade.kindlab.app, and the site's sitemap is in the sitemap index.
 - The bench has a new project, Redshade (dark and red mode for Safari, in the works, no public link yet), with a log entry and a picture.
 - The home page now says plainly that KindLab is Jonas's one-person studio, not a company: in the intro, the contact section, the footer and the descriptions for search engines.
 - SpinePulse: status is now open beta, and its page says what the Windows app counts. New log entries: SpinePulse's open beta (25 Dec), the new editors for both family websites (27 Dec) and the first finished session of Behind the prompts (24 Dec, 1 of 112).

@@ -103,6 +103,7 @@ How to apply it:
 | SpinePulse site | kindlab.app/spinepulse/ (app: spinepulse.pages.dev/app) | spinepulse / `main` | Pages `spinepulse` + Worker `spinepulse-site` | contact hello@kindlab.app; "Designed by KindLab" + mark on every page; "by KindLab" in the top bar; FAQ |
 | Heartfelt (formerly PulseLab) | heartfelt.kindlab.app; pulselab.kindlab.app stays, never redirect it (saved readings are per address, and it is the iOS app's privacy URL) | PulseLab / `main` | Worker `pulselab` | "Designed by KindLab" + mark in the footer and privacy page; info sheet |
 | KindLab Circuits | circuits.kindlab.app (`noindex` while it is only for friends, so not in the sitemap index) | KindLab-Circuits / `main`, folder `site` | Pages `kindlab-circuits` | "Made by KindLab" on the start page |
+| Redshade | redshade.kindlab.app | Redshade / `main`, folder `site` (build `npm run build`) | Pages `redshade` | "Designed by KindLab" + mark in the footer |
 | Centre Ambande | centre-ambande.ch | family-websites / `sites/centre-ambande` | Worker `centre-ambande` | «Website ehrenamtlich gestaltet von KindLab» credit (French too) |
 | EasyTag | www.easytag.ch (easytag.ch forwards there) | family-websites / `sites/easytag` | Worker `easytag` | "Designed by KindLab" credit |
 
