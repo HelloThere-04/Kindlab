@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New log entries: RealWake's shorter homepage (29 Dec) and SpinePulse's living spine with its free-version promise (30 Dec). The SpinePulse page says free for personal use, the RealWake page says Plus never renews instead of "buy once".
 - Contact address is now info@kindlab.app (hello@ still arrives).
 - Redshade on the bench links to its new site, redshade.kindlab.app, and the site's sitemap is in the sitemap index.
 - The bench has a new project, Redshade (dark and red mode for Safari, in the works, no public link yet), with a log entry and a picture.

@@ -7,7 +7,7 @@ export const projects = [
     image: 'img/rw-pushups.webp', imageAlt: 'RealWake counting push-ups with the camera',
     about: [
       "Started as WakeLock: an alarm you can't swipe away. It rings through Silent mode and stops only once you've done your challenge: push-ups the camera counts, steps, math, or a barcode in another room.",
-      "Plus is a pass you buy once and it never renews. No account, no ads, no tracking. Built in 27 days from first commit to App Review, in English and Swiss German.",
+      "The alarm is free. Plus is an extra that never renews. No account, no ads, no tracking. Built in 27 days from first commit to App Review, in English and Swiss German.",
     ],
     facts: [['First commit', '23 Nov 2026'], ['Submitted', '19 Dec 2026, build 37'], ['Platform', 'iPhone, iOS 26']],
   },
@@ -18,7 +18,7 @@ export const projects = [
     image: 'img/sp-logo-2026-12.webp', imageAlt: 'The SpinePulse icon: two twisted teal ribbons, like a spine', contain: true,
     about: [
       'SpinePulse watches your posture through the webcam and gives a soft glow at the screen edge when you slump. The camera picture is checked on your own computer. The Windows app only adds to anonymous totals, such as how many copies are active; anything more is opt-in.',
-      'It pauses itself during calls, offers guided desk breaks and a 20-20-20 eye reset, and is in open beta for everyone. Free for now, with no ads and no account.',
+      'It pauses itself during calls, offers guided desk breaks and a 20-20-20 eye reset, and is in open beta for everyone. Free for personal use, with no ads and no account; companies need a company plan.',
     ],
     facts: [['Runs on', 'Windows app and the web'], ['Privacy', 'Frames never leave the device'], ['Status', 'Open beta since 25 Dec 2026']],
   },
