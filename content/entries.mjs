@@ -69,6 +69,17 @@ export const entries = [
     ] },
 
   // ---------- RealWake (from the build diary) ----------
+  { id: 'rw-homepage', date: '2026-12-29', project: 'realwake', kind: 'learning',
+    title: 'Half the homepage had to go',
+    summary: "RealWake's website got shorter, with real mornings instead of claims.",
+    image: 'img/rw-barcode-morning.webp', imageAlt: 'RealWake confirming the barcode on a coffee tin held in front of the camera',
+    body: [
+      'The old homepage explained everything. On an iPhone it was about 11,800 pixels long, and nobody needs that much text about an alarm clock. The new one is about 5,000.',
+      'What stayed: the slogan, three screen recordings from my own mornings (squats, a coffee tin, my toothpaste), and my excuses as a text chat. Everything else folds away until you ask for it.',
+      'Two phrases went too. "Free to start" sounded like the beginning of a trap, and "paid once" sounded wrong next to a 3-month pass. Now it says what is true: free, no subscription, and Plus never renews.',
+      'The app itself is not in the App Store yet.',
+    ],
+    link: ['https://realwake.kindlab.app', 'See the new homepage'] },
   { id: 'rw-submitted', date: '2026-12-19', project: 'realwake', kind: 'release',
     title: 'RealWake goes to App Review',
     summary: 'Version 2.5.0, build 37, sent to Apple at 02:28 together with a New Year event.',
@@ -126,6 +137,17 @@ export const entries = [
     body: ['The first idea was simple and strict: lean on AlarmKit so the alarm rings through Silent mode, hold the volume up, and make you solve math or move before it stops. Math, photo match and camera exercises came first, plus a follow-the-dot emergency override.'] },
 
   // ---------- SpinePulse ----------
+  { id: 'sp-living-spine', date: '2026-12-30', project: 'spinepulse', kind: 'release',
+    title: 'A small spine that slumps when you do',
+    summary: 'SpinePulse gets a living spine, kinder words, and a promise: there will always be a free version.',
+    image: 'img/sp-logo-2026-12.webp', imageAlt: 'The SpinePulse icon: two twisted teal ribbons', contain: true,
+    body: [
+      'A coloured circle used to say how you sit. Now a little spine does: it bends as you sink and straightens as you sit up. When you sit up after a nudge, the edge of the screen turns green for a moment, as a quiet thank-you.',
+      'The app also stopped sounding like a machine. It says what to do next and never scolds, and it sums up your day in one sentence. If it nudges too often, it offers to be less strict.',
+      'And one thing is settled: SpinePulse is free for personal use, and there will always be a free version with no time limit. Companies need a company plan.',
+      'Whoever wants to help can share one small summary a week, with no name, no ID and no pictures. It is off until you turn it on, it shows every number first, and one press deletes it all.',
+    ],
+    link: ['https://kindlab.app/spinepulse/', 'Get SpinePulse'] },
   { id: 'sp-open-beta', date: '2026-12-25', project: 'spinepulse', kind: 'release',
     title: 'SpinePulse is in open beta',
     summary: 'Anyone with a Windows PC can download it now. Free, with no account and no ads.',
