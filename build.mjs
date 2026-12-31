@@ -1,5 +1,5 @@
 // Builds index.html from template.html + content/*.mjs, behind-the-prompts/index.html from door.template.html and privacy/index.html from privacy.template.html. Run: node build.mjs  (node build.mjs --check fails if index.html is stale)
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 // Cache-busting: each CSS/JS link gets ?v=<content hash>, so a returning visitor never keeps an old copy.
 const ver = (f) => createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 8);
@@ -18,6 +18,9 @@ for (const e of entries) {
   if (!PROJ[e.project]) throw new Error(`Unknown project "${e.project}" in ${e.id}`);
   if (!KIND[e.kind]) throw new Error(`Unknown kind "${e.kind}" in ${e.id}`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date)) throw new Error(`Bad date in ${e.id}`);
+  for (const f of [e.image, e.still, e.thumb]) if (f && !existsSync(f)) throw new Error(`Missing picture ${f} in ${e.id}`);
+  if (e.image && !e.thumb) throw new Error(`${e.id} has a picture but no thumb (a square cut-out in img/t/)`);
+  if (/-live\./.test(e.image || '') && !e.still) throw new Error(`${e.id} moves, so it needs a still for Reduce Motion`);
   if (e.mood && e.mood !== 'dark') throw new Error(`Unknown mood "${e.mood}" in ${e.id} (only 'dark')`);
 }
 // Space Grotesk draws straight quotes like closing ones, so quotes in display text become real pairs.
@@ -25,6 +28,14 @@ const curly = (t) => t && t.replace(/"([^"]*)"/g, '\u201c$1\u201d');
 for (const e of entries) { e.title = curly(e.title); e.summary = curly(e.summary); }
 const ids = new Set();
 for (const e of entries) { if (ids.has(e.id)) throw new Error(`Duplicate id ${e.id}`); ids.add(e.id); }
+// The same picture twice makes the log look unfinished (it once showed one logo three times in a row).
+const shown = new Map();
+for (const e of entries) if (e.image) { if (shown.has(e.image)) throw new Error(`${e.id} and ${shown.get(e.image)} show the same picture ${e.image}`); shown.set(e.image, e.id); }
+// A thumbnail that moves shows its still under Reduce Motion.
+const thumb = (e) => {
+  const img = `<img class="thumb" src="${e.thumb}" alt="" loading="lazy" decoding="async" width="72" height="72">`;
+  return e.thumb === e.image && e.still ? `<picture><source media="(prefers-reduced-motion: reduce)" srcset="${e.still}">${img}</picture>` : img;
+};
 const sorted = [...entries].sort((a, b) => b.date.localeCompare(a.date));
 
 // Project cards (Behind the prompts has the door under the cards instead)
@@ -60,7 +71,7 @@ for (const e of sorted) {
                 <span class="title">${esc(e.title)}</span>
                 <span class="sum">${esc(e.summary)}</span>
               </span>
-              ${e.image ? `<img class="thumb" src="${e.image}" alt="" loading="lazy" decoding="async" width="72" height="72">` : `<span class="go" aria-hidden="true">${icon('arrow')}</span>`}
+              ${e.image ? thumb(e) : `<span class="go" aria-hidden="true">${icon('arrow')}</span>`}
             </a>
           </li>`;
 }

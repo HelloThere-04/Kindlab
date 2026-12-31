@@ -309,6 +309,9 @@
   }
   function renderEntry(e) {
     var img = e.image ? '<img class="s-img' + (e.contain ? ' contain' : '') + '" src="' + esc(e.image) + '" alt="' + esc(e.imageAlt || '') + '">' : '';
+    // Moving pictures show their still under Reduce Motion.
+    if (e.still) img = '<picture><source media="(prefers-reduced-motion: reduce)" srcset="' + esc(e.still) + '">' + img + '</picture>';
+    if (e.imageNote) img += '<p class="s-note">' + esc(e.imageNote) + '</p>';
     return '<div class="c-' + e.c + '"><p class="meta">' + esc(e.pname) + ' · ' + esc(e.kindLabel) + '</p>' +
       '<h2 id="sheet-title">' + esc(e.title) + '</h2><p class="date">' + esc(e.long) + '</p>' +
       '<p class="lead">' + esc(e.summary) + '</p>' + img +

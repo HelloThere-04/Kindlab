@@ -29,7 +29,7 @@ the list of every site below: when one of them moves, both sides change.
 - `content/entries.mjs`: the log. One object per entry: `id`, `date` (YYYY-MM-DD), `project`
   (kindlab | realwake | spinepulse | heartfelt | pulselab | family | fudge | prompts | bench), `kind` (milestone | release | learning),
   (`pulselab` = entries from before it was renamed Heartfelt; use `heartfelt` for new ones),
-  `title`, `summary`, `body` (paragraphs), optional `lists` ({heading: [items]}), `image`, `link` ([url, label]),
+  `title`, `summary`, `body` (paragraphs), optional `lists` ({heading: [items]}), the picture (`image`, `imageAlt`, `thumb`, `still`, `imageNote`; see "Pictures in the log"), `link` ([url, label]),
   `approx` ([short, long] date labels for entries whose exact date is unknown), `mood: 'dark'` for a stalling or
   doubting chapter (page turns to night while it is in view; ask Jonas before marking more). Sorted by date at build time.
 - `content/projects.mjs`: project cards / detail sheets, and the bench (smaller experiments).
@@ -61,6 +61,15 @@ the list of every site below: when one of them moves, both sides change.
   the Search Console Domain property). A new project adds its sitemap there. Only list sitemaps whose URLs are on
   kindlab.app or a subdomain (not *.pages.dev).
 - `fonts/`: self-hosted Space Grotesk and Inter (SIL Open Font License).
+
+## Pictures in the log (Jonas, 31 Dec 2026: "why is it just the logo 3 times?")
+- Every new entry shows the thing it talks about: a recording of the new animation, a screen of the running app, a render or a photo. A logo only when the entry is about that logo. The build refuses the same `image` twice.
+- Where to get them: run the project from its repo and record it with Playwright (SpinePulse `npx vite build` or a single component on a test page, Heartfelt `public/`, Circuits `site/`, the shooter through `window.__apex`,
+  the family editors with `tools/editor-test/server.mjs`), or take RealWake's `docs/clips`, `docs/shots`, `Resources/Badges` on `dev`. Nothing real to show? Leave the picture out, never a stand-in.
+- Moving pictures are animated WebP (up to about 720 px wide, under 500 KB) or an SVG that moves by itself, named `…-live`, always with a `still` for Reduce Motion. No video files: they need more CSP rules and Safari wants partial downloads.
+- `thumb`: a square cut-out, 192 px, in `img/t/`, with the important part in the middle. It may be the moving SVG itself. Big pictures live in `img/log/`.
+- `imageNote`: a short caption when the picture is newer than the entry, a sample, or not obvious.
+- Never show holiday dates, addresses, real health readings or recognisable people. Look at each picture at 393 px before publishing.
 
 ## Rules
 - English, honest, a little curious. Only real facts: never invent dates, numbers or events. Approximate dates say so.
