@@ -20,7 +20,7 @@ export const projects = [
       'SpinePulse watches your posture through the webcam and gives a soft glow at the screen edge when you slump. The camera picture is checked on your own computer. The Windows app only adds to anonymous totals, such as how many copies are active; anything more is opt-in.',
       'It pauses itself during calls, offers guided desk breaks and a 20-20-20 eye reset, and is in open beta for everyone. Free for personal use, with no ads and no account; companies need a company plan.',
     ],
-    facts: [['Runs on', 'Windows app and the web'], ['Privacy', 'Frames never leave the device'], ['Status', 'Open beta since 25 Dec 2026']],
+    facts: [['Runs on', 'Windows (Microsoft Store or installer) and the web'], ['Privacy', 'Frames never leave the device'], ['Status', 'Open beta since 25 Dec 2026']],
   },
   {
     id: 'heartfelt', c: 'hf', name: 'Heartfelt', icon: 'hf', status: 'Web live, iPhone in TestFlight',
@@ -71,7 +71,7 @@ export const projects = [
       'I build things with AI. This is where I learn what really happens when I do: how a website finds you, why an email gets lost, how to finish what I start.',
       'The course is private and uses my own projects as its examples. This log is the public part: what I finished, and when.',
     ],
-    facts: [['Started', '22 Dec 2026'], ['Finished so far', '1 of 112 sessions'], ['The course', '7 parts, 28 chapters']],
+    facts: [['Started', '22 Dec 2026'], ['Finished so far', '2 of 112 sessions'], ['The course', '7 parts, 28 chapters']],
   },
 ];
 
