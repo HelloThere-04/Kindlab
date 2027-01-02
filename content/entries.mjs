@@ -54,6 +54,17 @@ export const entries = [
     ] },
 
   // ---------- Behind the prompts (only sessions the course itself has marked as finished) ----------
+  { id: 'prompts-session-2', date: '2027-01-02', project: 'prompts', kind: 'milestone',
+    title: 'Two down: who does what on a page',
+    summary: 'Session two is finished: HTML, CSS and JavaScript, and which one to blame.',
+    image: 'img/log/pr-html-css.webp', thumb: 'img/t/pr-html-css.webp',
+    imageAlt: 'Left: the RealWake card on this page without its styles, with a big black circle. Right: the same part of the page with styles',
+    imageNote: 'This page twice: only the HTML, and with CSS and JavaScript switched on.',
+    body: [
+      'The second session of Behind the prompts is done. The topic: what HTML, CSS and JavaScript each do on a page.',
+      'The picture shows why it matters. The same page without its styles turns a smiling sun into a black hole. 2 of 112 are done.',
+    ],
+    link: ['https://kindlab.app/behind-the-prompts/', 'Go to the door'] },
   { id: 'prompts-session-1', date: '2026-12-24', project: 'prompts', kind: 'milestone',
     title: 'One down, 111 to go',
     summary: 'The first session is finished: what happens between typing an address and seeing a page.',
@@ -76,6 +87,18 @@ export const entries = [
     ] },
 
   // ---------- RealWake (from the build diary) ----------
+  { id: 'rw-first-tester', date: '2027-01-02', project: 'realwake', kind: 'milestone',
+    title: "The first tester I didn't know",
+    summary: 'A stranger read a comment of mine and asked to try RealWake.',
+    image: 'img/log/rw-notify.webp', thumb: 'img/t/rw-notify.webp',
+    imageAlt: 'The RealWake website: "Almost ready!" with a field for an email address and the button "Notify me"',
+    imageNote: 'For everyone else: the website now sends one email when RealWake is out.',
+    body: [
+      'I left a comment on Reddit, and it got about 5,000 views. Then a message arrived: someone wanted the test version. Until now, the only testers were me and family.',
+      'It is one person. It still feels big, because this one owes me nothing. I asked for two things: what they would change, and whether the price feels fair.',
+      'RealWake is not in the App Store yet. If you want to know when it is, the website takes your email address, sends one message, and deletes the address afterwards.',
+    ],
+    link: ['https://realwake.kindlab.app', 'Get one email when it is out'] },
   { id: 'rw-homepage', date: '2026-12-29', project: 'realwake', kind: 'learning',
     title: 'Half the homepage had to go',
     summary: "RealWake's website got shorter, with real mornings instead of claims.",
@@ -159,6 +182,17 @@ export const entries = [
     body: ['The first idea was simple and strict: lean on AlarmKit so the alarm rings through Silent mode, hold the volume up, and make you solve math or move before it stops. Math, photo match and camera exercises came first, plus a follow-the-dot emergency override.'] },
 
   // ---------- SpinePulse ----------
+  { id: 'sp-store', date: '2027-01-02', project: 'spinepulse', kind: 'release',
+    title: 'SpinePulse is in the Microsoft Store',
+    summary: 'Signed by Microsoft, no warning when you install it, and it updates by itself.',
+    image: 'img/log/sp-store-glow.webp', thumb: 'img/t/sp-store-glow.webp',
+    imageAlt: 'A Windows screen with a document open and a soft amber glow along its edges', imageNote: 'One of the pictures made for the Store.',
+    body: [
+      'Until now, Windows warned people before they installed SpinePulse, because it did not know the app. Not a great first impression for something that asks for your camera. The Store version comes without that warning.',
+      'If you already have SpinePulse, the Store version takes over your settings and statistics on its first start. And if both versions end up on one PC, the app says so and helps you switch with one click.',
+      'The installer stays available for anyone who prefers it. SpinePulse is still an open beta and free for personal use.',
+    ],
+    link: ['https://apps.microsoft.com/detail/9P5GMBPSWMR4', 'Open it in the Microsoft Store'] },
   { id: 'sp-living-spine', date: '2026-12-30', project: 'spinepulse', kind: 'release',
     title: 'A small spine that slumps when you do',
     summary: 'SpinePulse gets a living spine, kinder words, and a promise: there will always be a free version.',

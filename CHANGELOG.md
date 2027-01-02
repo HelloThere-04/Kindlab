@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New log entries, all 2 January: RealWake's first tester from outside, SpinePulse in the Microsoft Store, and the second finished session of Behind the prompts (2 of 112). Each has its own picture.
 - The log shows the real thing instead of logos: 53 of 56 entries have their own picture, none is used twice, and 14 of them move. SpinePulse's new living spine bends and glows (also in the list), RealWake has screen recordings and its turning medals, the shooter, the circuits lab, Heartfelt, the family editor and the KindLab sky are recorded from the running projects. Small captions say when a picture is newer than its entry. Under Reduce Motion everything holds still.
 - New log entries: RealWake's shorter homepage (29 Dec) and SpinePulse's living spine with its free-version promise (30 Dec). The SpinePulse page says free for personal use, the RealWake page says Plus never renews instead of "buy once".
 - Contact address is now info@kindlab.app (hello@ still arrives).
